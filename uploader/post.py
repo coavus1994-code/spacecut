@@ -114,24 +114,30 @@ CREATE = '''mutation($input: CreatePostInput!) {
 def post_youtube(video_url, meta, due_utc, dry=False):
     ch = youtube_channel()
     log('Buffer YT channel', ch)
-    inp = {
+    base = {
         'channelId': ch,
         'text': meta['yt_description'],
         'schedulingType': 'automatic',
         'mode': 'customScheduled',
         'dueAt': due_utc.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
-        'assets': {'videos': [{'url': video_url}]},
-        'metadata': {'youtube': {'title': meta['yt_title'], 'categoryId': '28', 'privacy': 'public',
-                                 'madeForKids': False, 'notifySubscribers': True}},
+        'metadata': {'youtube': {'title': meta['yt_title'][:100], 'categoryId': '28', 'privacy': 'public'}},
     }
+    # Buffer has documented two asset shapes; try the current one first.
+    shapes = [[{'video': {'url': video_url}}], {'videos': [{'url': video_url}]}]
     if dry:
-        log('dry YT input', json.dumps(inp)[:400])
+        log('dry YT input', json.dumps({**base, 'assets': shapes[0]})[:400])
         return None
-    res = gql(CREATE, {'input': inp})['createPost']
-    if 'message' in res:
-        raise RuntimeError(f'Buffer createPost: {res["message"]}')
-    log('Buffer post', res['post'])
-    return res['post']['id']
+    last = None
+    for assets in shapes:
+        try:
+            res = gql(CREATE, {'input': {**base, 'assets': assets}})['createPost']
+        except RuntimeError as e:
+            last = e; log('shape failed, trying next:', str(e)[:200]); continue
+        if 'message' in res:
+            raise RuntimeError(f'Buffer createPost: {res["message"]}')
+        log('Buffer post', res['post'])
+        return res['post']['id']
+    raise last
 
 
 # ---------------------------------------------------------------- main
