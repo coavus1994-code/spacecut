@@ -168,6 +168,11 @@ def main():
     done_path = os.path.join(d, 'done.json')
     done = json.load(open(done_path)) if os.path.exists(done_path) else {}
     errors = []
+    if a.dry:
+        try:
+            log('Buffer YouTube channel OK:', youtube_channel())
+        except Exception as e:
+            errors.append(f'Buffer check: {e}'); log(errors[-1])
 
     if a.only != 'ig' and 'yt' not in done:
         url = f'https://raw.githubusercontent.com/{REPO}/{BRANCH}/queue/{day.isoformat()}/video.mp4'
