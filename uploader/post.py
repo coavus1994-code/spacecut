@@ -1,0 +1,189 @@
+"""The Space Cut daily auto-poster.
+
+queue/<YYYY-MM-DD>/video.mp4 + meta.json  ->  Instagram Reel (official API)  +  YouTube Short (Buffer API)
+
+meta.json:
+{
+  "ig_caption": "...",
+  "ig_comment": "question to post as first comment (optional)",
+  "thumb_offset_ms": 900,
+  "yt_title": "... #shorts",
+  "yt_description": "...",
+  "ig_time": "20:00",     # KST, optional
+  "yt_time": "21:00"      # KST, optional
+}
+
+Env (GitHub Secrets): IG_TOKEN, BUFFER_KEY.  Optional: BUFFER_YT_CHANNEL.
+Usage: python uploader/post.py [--date YYYY-MM-DD] [--only ig|yt] [--dry]
+"""
+import argparse, datetime as dt, json, os, sys, time
+import requests
+
+KST = dt.timezone(dt.timedelta(hours=9))
+IG_API = 'https://graph.instagram.com/v25.0'
+RUPLOAD = 'https://rupload.facebook.com/ig-api-upload/v25.0'
+BUFFER = 'https://api.buffer.com'
+REPO = os.environ.get('GITHUB_REPOSITORY', 'coavus1994-code/spacecut')
+BRANCH = os.environ.get('GITHUB_REF_NAME', 'main')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def log(*a):
+    print('[post]', *a, flush=True)
+
+
+# ---------------------------------------------------------------- Instagram
+def ig(method, path, **kw):
+    tok = os.environ['IG_TOKEN']
+    r = requests.request(method, f'{IG_API}/{path}', params={'access_token': tok, **kw.pop('params', {})}, timeout=60, **kw)
+    if r.status_code >= 400:
+        raise RuntimeError(f'IG {path}: {r.status_code} {r.text[:500]}')
+    return r.json()
+
+
+def post_instagram(video, meta, dry=False):
+    me = ig('GET', 'me', params={'fields': 'user_id,username'})
+    uid = me.get('user_id') or me['id']
+    log('IG account:', me.get('username'), uid)
+    if dry:
+        return None
+    size = os.path.getsize(video)
+    c = ig('POST', f'{uid}/media', data={
+        'media_type': 'REELS', 'upload_type': 'resumable', 'share_to_feed': 'true',
+        'caption': meta['ig_caption'], 'thumb_offset': str(meta.get('thumb_offset_ms', 900)),
+    })
+    cid = c['id']
+    log('container', cid)
+    with open(video, 'rb') as f:
+        r = requests.post(f'{RUPLOAD}/{cid}', data=f, timeout=600, headers={
+            'Authorization': f'OAuth {os.environ["IG_TOKEN"]}', 'offset': '0', 'file_size': str(size)})
+    if r.status_code >= 400:
+        raise RuntimeError(f'rupload {r.status_code} {r.text[:500]}')
+    for _ in range(60):
+        st = ig('GET', cid, params={'fields': 'status_code,status'})
+        log('status', st.get('status_code'))
+        if st.get('status_code') == 'FINISHED':
+            break
+        if st.get('status_code') in ('ERROR', 'EXPIRED'):
+            raise RuntimeError(f'IG processing failed: {st}')
+        time.sleep(10)
+    else:
+        raise RuntimeError('IG processing timeout')
+    pub = ig('POST', f'{uid}/media_publish', data={'creation_id': cid})
+    mid = pub['id']
+    log('IG published', mid)
+    if meta.get('ig_comment'):
+        try:
+            ig('POST', f'{mid}/comments', data={'message': meta['ig_comment']})
+            log('IG comment posted')
+        except Exception as e:
+            log('IG comment failed (non-fatal):', e)
+    return mid
+
+
+# ---------------------------------------------------------------- Buffer / YouTube
+def gql(query, variables=None):
+    r = requests.post(BUFFER, json={'query': query, 'variables': variables or {}}, timeout=60,
+                      headers={'Authorization': f'Bearer {os.environ["BUFFER_KEY"]}'})
+    j = r.json()
+    if r.status_code >= 400 or j.get('errors'):
+        raise RuntimeError(f'Buffer: {r.status_code} {json.dumps(j)[:800]}')
+    return j['data']
+
+
+def youtube_channel():
+    if os.environ.get('BUFFER_YT_CHANNEL'):
+        return os.environ['BUFFER_YT_CHANNEL']
+    orgs = gql('{ account { organizations { id name } } }')['account']['organizations']
+    for o in orgs:
+        chs = gql('query($o: OrganizationId!){ channels(input:{organizationId:$o}){ id name service } }', {'o': o['id']})['channels']
+        for c in chs:
+            if c['service'].lower() == 'youtube':
+                return c['id']
+    raise RuntimeError('No YouTube channel connected in Buffer')
+
+
+CREATE = '''mutation($input: CreatePostInput!) {
+  createPost(input: $input) {
+    ... on PostActionSuccess { post { id dueAt } }
+    ... on MutationError { message }
+  }
+}'''
+
+
+def post_youtube(video_url, meta, due_utc, dry=False):
+    ch = youtube_channel()
+    log('Buffer YT channel', ch)
+    inp = {
+        'channelId': ch,
+        'text': meta['yt_description'],
+        'schedulingType': 'automatic',
+        'mode': 'customScheduled',
+        'dueAt': due_utc.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
+        'assets': {'videos': [{'url': video_url}]},
+        'metadata': {'youtube': {'title': meta['yt_title'], 'categoryId': '28', 'privacy': 'public',
+                                 'madeForKids': False, 'notifySubscribers': True}},
+    }
+    if dry:
+        log('dry YT input', json.dumps(inp)[:400])
+        return None
+    res = gql(CREATE, {'input': inp})['createPost']
+    if 'message' in res:
+        raise RuntimeError(f'Buffer createPost: {res["message"]}')
+    log('Buffer post', res['post'])
+    return res['post']['id']
+
+
+# ---------------------------------------------------------------- main
+def kst_at(day, hhmm):
+    h, m = map(int, hhmm.split(':'))
+    return dt.datetime.combine(day, dt.time(h, m), KST)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--date')
+    ap.add_argument('--only', choices=['ig', 'yt'])
+    ap.add_argument('--dry', action='store_true')
+    ap.add_argument('--now', action='store_true', help='do not wait for ig_time')
+    a = ap.parse_args()
+    day = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(KST).date()
+    d = os.path.join(ROOT, 'queue', day.isoformat())
+    video, mpath = os.path.join(d, 'video.mp4'), os.path.join(d, 'meta.json')
+    if not os.path.exists(video):
+        log('nothing queued for', day); return
+    meta = json.load(open(mpath, encoding='utf-8'))
+    done_path = os.path.join(d, 'done.json')
+    done = json.load(open(done_path)) if os.path.exists(done_path) else {}
+    errors = []
+
+    if a.only != 'ig' and 'yt' not in done:
+        url = f'https://raw.githubusercontent.com/{REPO}/{BRANCH}/queue/{day.isoformat()}/video.mp4'
+        due = kst_at(day, meta.get('yt_time', '21:00')).astimezone(dt.timezone.utc)
+        if due < dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
+            due = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=10)
+        try:
+            pid = post_youtube(url, meta, due, a.dry)
+            if pid: done['yt'] = pid
+        except Exception as e:
+            errors.append(f'YT: {e}'); log(errors[-1])
+
+    if a.only != 'yt' and 'ig' not in done:
+        target = kst_at(day, meta.get('ig_time', '20:00'))
+        wait = (target - dt.datetime.now(KST)).total_seconds()
+        if wait > 0 and not a.now and not a.dry:
+            log(f'waiting {wait/60:.1f} min for IG time'); time.sleep(wait)
+        try:
+            mid = post_instagram(video, meta, a.dry)
+            if mid: done['ig'] = mid
+        except Exception as e:
+            errors.append(f'IG: {e}'); log(errors[-1])
+
+    if done and not a.dry:
+        json.dump(done, open(done_path, 'w'), indent=1)
+    if errors:
+        sys.exit('\n'.join(errors))
+
+
+if __name__ == '__main__':
+    main()

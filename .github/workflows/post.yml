@@ -1,0 +1,52 @@
+name: daily-post
+
+on:
+  schedule:
+    - cron: '20 10 * * *'   # 19:20 KST — script waits until 20:00 KST for Instagram
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Queue date (YYYY-MM-DD), blank = today KST'
+        required: false
+      only:
+        description: 'ig / yt / blank = both'
+        required: false
+      dry:
+        description: 'Dry run (true/false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency: daily-post
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Post
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          BUFFER_YT_CHANNEL: ${{ vars.BUFFER_YT_CHANNEL }}
+        run: |
+          ARGS=""
+          [ -n "${{ inputs.date }}" ] && ARGS="$ARGS --date ${{ inputs.date }}"
+          [ -n "${{ inputs.only }}" ] && ARGS="$ARGS --only ${{ inputs.only }}"
+          [ "${{ inputs.dry }}" = "true" ] && ARGS="$ARGS --dry"
+          [ "${{ github.event_name }}" = "workflow_dispatch" ] && ARGS="$ARGS --now"
+          python uploader/post.py $ARGS
+      - name: Record result
+        if: always()
+        run: |
+          git config user.name spacecut-bot
+          git config user.email bot@users.noreply.github.com
+          git add queue/*/done.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "posted $(TZ=Asia/Seoul date +%F)" && git push)

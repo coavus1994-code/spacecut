@@ -1,0 +1,21 @@
+name: ig-token-check
+
+# Instagram long-lived tokens last 60 days. This checks weekly and fails loudly
+# (GitHub emails you) when fewer than 14 days remain, so the token can be renewed.
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refresh + check expiry
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          R=$(curl -s "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG_TOKEN")
+          EXP=$(echo "$R" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("expires_in", 0))')
+          echo "expires_in seconds: $EXP"
+          [ "$EXP" -gt 1209600 ] || { echo "::error::IG token expires soon — renew it"; exit 1; }
