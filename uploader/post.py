@@ -20,7 +20,13 @@ import argparse, datetime as dt, json, os, sys, time
 import requests
 
 KST = dt.timezone(dt.timedelta(hours=9))
-IG_API = 'https://graph.instagram.com/v25.0'
+IG_USER_ID = os.environ.get('IG_USER_ID') or '17841471851486149'   # @thespacecut
+
+
+def ig_api():
+    # IGAA… tokens (Instagram login) -> graph.instagram.com ; EAA… tokens (Facebook/system user) -> graph.facebook.com
+    tok = os.environ.get('IG_TOKEN', '')
+    return 'https://graph.facebook.com/v25.0' if tok.startswith('EAA') else 'https://graph.instagram.com/v25.0'
 RUPLOAD = 'https://rupload.facebook.com/ig-api-upload/v25.0'
 BUFFER = 'https://api.buffer.com'
 REPO = os.environ.get('GITHUB_REPOSITORY', 'coavus1994-code/spacecut')
@@ -35,15 +41,15 @@ def log(*a):
 # ---------------------------------------------------------------- Instagram
 def ig(method, path, **kw):
     tok = os.environ['IG_TOKEN']
-    r = requests.request(method, f'{IG_API}/{path}', params={'access_token': tok, **kw.pop('params', {})}, timeout=60, **kw)
+    r = requests.request(method, f'{ig_api()}/{path}', params={'access_token': tok, **kw.pop('params', {})}, timeout=60, **kw)
     if r.status_code >= 400:
         raise RuntimeError(f'IG {path}: {r.status_code} {r.text[:500]}')
     return r.json()
 
 
 def post_instagram(video, meta, dry=False):
-    me = ig('GET', 'me', params={'fields': 'user_id,username'})
-    uid = me.get('user_id') or me['id']
+    uid = IG_USER_ID
+    me = ig('GET', uid, params={'fields': 'username'})
     log('IG account:', me.get('username'), uid)
     if dry:
         return None

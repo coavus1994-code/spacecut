@@ -15,6 +15,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: |
+          case "$IG_TOKEN" in EAA*) echo "system-user token: never expires"; exit 0;; esac
           R=$(curl -s "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG_TOKEN")
           EXP=$(echo "$R" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("expires_in", 0))')
           echo "expires_in seconds: $EXP"
