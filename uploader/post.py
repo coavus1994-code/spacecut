@@ -161,10 +161,12 @@ def main():
     a = ap.parse_args()
     day = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(KST).date()
     d = os.path.join(ROOT, 'queue', day.isoformat())
-    video, mpath = os.path.join(d, 'video.mp4'), os.path.join(d, 'meta.json')
-    if not os.path.exists(video):
+    mpath = os.path.join(d, 'meta.json')
+    if not os.path.exists(mpath):
         log('nothing queued for', day); return
     meta = json.load(open(mpath, encoding='utf-8'))
+    ig_file, yt_file = meta.get('ig_video', 'video.mp4'), meta.get('yt_video', 'video.mp4')
+    video = os.path.join(d, ig_file)
     done_path = os.path.join(d, 'done.json')
     done = json.load(open(done_path)) if os.path.exists(done_path) else {}
     errors = []
@@ -175,7 +177,7 @@ def main():
             errors.append(f'Buffer check: {e}'); log(errors[-1])
 
     if a.only != 'ig' and 'yt' not in done:
-        url = f'https://raw.githubusercontent.com/{REPO}/{BRANCH}/queue/{day.isoformat()}/video.mp4'
+        url = f'https://raw.githubusercontent.com/{REPO}/{BRANCH}/queue/{day.isoformat()}/{yt_file}'
         due = kst_at(day, meta.get('yt_time', '21:00')).astimezone(dt.timezone.utc)
         if due < dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
             due = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=10)
