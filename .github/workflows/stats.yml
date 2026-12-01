@@ -1,0 +1,32 @@
+name: daily-stats
+
+on:
+  schedule:
+    - cron: '10 0 * * *'   # 09:10 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: daily-post
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Snapshot
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python uploader/stats.py
+      - name: Commit
+        run: |
+          git config user.name spacecut-bot
+          git config user.email bot@users.noreply.github.com
+          git add stats
+          git diff --cached --quiet || (git commit -m "stats $(TZ=Asia/Seoul date +%F)" && git pull --rebase -q && git push)
