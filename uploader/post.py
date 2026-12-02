@@ -147,6 +147,14 @@ def post_youtube(video_url, meta, due_utc, dry=False):
 
 
 # ---------------------------------------------------------------- main
+MAX_IG_WAIT_MIN = 240  # must stay below the workflow's timeout-minutes
+
+
+def save_done(path, done, dry):
+    if done and not dry:
+        json.dump(done, open(path, 'w'), indent=1)
+
+
 def kst_at(day, hhmm):
     h, m = map(int, hhmm.split(':'))
     return dt.datetime.combine(day, dt.time(h, m), KST)
@@ -183,23 +191,29 @@ def main():
             due = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=10)
         try:
             pid = post_youtube(url, meta, due, a.dry)
-            if pid: done['yt'] = pid
+            if pid:
+                done['yt'] = pid
+                save_done(done_path, done, a.dry)  # save now so a timeout/cancel can't lose it
         except Exception as e:
             errors.append(f'YT: {e}'); log(errors[-1])
 
     if a.only != 'yt' and 'ig' not in done:
         target = kst_at(day, meta.get('ig_time', '20:00'))
         wait = (target - dt.datetime.now(KST)).total_seconds()
-        if wait > 0 and not a.now and not a.dry:
-            log(f'waiting {wait/60:.1f} min for IG time'); time.sleep(wait)
-        try:
-            mid = post_instagram(video, meta, a.dry)
-            if mid: done['ig'] = mid
-        except Exception as e:
-            errors.append(f'IG: {e}'); log(errors[-1])
-
-    if done and not a.dry:
-        json.dump(done, open(done_path, 'w'), indent=1)
+        if wait > MAX_IG_WAIT_MIN * 60 and not a.now and not a.dry:
+            # GitHub cron can fire many hours late/early relative to IG time;
+            # leave IG to one of the later scheduled runs instead of timing out.
+            log(f'IG time is {wait/60:.0f} min away (> {MAX_IG_WAIT_MIN}); leaving IG to a later run')
+        else:
+            if wait > 0 and not a.now and not a.dry:
+                log(f'waiting {wait/60:.1f} min for IG time'); time.sleep(wait)
+            try:
+                mid = post_instagram(video, meta, a.dry)
+                if mid:
+                    done['ig'] = mid
+                    save_done(done_path, done, a.dry)
+            except Exception as e:
+                errors.append(f'IG: {e}'); log(errors[-1])
     if errors:
         sys.exit('\n'.join(errors))
 

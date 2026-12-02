@@ -2,7 +2,14 @@ name: daily-post
 
 on:
   schedule:
-    - cron: '20 10 * * *'   # 19:20 KST — script waits until 20:00 KST for Instagram
+    # GitHub cron is often late or skipped, so fire several times; done.json makes
+    # repeat runs no-ops. Runs before 20:00 KST wait for Instagram time.
+    - cron: '20 10 * * *'   # 19:20 KST
+    - cron: '45 10 * * *'   # 19:45 KST
+    - cron: '10 11 * * *'   # 20:10 KST (posts IG immediately if still missing)
+    - cron: '40 11 * * *'   # 20:40 KST
+    - cron: '30 12 * * *'   # 21:30 KST
+    - cron: '30 13 * * *'   # 22:30 KST
   workflow_dispatch:
     inputs:
       date:
@@ -24,9 +31,11 @@ concurrency: daily-post
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 270   # > MAX_IG_WAIT_MIN (240) in uploader/post.py
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # latest main at run start, so done.json from earlier runs is seen
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
