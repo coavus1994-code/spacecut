@@ -8,7 +8,7 @@ on:
 permissions:
   contents: write
 
-concurrency: daily-post
+concurrency: daily-stats   # own group: a long-waiting post run must not block/cancel stats
 
 jobs:
   stats:
