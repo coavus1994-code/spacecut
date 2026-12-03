@@ -1,0 +1,5 @@
+skia-python
+numpy
+scipy
+pillow
+# plus ffmpeg on PATH

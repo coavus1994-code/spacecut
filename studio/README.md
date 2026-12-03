@@ -1,0 +1,49 @@
+# The Space Cut 스튜디오
+
+쇼츠 제작 도구입니다. 장면 스크립트 하나로 영상(1080×1920, 30fps, 15초)과 사운드를 만들고 검수 시트까지 뽑아 줍니다.
+
+## 빠른 사용법
+
+```bash
+pip install -r studio/requirements.txt      # + ffmpeg
+
+python studio/make.py moonfall --stills 0.5,4,9.3   # 렌더 전 검수: 원하는 순간만 still로 확인
+python studio/make.py moonfall                      # 최종: 오디오 + 영상 + 합치기 + 검수 시트
+```
+
+결과는 `studio/out/`에 저장되며 git에는 올라가지 않습니다.
+- `<scene>.mp4`: 업로드할 영상
+- `<scene>_sheet.png`: 0.5초 간격 콘택트 시트 (글자 겹침이나 잘림 확인용)
+- `<scene>_loop.png`: 마지막 프레임(왼쪽)과 첫 프레임(오른쪽) 비교 (루프 확인용)
+
+## 구성
+
+| 파일 | 역할 |
+|---|---|
+| `flatkit.py` | 공용 키트: 팔레트, 이징, 폰트·텍스트, 별 배경, 2줄 훅(단어별 등장 후 헤더로 도킹), 슬롯머신 카운터(오도미터 방식), 단위 플립, 알약형 배지(pill), 자막+아이콘, 행성(달·지구), 병렬 렌더 드라이버, 사운드 도구(패드·쿵·종·휘익·되감기 등) |
+| `scenes/moonfall.py` | What if the Moon fell to Earth? (12/5 YT) |
+| `scenes/voyager.py` | You send "HI" to Voyager 1 (12/6 YT) |
+| `scenes/nospin.py` | What if Earth stopped spinning? (12/7 YT) |
+| `scenes/walk2.py` | How long to WALK to the edge of the universe? (12/4 YT). 미니맵, 세대 교대, 카메라 줌 포함 |
+| `scenes/walk.py` | walk2의 기반(타임라인·도로·천체). 단독 사용하지 않음 |
+| `scenes/walk2_audio.py` | walk2 전용 사운드 |
+
+## 새 영상 만들기
+
+1. `scenes/moonfall.py`를 복사해서 `scenes/<새이름>.py`로 만듭니다. 가장 단순한 구조의 예시입니다.
+2. 다음 항목만 바꿉니다.
+   - `KEYS`: (도착 시각, 값) 목록. 카운터가 이 지점들 사이를 굴러가고, 각 지점에서 잠깐 멈춥니다.
+   - `fmt_*()`: 값을 화면 숫자와 단위로 바꾸는 함수
+   - `draw_scene()`: 메인 장면 (y≈700~1550)
+   - `CAPS`: 자막 목록 `(시작, 끝, 제목, 부제, 색, 아이콘)`. 쓸 수 있는 아이콘은 `flatkit.icon()`에 있습니다.
+   - `audio()`: 효과음 타이밍
+3. `--stills`로 가장 복잡한 순간 6~10장을 확인한 다음 최종 렌더합니다.
+4. `queue/<날짜>/`에 `yt_XX.mp4`/`ig_XX.mp4`와 `meta.json`(`yt_video`, `ig_video` 키)을 넣습니다. 인스타는 유튜브보다 하루 늦게 같은 영상을 올리는 패턴입니다.
+
+## 규칙 (채널 스타일)
+
+- 레이아웃: 헤더 y≈108/156, 카운터 기준선 y=470, 단위 540, 설명 586, pill 640, 메인 장면 700~1550, 자막 1660/1724 (인스타 하단 UI 피하기)
+- 팔레트: 남색 그라데이션 #0B1030→#1D1446, 민트 #7EF0C8, 골드 #FFD27A, 빨강 #FF4E4E
+- 첫 프레임부터 움직임이 있어야 하고, 마지막 0.8초는 첫 장면 구도로 돌아와 루프되게 만듭니다.
+- 모든 상태는 시간 t의 함수로 계산합니다. 병렬 렌더(2프로세스)를 쓰기 때문에, 이전 프레임의 상태에 의존하면 안 됩니다.
+- 숫자는 계산하거나 검증한 값만 쓰고, 단순화한 가정은 캡션에 밝힙니다.
