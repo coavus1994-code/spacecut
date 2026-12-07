@@ -1,6 +1,9 @@
 """Daily stats snapshot for The Space Cut -> stats/<YYYY-MM-DD>.json and stats/latest.json
 
 YouTube: public RSS feed (views, likes) — no key needed.
+YouTube Analytics (optional, needs YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN):
+  per-video watch time, avg view %, retention curve, traffic sources, subs gained.
+  Note: Analytics data lags ~1-3 days behind the RSS counts.
 Instagram: official API (likes, comments, + reel insights when the token allows).
 """
 import datetime as dt, json, os, re, xml.etree.ElementTree as ET
@@ -31,6 +34,105 @@ def youtube():
             'views': int(st.get('views')) if st is not None else None,
             'likes': int(rating.get('count')) if rating is not None else None,
         })
+    return out
+
+
+YT_SCOPES_NOTE = 'scopes: yt-analytics.readonly + youtube.readonly'
+YT_VIDEO_METRICS = [
+    'views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained,subscribersLost',
+    'views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained,subscribersLost',
+]
+
+
+def yt_token():
+    r = requests.post('https://oauth2.googleapis.com/token', data={
+        'client_id': os.environ['YT_CLIENT_ID'], 'client_secret': os.environ['YT_CLIENT_SECRET'],
+        'refresh_token': os.environ['YT_REFRESH_TOKEN'], 'grant_type': 'refresh_token'}, timeout=30)
+    j = r.json()
+    if 'access_token' not in j:
+        raise RuntimeError(f'token refresh failed: {json.dumps(j)[:200]}')
+    return j['access_token']
+
+
+def yt_call(tok, url, **params):
+    r = requests.get(url, params=params, headers={'Authorization': f'Bearer {tok}'}, timeout=30)
+    j = r.json()
+    if r.status_code >= 400:
+        raise RuntimeError(json.dumps(j.get('error', j))[:300])
+    return j
+
+
+def yt_rows(j):
+    cols = [c['name'] for c in j.get('columnHeaders', [])]
+    return [dict(zip(cols, row)) for row in j.get('rows', []) or []]
+
+
+def youtube_analytics(rss_videos):
+    if not all(os.environ.get(k) for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN')):
+        return {'skipped': 'YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN secrets not set'}
+    tok = yt_token()
+    DATA = 'https://www.googleapis.com/youtube/v3'
+    RPT = 'https://youtubeanalytics.googleapis.com/v2/reports'
+    today = dt.datetime.now(KST).date().isoformat()
+    out = {'end_date': today}
+
+    try:
+        ch = yt_call(tok, f'{DATA}/channels', part='statistics,snippet', mine='true')['items'][0]
+        out['channel'] = {'id': ch['id'], 'title': ch['snippet']['title'], **{k: int(v) for k, v in ch['statistics'].items() if v.isdigit()}}
+    except Exception as e:
+        out['channel'] = {'error': str(e)}
+
+    ids = [v['id'] for v in rss_videos] if isinstance(rss_videos, list) else []
+    durations = {}
+    if ids:
+        try:
+            for it in yt_call(tok, f'{DATA}/videos', part='contentDetails,statistics', id=','.join(ids[:50]))['items']:
+                durations[it['id']] = it['contentDetails']['duration']
+        except Exception as e:
+            out['videos_error'] = str(e)
+
+    per = {}
+    for metrics in YT_VIDEO_METRICS:
+        try:
+            j = yt_call(tok, RPT, ids='channel==MINE', startDate='2020-01-01', endDate=today,
+                        metrics=metrics, dimensions='video', sort='-views', maxResults=50)
+            for row in yt_rows(j):
+                per[row.pop('video')] = row
+            out.pop('per_video_error', None)
+            break
+        except Exception as e:
+            out['per_video_error'] = str(e)
+
+    titles = {v['id']: v for v in rss_videos} if isinstance(rss_videos, list) else {}
+    videos = []
+    for vid in (ids or list(per)):
+        item = {'id': vid, 'title': titles.get(vid, {}).get('title'), 'published': titles.get(vid, {}).get('published'),
+                'duration': durations.get(vid), **per.get(vid, {})}
+        try:
+            j = yt_call(tok, RPT, ids='channel==MINE', startDate='2020-01-01', endDate=today, metrics='views',
+                        dimensions='insightTrafficSourceType', filters=f'video=={vid}', sort='-views')
+            item['traffic_sources'] = {r['insightTrafficSourceType']: r['views'] for r in yt_rows(j)}
+        except Exception as e:
+            item['traffic_sources_error'] = str(e)[:160]
+        try:
+            j = yt_call(tok, RPT, ids='channel==MINE', startDate='2020-01-01', endDate=today,
+                        metrics='audienceWatchRatio,relativeRetentionPerformance',
+                        dimensions='elapsedVideoTimeRatio', filters=f'video=={vid}')
+            rows = yt_rows(j)
+            # keep every 5th point (0.05 steps) to stay compact; ratio > 1 at the end = rewatches/loops
+            item['retention'] = [[round(r['elapsedVideoTimeRatio'], 2), round(r['audienceWatchRatio'], 3),
+                                  round(r.get('relativeRetentionPerformance') or 0, 3)] for r in rows[::5]]
+        except Exception as e:
+            item['retention_error'] = str(e)[:160]
+        videos.append(item)
+    out['videos'] = videos
+
+    try:
+        j = yt_call(tok, RPT, ids='channel==MINE', startDate='2020-01-01', endDate=today,
+                    metrics='views,estimatedMinutesWatched,subscribersGained', dimensions='day', sort='day')
+        out['daily'] = yt_rows(j)[-30:]
+    except Exception as e:
+        out['daily_error'] = str(e)
     return out
 
 
@@ -79,6 +181,10 @@ def main():
         snap['youtube'] = youtube()
     except Exception as e:
         snap['youtube'] = {'error': str(e)}
+    try:
+        snap['youtube_analytics'] = youtube_analytics(snap['youtube'])
+    except Exception as e:
+        snap['youtube_analytics'] = {'error': str(e)}
     snap['instagram'] = instagram()
     os.makedirs(os.path.join(ROOT, 'stats'), exist_ok=True)
     for name in (now.date().isoformat(), 'latest'):

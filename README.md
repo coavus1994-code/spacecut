@@ -5,3 +5,9 @@
 - 21:00 KST YouTube Short (via Buffer API)
 
 Secrets: `IG_TOKEN`, `BUFFER_KEY`. Manual run: Actions → daily-post → Run workflow.
+
+## YouTube Analytics (optional)
+`uploader/stats.py` also pulls per-video watch time, avg view %, retention curve, traffic sources and subs gained
+into `stats/*.json` → `youtube_analytics` when these repo secrets exist:
+`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` (scopes: `yt-analytics.readonly`, `youtube.readonly`).
+Without them it records `{"skipped": ...}` and the rest of the snapshot is unchanged. Analytics data lags ~1–3 days.
