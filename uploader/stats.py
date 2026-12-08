@@ -78,7 +78,7 @@ def youtube_analytics(rss_videos):
 
     try:
         ch = yt_call(tok, f'{DATA}/channels', part='statistics,snippet', mine='true')['items'][0]
-        out['channel'] = {'id': ch['id'], 'title': ch['snippet']['title'], **{k: int(v) for k, v in ch['statistics'].items() if v.isdigit()}}
+        out['channel'] = {'id': ch['id'], 'title': ch['snippet']['title'], **{k: int(v) for k, v in ch['statistics'].items() if str(v).isdigit()}}
     except Exception as e:
         out['channel'] = {'error': str(e)}
 
