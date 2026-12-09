@@ -1,5 +1,5 @@
 {
- "taken_at": "2026-12-09T12:10+09:00",
+ "taken_at": "2026-12-09T12:12+09:00",
  "youtube": [
   {
    "id": "jw6S6cYdAtU",
@@ -1968,6 +1968,18 @@
    "media_count": 14,
    "username": "thespacecut"
   },
+  "token": {
+   "kind": "facebook(EAA)",
+   "granted": [
+    "ads_management",
+    "ads_read",
+    "instagram_basic",
+    "instagram_content_publish",
+    "instagram_manage_comments",
+    "instagram_manage_messages",
+    "public_profile"
+   ]
+  },
   "media": [
    {
     "id": "18184455217431202",
@@ -1977,7 +1989,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/Dgr2Oq0BN8-/",
     "caption": "What if Earth stopped spinning? 🌍🛑",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"Aon8wYZBNWGsY94CxyhQMAG"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AtrOSvJwxsIfmUw83gBSoc3"
    },
    {
     "id": "18122067635046798",
@@ -1987,7 +1999,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgpRcbMzsDi/",
     "caption": "You send \"HI\" to Voyager 1. 📡",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"A6lPOAYwwXsA_3FqVv3QWnX"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AAh5GDfU6SRpt_A7nTd2j_3"
    },
    {
     "id": "18140343298737547",
@@ -1997,7 +2009,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgmsoMAxIz1/",
     "caption": "What if the Moon fell to Earth? 🌕💥",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AO8o08c-QJiw2wo-vOZms3Z"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"A4bIbMHeFDWiS6wslEX37tC"
    },
    {
     "id": "17912425536333022",
@@ -2007,7 +2019,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgkH1qlRTjz/",
     "caption": "How long to WALK to the edge of the universe? 🚶🌌",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"Aj-2z8XJzYl6OiwOtJ_mumy"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"Av4S_cWV0Y_hQlUT84jLig_"
    },
    {
     "id": "18149892076575572",
@@ -2017,7 +2029,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/Dghi_zWuvQL/",
     "caption": "What if you jumped into a hole through the Earth? 🕳️🌍",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AOB9SYt8FePu1mdM53z25Py"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AhJYvwNx6QonnLDtkLenzvb"
    },
    {
     "id": "18062487518589921",
@@ -2027,7 +2039,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/Dge-R30RoaJ/",
     "caption": "How long to DRIVE to the Moon? 🚗🌕",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"Am8kv6bfrY_sq3s98Gb_FgA"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"Auj6GWQbuVCJDMg5M4YHnWe"
    },
    {
     "id": "17916708111589349",
@@ -2037,7 +2049,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgcZZfNxEI6/",
     "caption": "What if Earth just stopped orbiting? 🌍☀️",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AcyfRxCgNZ6JHMOq6N3ceIt"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AKUETn9aI2egMAs-e-83cZZ"
    },
    {
     "id": "18138191743664214",
@@ -2047,7 +2059,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgZ0rQrHAGu/",
     "caption": "You just fell into a black hole. ⚫",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AoF34J9wuwO1L5ipK7X3-yX"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"Aj7XsU6eo5b1uT20YGZeHJK"
    },
    {
     "id": "17892257892688594",
@@ -2057,7 +2069,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgXP3ZPDZ2H/",
     "caption": "The Sun just vanished. Would you notice? ☀️",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AZQM4-2U8yMAWqrtrsuzaaQ"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"Aq9y7xbVg6ZTtjVEYI-BsNA"
    },
    {
     "id": "18143108857555682",
@@ -2067,7 +2079,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgUrId1Cr_Q/",
     "caption": "There's a hole in the universe. 🕳️",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AvvmRnTB9Gwnas01WxiI-0U"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"A93aJBrvbcCswLtriavCulY"
    },
    {
     "id": "17994912965862761",
@@ -2077,7 +2089,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgSGSK3GT4_/",
     "caption": "This spoon outweighs all of humanity. 🥄",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"A90ekFENngmcyO4B1Q3g2_y"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AbDW8dYefu-4m2o_voTrCP2"
    },
    {
     "id": "18102169082391120",
@@ -2087,7 +2099,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgPhjlfAmzL/",
     "caption": "Leaving Earth at the speed of light 🚀",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AKEOkisZm7rNKsvoJGBIVhm"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AqmM0vcR5PRX5iedMsWImOs"
    },
    {
     "id": "18029047625930935",
@@ -2097,7 +2109,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgM8susimRg/",
     "caption": "Think Earth is big? 🌍",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AReaOkIMgxX9jHz3yRiIRmO"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AFwzg_jwGK9_vO8fxsa-hCE"
    },
    {
     "id": "18129595048923976",
@@ -2107,7 +2119,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgLp_tLToR4/",
     "caption": "You are somewhere in here. 🌌",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AHL8YULruXM4Muo6Zcii3c7"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"A4uf8lgpspzd873xhX9BYQg"
    }
   ]
  }
