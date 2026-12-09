@@ -1,39 +1,46 @@
 {
- "taken_at": "2026-12-08T19:51+09:00",
+ "taken_at": "2026-12-09T09:50+09:00",
  "youtube": [
+  {
+   "id": "jw6S6cYdAtU",
+   "title": "What If You Jumped Into Jupiter? 🪐⬇️ #shorts",
+   "published": "2026-12-08T12:02:10+00:00",
+   "views": 1234,
+   "likes": 11
+  },
   {
    "id": "knHFK-cbXGw",
    "title": "What If Earth Stopped Spinning? 🌍🛑 #shorts",
    "published": "2026-12-07T12:03:19+00:00",
-   "views": 1269,
+   "views": 1454,
    "likes": 9
   },
   {
    "id": "ZSP7qhX5Cm0",
    "title": "How Long Does \"Hi\" Take to Reach Voyager 1? 📡 #shorts",
    "published": "2026-12-06T12:01:33+00:00",
-   "views": 1524,
+   "views": 1578,
    "likes": 9
   },
   {
    "id": "mfjSOCweadY",
    "title": "What If the Moon Fell to Earth? 🌕💥 #shorts",
    "published": "2026-12-05T12:01:42+00:00",
-   "views": 1292,
+   "views": 1300,
    "likes": 11
   },
   {
    "id": "CxLwWDR9VWM",
    "title": "How Long to WALK to the Edge of the Universe? 🚶🌌 #shorts",
    "published": "2026-12-04T12:02:32+00:00",
-   "views": 1697,
+   "views": 1704,
    "likes": 10
   },
   {
    "id": "8AWauZLsGeI",
    "title": "What If You Jumped Into a Hole Through Earth? 🕳️🌍 #shorts",
    "published": "2026-12-03T12:00:50+00:00",
-   "views": 3921,
+   "views": 3923,
    "likes": 24
   },
   {
@@ -101,15 +108,23 @@
   }
  ],
  "youtube_analytics": {
-  "end_date": "2026-12-08",
+  "end_date": "2026-12-09",
   "channel": {
    "id": "UCfTcsgpm_wo-op9tyklblYA",
    "title": "The Space Cut",
-   "viewCount": 18181,
+   "viewCount": 18399,
    "subscriberCount": 9,
-   "videoCount": 14
+   "videoCount": 15
   },
   "videos": [
+   {
+    "id": "jw6S6cYdAtU",
+    "title": "What If You Jumped Into Jupiter? 🪐⬇️ #shorts",
+    "published": "2026-12-08T12:02:10+00:00",
+    "duration": "PT16S",
+    "traffic_sources": {},
+    "retention": []
+   },
    {
     "id": "knHFK-cbXGw",
     "title": "What If Earth Stopped Spinning? 🌍🛑 #shorts",
@@ -123,27 +138,144 @@
     "title": "How Long Does \"Hi\" Take to Reach Voyager 1? 📡 #shorts",
     "published": "2026-12-06T12:01:33+00:00",
     "duration": "PT16S",
-    "traffic_sources": {},
-    "retention": []
+    "views": 1401,
+    "engagedViews": 494,
+    "estimatedMinutesWatched": 166,
+    "averageViewDuration": 16,
+    "averageViewPercentage": 103.52,
+    "likes": 9,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 1,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 1351,
+     "YT_SEARCH": 46,
+     "YT_CHANNEL": 2,
+     "YT_OTHER_PAGE": 2,
+     "NO_LINK_OTHER": 0
+    },
+    "retention": [
+     [
+      0.01,
+      1.662,
+      0.701
+     ],
+     [
+      0.06,
+      1.585,
+      0.693
+     ],
+     [
+      0.11,
+      1.488,
+      0.683
+     ],
+     [
+      0.16,
+      1.445,
+      0.674
+     ],
+     [
+      0.21,
+      1.397,
+      0.664
+     ],
+     [
+      0.26,
+      1.358,
+      0.655
+     ],
+     [
+      0.31,
+      1.283,
+      0.645
+     ],
+     [
+      0.36,
+      1.186,
+      0.637
+     ],
+     [
+      0.41,
+      1.15,
+      0.629
+     ],
+     [
+      0.46,
+      1.099,
+      0.622
+     ],
+     [
+      0.51,
+      1.049,
+      0.617
+     ],
+     [
+      0.56,
+      1.006,
+      0.613
+     ],
+     [
+      0.61,
+      0.994,
+      0.61
+     ],
+     [
+      0.66,
+      0.968,
+      0.609
+     ],
+     [
+      0.71,
+      0.919,
+      0.608
+     ],
+     [
+      0.76,
+      0.858,
+      0.609
+     ],
+     [
+      0.81,
+      0.814,
+      0.612
+     ],
+     [
+      0.86,
+      0.739,
+      0.614
+     ],
+     [
+      0.91,
+      0.707,
+      0.617
+     ],
+     [
+      0.96,
+      0.417,
+      0.619
+     ]
+    ]
    },
    {
     "id": "mfjSOCweadY",
     "title": "What If the Moon Fell to Earth? 🌕💥 #shorts",
     "published": "2026-12-05T12:01:42+00:00",
     "duration": "PT16S",
-    "views": 1228,
-    "engagedViews": 396,
-    "estimatedMinutesWatched": 133,
+    "views": 1262,
+    "engagedViews": 411,
+    "estimatedMinutesWatched": 137,
     "averageViewDuration": 16,
-    "averageViewPercentage": 102.53000000000002,
+    "averageViewPercentage": 102.47999999999999,
     "likes": 10,
     "comments": 0,
     "shares": 0,
     "subscribersGained": 1,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 1193,
-     "YT_SEARCH": 27,
+     "SHORTS": 1223,
+     "YT_SEARCH": 31,
      "YT_OTHER_PAGE": 4,
      "YT_CHANNEL": 3,
      "NOTIFICATION": 1,
@@ -152,103 +284,103 @@
     "retention": [
      [
       0.01,
-      1.654,
+      1.652,
       0.7
      ],
      [
       0.06,
-      1.561,
-      0.692
+      1.562,
+      0.691
      ],
      [
       0.11,
-      1.427,
+      1.426,
       0.681
      ],
      [
       0.16,
-      1.366,
-      0.668
+      1.363,
+      0.667
      ],
      [
       0.21,
-      1.308,
-      0.654
+      1.307,
+      0.653
      ],
      [
       0.26,
       1.265,
-      0.639
+      0.637
      ],
      [
       0.31,
       1.192,
-      0.624
+      0.622
      ],
      [
       0.36,
       1.139,
-      0.61
+      0.608
      ],
      [
       0.41,
-      1.106,
-      0.599
+      1.107,
+      0.597
      ],
      [
       0.46,
       1.088,
-      0.59
+      0.588
      ],
      [
       0.51,
-      1.066,
-      0.583
+      1.063,
+      0.581
      ],
      [
       0.56,
-      1.045,
-      0.579
+      1.044,
+      0.577
      ],
      [
       0.61,
-      1.025,
-      0.577
+      1.024,
+      0.575
      ],
      [
       0.66,
       1.005,
-      0.577
+      0.574
      ],
      [
       0.71,
-      0.982,
-      0.579
+      0.98,
+      0.576
      ],
      [
       0.76,
       0.927,
-      0.583
+      0.58
      ],
      [
       0.81,
-      0.831,
-      0.589
+      0.832,
+      0.586
      ],
      [
       0.86,
-      0.77,
-      0.597
+      0.771,
+      0.594
      ],
      [
       0.91,
-      0.722,
-      0.606
+      0.72,
+      0.602
      ],
      [
       0.96,
-      0.452,
-      0.614
+      0.448,
+      0.61
      ]
     ]
    },
@@ -257,19 +389,19 @@
     "title": "How Long to WALK to the Edge of the Universe? 🚶🌌 #shorts",
     "published": "2026-12-04T12:02:32+00:00",
     "duration": "PT16S",
-    "views": 1564,
-    "engagedViews": 559,
-    "estimatedMinutesWatched": 202,
-    "averageViewDuration": 19,
-    "averageViewPercentage": 118.87999999999998,
+    "views": 1613,
+    "engagedViews": 579,
+    "estimatedMinutesWatched": 208,
+    "averageViewDuration": 18,
+    "averageViewPercentage": 117.79000000000002,
     "likes": 10,
     "comments": 0,
     "shares": 0,
     "subscribersGained": 0,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 1487,
-     "YT_SEARCH": 60,
+     "SHORTS": 1539,
+     "YT_SEARCH": 63,
      "YT_CHANNEL": 7,
      "YT_OTHER_PAGE": 4,
      "NO_LINK_OTHER": 0
@@ -277,103 +409,103 @@
     "retention": [
      [
       0.01,
-      1.863,
+      1.851,
       0.732
      ],
      [
       0.06,
-      1.784,
+      1.768,
       0.734
      ],
      [
       0.11,
-      1.651,
-      0.734
+      1.633,
+      0.733
      ],
      [
       0.16,
-      1.602,
-      0.732
+      1.585,
+      0.731
      ],
      [
       0.21,
-      1.541,
-      0.728
+      1.522,
+      0.727
      ],
      [
       0.26,
-      1.501,
-      0.723
+      1.484,
+      0.721
      ],
      [
       0.31,
-      1.42,
-      0.717
+      1.407,
+      0.715
      ],
      [
       0.36,
-      1.326,
-      0.711
-     ],
-     [
-      0.41,
-      1.286,
-      0.706
-     ],
-     [
-      0.46,
-      1.231,
-      0.702
-     ],
-     [
-      0.51,
-      1.178,
-      0.699
-     ],
-     [
-      0.56,
-      1.157,
-      0.698
-     ],
-     [
-      0.61,
-      1.13,
-      0.697
-     ],
-     [
-      0.66,
-      1.094,
-      0.698
-     ],
-     [
-      0.71,
-      1.081,
-      0.7
-     ],
-     [
-      0.76,
-      1.054,
-      0.703
-     ],
-     [
-      0.81,
-      1.018,
-      0.706
-     ],
-     [
-      0.86,
-      0.991,
+      1.317,
       0.709
      ],
      [
+      0.41,
+      1.277,
+      0.703
+     ],
+     [
+      0.46,
+      1.222,
+      0.699
+     ],
+     [
+      0.51,
+      1.17,
+      0.696
+     ],
+     [
+      0.56,
+      1.149,
+      0.695
+     ],
+     [
+      0.61,
+      1.121,
+      0.694
+     ],
+     [
+      0.66,
+      1.085,
+      0.695
+     ],
+     [
+      0.71,
+      1.073,
+      0.697
+     ],
+     [
+      0.76,
+      1.045,
+      0.7
+     ],
+     [
+      0.81,
+      1.007,
+      0.703
+     ],
+     [
+      0.86,
+      0.981,
+      0.707
+     ],
+     [
       0.91,
-      0.953,
-      0.713
+      0.943,
+      0.711
      ],
      [
       0.96,
-      0.582,
-      0.716
+      0.576,
+      0.714
      ]
     ]
    },
@@ -382,19 +514,19 @@
     "title": "What If You Jumped Into a Hole Through Earth? 🕳️🌍 #shorts",
     "published": "2026-12-03T12:00:50+00:00",
     "duration": "PT17S",
-    "views": 3886,
-    "engagedViews": 1647,
-    "estimatedMinutesWatched": 830,
+    "views": 3917,
+    "engagedViews": 1659,
+    "estimatedMinutesWatched": 839,
     "averageViewDuration": 22,
-    "averageViewPercentage": 130.26,
+    "averageViewPercentage": 130.91,
     "likes": 24,
     "comments": 0,
     "shares": 0,
     "subscribersGained": 2,
     "subscribersLost": 1,
     "traffic_sources": {
-     "SHORTS": 3724,
-     "YT_SEARCH": 120,
+     "SHORTS": 3762,
+     "YT_SEARCH": 123,
      "YT_OTHER_PAGE": 15,
      "YT_CHANNEL": 14,
      "NO_LINK_OTHER": 1,
@@ -405,102 +537,102 @@
     "retention": [
      [
       0.01,
-      1.995,
+      2.001,
       0.716
      ],
      [
       0.06,
-      1.918,
+      1.923,
       0.712
      ],
      [
       0.11,
-      1.786,
+      1.791,
       0.709
      ],
      [
       0.16,
-      1.666,
+      1.671,
       0.706
      ],
      [
       0.21,
-      1.603,
-      0.703
+      1.609,
+      0.704
      ],
      [
       0.26,
-      1.553,
-      0.7
+      1.559,
+      0.701
      ],
      [
       0.31,
-      1.487,
-      0.697
+      1.493,
+      0.698
      ],
      [
       0.36,
-      1.437,
-      0.694
+      1.444,
+      0.695
      ],
      [
       0.41,
-      1.401,
-      0.691
+      1.408,
+      0.692
      ],
      [
       0.46,
-      1.359,
-      0.689
-     ],
-     [
-      0.51,
-      1.324,
-      0.688
-     ],
-     [
-      0.56,
-      1.293,
-      0.688
-     ],
-     [
-      0.61,
-      1.277,
-      0.688
-     ],
-     [
-      0.66,
-      1.263,
-      0.689
-     ],
-     [
-      0.71,
-      1.209,
+      1.366,
       0.69
      ],
      [
+      0.51,
+      1.331,
+      0.689
+     ],
+     [
+      0.56,
+      1.3,
+      0.689
+     ],
+     [
+      0.61,
+      1.283,
+      0.689
+     ],
+     [
+      0.66,
+      1.269,
+      0.69
+     ],
+     [
+      0.71,
+      1.213,
+      0.691
+     ],
+     [
       0.76,
-      1.151,
+      1.155,
       0.691
      ],
      [
       0.81,
-      1.119,
-      0.69
+      1.124,
+      0.691
      ],
      [
       0.86,
-      1.079,
-      0.689
+      1.084,
+      0.69
      ],
      [
       0.91,
-      1.041,
+      1.046,
       0.688
      ],
      [
       0.96,
-      0.704,
+      0.71,
       0.686
      ]
     ]
@@ -1648,12 +1780,6 @@
   ],
   "daily": [
    {
-    "day": "2026-11-06",
-    "views": 0,
-    "estimatedMinutesWatched": 0,
-    "subscribersGained": 0
-   },
-   {
     "day": "2026-11-07",
     "views": 0,
     "estimatedMinutesWatched": 0,
@@ -1817,7 +1943,7 @@
    },
    {
     "day": "2026-12-04",
-    "views": 2283,
+    "views": 2277,
     "estimatedMinutesWatched": 323,
     "subscribersGained": 1
    },
@@ -1826,6 +1952,12 @@
     "views": 1507,
     "estimatedMinutesWatched": 177,
     "subscribersGained": 1
+   },
+   {
+    "day": "2026-12-06",
+    "views": 1531,
+    "estimatedMinutesWatched": 189,
+    "subscribersGained": 1
    }
   ]
  },
@@ -1833,10 +1965,20 @@
   "account": {
    "id": "17841471851486149",
    "followers_count": 0,
-   "media_count": 13,
+   "media_count": 14,
    "username": "thespacecut"
   },
   "media": [
+   {
+    "id": "18184455217431202",
+    "timestamp": "2026-12-08T11:00:56+0000",
+    "like_count": 0,
+    "comments_count": 1,
+    "media_product_type": "REELS",
+    "permalink": "https://www.instagram.com/reel/Dgr2Oq0BN8-/",
+    "caption": "What if Earth stopped spinning? 🌍🛑",
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AcVNzppqW_gxMUeHV6SQjaP"
+   },
    {
     "id": "18122067635046798",
     "timestamp": "2026-12-07T11:01:01+0000",
@@ -1845,7 +1987,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgpRcbMzsDi/",
     "caption": "You send \"HI\" to Voyager 1. 📡",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"A69bbbHqnaytnEj3fSnuwjk"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"ADJprQs4RjN5zeQqanJQxFP"
    },
    {
     "id": "18140343298737547",
@@ -1855,7 +1997,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgmsoMAxIz1/",
     "caption": "What if the Moon fell to Earth? 🌕💥",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"Ag_t5VSuh-7m-p3z8Ho-XI7"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AlaS34-XCfPR76PUXd_CrE5"
    },
    {
     "id": "17912425536333022",
@@ -1865,7 +2007,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgkH1qlRTjz/",
     "caption": "How long to WALK to the edge of the universe? 🚶🌌",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"A_Q8SsN5z44tupsCZ111ly4"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AJCqP_GBHU7hx1I3hESLfVW"
    },
    {
     "id": "18149892076575572",
@@ -1875,7 +2017,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/Dghi_zWuvQL/",
     "caption": "What if you jumped into a hole through the Earth? 🕳️🌍",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"Ap-sgmAFxIBCBGDLkKJKWPg"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AwnDhe4qOm6xUToxXscOtYz"
    },
    {
     "id": "18062487518589921",
@@ -1885,7 +2027,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/Dge-R30RoaJ/",
     "caption": "How long to DRIVE to the Moon? 🚗🌕",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"A3uBjlFwA8JxwE2M99nIo1d"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"A8EKyCvm-bhWK3FzZcozylA"
    },
    {
     "id": "17916708111589349",
@@ -1895,7 +2037,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgcZZfNxEI6/",
     "caption": "What if Earth just stopped orbiting? 🌍☀️",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AkyPRNxes76a05tOSNWetCS"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AMzeXUdyKYHI8Ye_VuWQ0aP"
    },
    {
     "id": "18138191743664214",
@@ -1905,7 +2047,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgZ0rQrHAGu/",
     "caption": "You just fell into a black hole. ⚫",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"ATw_UvT3OcQONLKaL3AX0un"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"A52uDHkxLIL9vUSHTXRZjz8"
    },
    {
     "id": "17892257892688594",
@@ -1915,7 +2057,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgXP3ZPDZ2H/",
     "caption": "The Sun just vanished. Would you notice? ☀️",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AqEtMz6SLGfqzsmyCIYuhG0"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"Ah3feuizSQ5xHS0FHUA8CAC"
    },
    {
     "id": "18143108857555682",
@@ -1925,7 +2067,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgUrId1Cr_Q/",
     "caption": "There's a hole in the universe. 🕳️",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"Aii8CcnoXIkiAvN09LsXSCo"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"ApUBqTu73INF-toobM6wjf0"
    },
    {
     "id": "17994912965862761",
@@ -1935,7 +2077,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgSGSK3GT4_/",
     "caption": "This spoon outweighs all of humanity. 🥄",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AH7AgMeTZlYFUlsrIo6N4Jh"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"Awjwd91egRUrm_emwJFqqvj"
    },
    {
     "id": "18102169082391120",
@@ -1945,7 +2087,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgPhjlfAmzL/",
     "caption": "Leaving Earth at the speed of light 🚀",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"APaRCiy6fwNR7y0pEjWAaeZ"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"ApaztHjj-Jn1IFz6zVDOktf"
    },
    {
     "id": "18029047625930935",
@@ -1955,7 +2097,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgM8susimRg/",
     "caption": "Think Earth is big? 🌍",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AVWiPAEBYnBOe3OQZdRFc2J"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"AbsenpbRZUlywowHSA6MEoW"
    },
    {
     "id": "18129595048923976",
@@ -1965,7 +2107,7 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgLp_tLToR4/",
     "caption": "You are somewhere in here. 🌌",
-    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"Av7pGBc4VxJEi9gS9mC5A7M"
+    "insights_error": "{\"error\": {\"message\": \"(#10) Application does not have permission for this action\", \"code\": 10, \"type\": \"OAuthException\", \"fbtrace_id\": \"A3vKhO3MecM-ahSmYaWSeVg"
    }
   ]
  }
