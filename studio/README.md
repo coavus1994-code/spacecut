@@ -26,6 +26,7 @@ python studio/make.py moonfall                      # 최종: 오디오 + 영상
 | `scenes/nospin.py` | What if Earth stopped spinning? (12/7 YT) |
 | `scenes/jupiter2.py` | What if you jumped into Jupiter? (12/8 YT). 장면 6개 + 단면도 YOU 핀, story-time 되감기 |
 | `scenes/cliff2.py` | Tallest cliff in the solar system, Miranda (12/9 YT). 넓은 오프닝 → 추적 카메라, 고도 눈금, 지구 비교물 |
+| `scenes/weigh.py` | What would you weigh on the Sun? (12/10 YT). 체중계 들고 행성 점프(지구→달→토성→목성→태양→중성자별→지구), 착지 후 행성별 연기, 되감기 없는 펀치라인 루프 |
 | `scenes/astro.py` | 정면 우주인 + 포즈 블렌딩(stand/crouch/leap/spread/selfie/land) |
 | `scenes/walk2.py` | How long to WALK to the edge of the universe? (12/4 YT). 미니맵, 세대 교대, 카메라 줌 포함 |
 | `scenes/walk.py` | walk2의 기반(타임라인·도로·천체). 단독 사용하지 않음 |
