@@ -146,6 +146,18 @@ def ig_get(path, **params):
     return j
 
 
+def ig_token_info():
+    tok = os.environ.get('IG_TOKEN', '')
+    info = {'kind': 'facebook(EAA)' if tok.startswith('EAA') else 'instagram(IGAA)' if tok.startswith('IG') else 'unknown'}
+    try:
+        if tok.startswith('EAA'):
+            perms = ig_get('me/permissions').get('data', [])
+            info['granted'] = sorted(p['permission'] for p in perms if p.get('status') == 'granted')
+    except Exception as e:
+        info['error'] = str(e)[:160]
+    return info
+
+
 def instagram():
     acct = {}
     try:
@@ -171,7 +183,7 @@ def instagram():
             media.append(item)
     except Exception as e:
         media = [{'error': str(e)}]
-    return {'account': acct, 'media': media}
+    return {'account': acct, 'token': ig_token_info(), 'media': media}
 
 
 def main():
