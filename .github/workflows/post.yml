@@ -3,7 +3,12 @@ name: daily-post
 on:
   schedule:
     # GitHub cron is often late or skipped, so fire several times; done.json makes
-    # repeat runs no-ops. Runs before 20:00 KST wait for Instagram time.
+    # repeat runs no-ops. Runs before a platform's time wait for it (IG default 09:30 KST
+    # = US-East evening; older queue days may still say 20:00).
+    - cron: '50 23 * * *'   # 08:50 KST (waits for 09:30 IG)
+    - cron: '20 0 * * *'    # 09:20 KST
+    - cron: '45 0 * * *'    # 09:45 KST (posts IG immediately if still missing)
+    - cron: '30 1 * * *'    # 10:30 KST
     - cron: '20 10 * * *'   # 19:20 KST
     - cron: '45 10 * * *'   # 19:45 KST
     - cron: '10 11 * * *'   # 20:10 KST (posts IG immediately if still missing)

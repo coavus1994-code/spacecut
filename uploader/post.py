@@ -9,7 +9,7 @@ meta.json:
   "thumb_offset_ms": 900,
   "yt_title": "... #shorts",
   "yt_description": "...",
-  "ig_time": "20:00",     # KST, optional
+  "ig_time": "09:30",     # KST, optional (09:30 KST = US-East evening)
   "yt_time": "21:00"      # KST, optional
 }
 
@@ -198,7 +198,7 @@ def main():
             errors.append(f'YT: {e}'); log(errors[-1])
 
     if a.only != 'yt' and 'ig' not in done:
-        target = kst_at(day, meta.get('ig_time', '20:00'))
+        target = kst_at(day, meta.get('ig_time', '09:30'))
         wait = (target - dt.datetime.now(KST)).total_seconds()
         if wait > MAX_IG_WAIT_MIN * 60 and not a.now and not a.dry:
             # GitHub cron can fire many hours late/early relative to IG time;
