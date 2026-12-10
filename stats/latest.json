@@ -1,32 +1,39 @@
 {
- "taken_at": "2026-12-10T09:51+09:00",
+ "taken_at": "2026-12-10T23:20+09:00",
  "youtube": [
+  {
+   "id": "ioZ1CT3Fpd8",
+   "title": "What Would You Weigh on the Sun? ⚖️☀️ #shorts",
+   "published": "2026-12-10T12:02:10+00:00",
+   "views": 496,
+   "likes": 3
+  },
   {
    "id": "fXoXOZo087A",
    "title": "How Long to Fall Off the Tallest Cliff in the Solar System? 🧗 #shorts",
    "published": "2026-12-09T12:02:09+00:00",
-   "views": 1026,
+   "views": 1085,
    "likes": 5
   },
   {
    "id": "jw6S6cYdAtU",
    "title": "What If You Jumped Into Jupiter? 🪐⬇️ #shorts",
    "published": "2026-12-08T12:02:10+00:00",
-   "views": 1415,
+   "views": 1460,
    "likes": 11
   },
   {
    "id": "knHFK-cbXGw",
    "title": "What If Earth Stopped Spinning? 🌍🛑 #shorts",
    "published": "2026-12-07T12:03:19+00:00",
-   "views": 1601,
+   "views": 1618,
    "likes": 9
   },
   {
    "id": "ZSP7qhX5Cm0",
    "title": "How Long Does \"Hi\" Take to Reach Voyager 1? 📡 #shorts",
    "published": "2026-12-06T12:01:33+00:00",
-   "views": 1662,
+   "views": 1679,
    "likes": 9
   },
   {
@@ -40,7 +47,7 @@
    "id": "CxLwWDR9VWM",
    "title": "How Long to WALK to the Edge of the Universe? 🚶🌌 #shorts",
    "published": "2026-12-04T12:02:32+00:00",
-   "views": 1705,
+   "views": 1706,
    "likes": 11
   },
   {
@@ -55,7 +62,7 @@
    "title": "How Long to Drive to the Moon? 🚗🌕 #shorts",
    "published": "2026-12-02T12:01:25+00:00",
    "views": 1472,
-   "likes": 18
+   "likes": 17
   },
   {
    "id": "8NDT8h81w-Q",
@@ -98,13 +105,6 @@
    "published": "2026-11-25T22:00:13+00:00",
    "views": 1238,
    "likes": 11
-  },
-  {
-   "id": "4qd3Bao6kdg",
-   "title": "Earth vs. the biggest stars in the universe 🤯 #shorts",
-   "published": "2026-11-24T22:00:06+00:00",
-   "views": 521,
-   "likes": 8
   }
  ],
  "youtube_analytics": {
@@ -112,11 +112,19 @@
   "channel": {
    "id": "UCfTcsgpm_wo-op9tyklblYA",
    "title": "The Space Cut",
-   "viewCount": 20037,
-   "subscriberCount": 10,
-   "videoCount": 16
+   "viewCount": 21312,
+   "subscriberCount": 11,
+   "videoCount": 17
   },
   "videos": [
+   {
+    "id": "ioZ1CT3Fpd8",
+    "title": "What Would You Weigh on the Sun? ⚖️☀️ #shorts",
+    "published": "2026-12-10T12:02:10+00:00",
+    "duration": "PT16S",
+    "traffic_sources": {},
+    "retention": []
+   },
    {
     "id": "fXoXOZo087A",
     "title": "How Long to Fall Off the Tallest Cliff in the Solar System? 🧗 #shorts",
@@ -274,8 +282,8 @@
     "subscribersGained": 2,
     "subscribersLost": 1,
     "traffic_sources": {
-     "SHORTS": 1477,
-     "YT_SEARCH": 48,
+     "SHORTS": 1475,
+     "YT_SEARCH": 46,
      "YT_CHANNEL": 4,
      "YT_OTHER_PAGE": 2,
      "NO_LINK_OTHER": 0
@@ -283,38 +291,38 @@
     "retention": [
      [
       0.01,
-      1.66,
+      1.661,
       0.701
      ],
      [
       0.06,
-      1.58,
+      1.581,
       0.693
      ],
      [
       0.11,
-      1.481,
-      0.683
+      1.482,
+      0.684
      ],
      [
       0.16,
-      1.442,
-      0.674
+      1.443,
+      0.675
      ],
      [
       0.21,
-      1.396,
-      0.664
+      1.397,
+      0.665
      ],
      [
       0.26,
       1.359,
-      0.655
+      0.656
      ],
      [
       0.31,
       1.281,
-      0.646
+      0.647
      ],
      [
       0.36,
@@ -323,63 +331,63 @@
      ],
      [
       0.41,
-      1.154,
-      0.63
+      1.155,
+      0.631
      ],
      [
       0.46,
-      1.104,
-      0.624
+      1.106,
+      0.625
      ],
      [
       0.51,
-      1.06,
-      0.619
+      1.062,
+      0.62
      ],
      [
       0.56,
-      1.015,
+      1.017,
       0.616
      ],
      [
       0.61,
-      1.002,
-      0.613
+      1.004,
+      0.614
      ],
      [
       0.66,
-      0.974,
+      0.976,
       0.613
      ],
      [
       0.71,
-      0.922,
-      0.613
+      0.924,
+      0.614
      ],
      [
       0.76,
-      0.859,
+      0.86,
       0.615
      ],
      [
       0.81,
-      0.812,
-      0.617
+      0.814,
+      0.618
      ],
      [
       0.86,
-      0.732,
+      0.734,
       0.621
      ],
      [
       0.91,
-      0.699,
-      0.624
+      0.7,
+      0.625
      ],
      [
       0.96,
-      0.429,
-      0.627
+      0.43,
+      0.628
      ]
     ]
    },
@@ -392,7 +400,7 @@
     "engagedViews": 420,
     "estimatedMinutesWatched": 141,
     "averageViewDuration": 16,
-    "averageViewPercentage": 102.24,
+    "averageViewPercentage": 102.44,
     "likes": 11,
     "comments": 0,
     "shares": 0,
@@ -649,7 +657,16 @@
     "shares": 0,
     "subscribersGained": 2,
     "subscribersLost": 1,
-    "traffic_sources_error": "{\"code\": 500, \"message\": \"Internal error encountered.\", \"errors\": [{\"message\": \"Internal error encountered.\", \"domain\": \"global\", \"reason\": \"backendError\"}], \"s",
+    "traffic_sources": {
+     "SHORTS": 3764,
+     "YT_SEARCH": 123,
+     "YT_CHANNEL": 16,
+     "YT_OTHER_PAGE": 15,
+     "NO_LINK_OTHER": 1,
+     "SUBSCRIBER": 1,
+     "PLAYLIST": 1,
+     "RELATED_VIDEO": 0
+    },
     "retention": [
      [
       0.01,
@@ -1637,133 +1654,6 @@
       0.771
      ]
     ]
-   },
-   {
-    "id": "4qd3Bao6kdg",
-    "title": "Earth vs. the biggest stars in the universe 🤯 #shorts",
-    "published": "2026-11-24T22:00:06+00:00",
-    "duration": "PT20S",
-    "views": 521,
-    "engagedViews": 134,
-    "estimatedMinutesWatched": 47,
-    "averageViewDuration": 17,
-    "averageViewPercentage": 87.9,
-    "likes": 8,
-    "comments": 1,
-    "shares": 1,
-    "subscribersGained": 1,
-    "subscribersLost": 0,
-    "traffic_sources": {
-     "SHORTS": 463,
-     "YT_SEARCH": 29,
-     "YT_CHANNEL": 22,
-     "YT_OTHER_PAGE": 4,
-     "NO_LINK_OTHER": 1,
-     "SUBSCRIBER": 1,
-     "EXT_URL": 1
-    },
-    "retention": [
-     [
-      0.01,
-      1.433,
-      0.637
-     ],
-     [
-      0.06,
-      1.381,
-      0.578
-     ],
-     [
-      0.11,
-      1.336,
-      0.547
-     ],
-     [
-      0.16,
-      1.306,
-      0.537
-     ],
-     [
-      0.21,
-      1.298,
-      0.532
-     ],
-     [
-      0.26,
-      1.164,
-      0.53
-     ],
-     [
-      0.31,
-      1.06,
-      0.53
-     ],
-     [
-      0.36,
-      0.978,
-      0.533
-     ],
-     [
-      0.41,
-      0.963,
-      0.544
-     ],
-     [
-      0.46,
-      0.866,
-      0.565
-     ],
-     [
-      0.51,
-      0.813,
-      0.596
-     ],
-     [
-      0.56,
-      0.776,
-      0.632
-     ],
-     [
-      0.61,
-      0.754,
-      0.665
-     ],
-     [
-      0.66,
-      0.746,
-      0.692
-     ],
-     [
-      0.71,
-      0.731,
-      0.713
-     ],
-     [
-      0.76,
-      0.694,
-      0.729
-     ],
-     [
-      0.81,
-      0.657,
-      0.743
-     ],
-     [
-      0.86,
-      0.612,
-      0.762
-     ],
-     [
-      0.91,
-      0.552,
-      0.786
-     ],
-     [
-      0.96,
-      0.507,
-      0.811
-     ]
-    ]
    }
   ],
   "daily": [
@@ -1953,7 +1843,7 @@
   "account": {
    "id": "17841471851486149",
    "followers_count": 0,
-   "media_count": 15,
+   "media_count": 16,
    "username": "thespacecut"
   },
   "token": {
@@ -1971,6 +1861,21 @@
   },
   "media": [
    {
+    "id": "18148847692609787",
+    "timestamp": "2026-12-10T00:51:54+0000",
+    "like_count": 0,
+    "comments_count": 1,
+    "media_product_type": "REELS",
+    "permalink": "https://www.instagram.com/reel/Dgv6Hebx38q/",
+    "caption": "Jump off the tallest cliff in the solar system. 🧗",
+    "views": 9,
+    "reach": 6,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 8488
+   },
+   {
     "id": "18103846466434698",
     "timestamp": "2026-12-09T11:01:26+0000",
     "like_count": 2,
@@ -1979,7 +1884,7 @@
     "permalink": "https://www.instagram.com/reel/DgubE9wg223/",
     "caption": "You just jumped into Jupiter. There is no ground. 🪐",
     "views": 150,
-    "reach": 116,
+    "reach": 117,
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
@@ -1998,7 +1903,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 1,
-    "ig_reels_avg_watch_time": 28103
+    "ig_reels_avg_watch_time": 21569
    },
    {
     "id": "18122067635046798",
@@ -2024,7 +1929,7 @@
     "permalink": "https://www.instagram.com/reel/DgmsoMAxIz1/",
     "caption": "What if the Moon fell to Earth? 🌕💥",
     "views": 187,
-    "reach": 125,
+    "reach": 126,
     "saved": 0,
     "shares": 0,
     "total_interactions": 2,
