@@ -375,6 +375,21 @@ def icon(c, kind, cx, cy, s=1.0, a=1.0, t=0.0):
     elif kind == "neptune":
         c.drawCircle(0, 0, 28, P("#3E66D8", a)); c.drawRect(skia.Rect.MakeLTRB(-27, -4, 27, 6), P("#5A86F0", a))
         c.drawOval(skia.Rect.MakeLTRB(2, -2, 14, 5), P("#1E2E86", a))
+    elif kind == "venus":
+        c.drawCircle(0, 0, 28, P("#E9C886", a))
+        for yy, hh, cc in ((-13, 6, "#F6E2B0"), (-1, 7, "#D4A762"), (11, 5, "#F6E2B0")):
+            c.drawRect(skia.Rect.MakeLTRB(-26, yy - hh / 2, 26, yy + hh / 2), P(cc, a))
+        c.drawCircle(0, 0, 27, P("#FFF1D0", 0.8 * a, stroke=3))
+    elif kind == "drop":
+        pth = skia.Path(); pth.moveTo(0, -30); pth.cubicTo(14, -10, 22, 2, 22, 10)
+        pth.cubicTo(22, 24, 12, 30, 0, 30); pth.cubicTo(-12, 30, -22, 24, -22, 10); pth.cubicTo(-22, 2, -14, -10, 0, -30); pth.close()
+        c.drawPath(pth, P("#D8F04A", a)); c.drawCircle(-8, 12, 5, P(WHITE, 0.7 * a))
+    elif kind == "thermo":
+        rrect(c, -9, -30, 9, 14, 9, P("#F4F6FF", a)); c.drawCircle(0, 18, 14, P(RED, a))
+        c.drawRect(skia.Rect.MakeLTRB(-4, -18, 4, 14), P(RED, a))
+    elif kind == "lander":
+        c.drawOval(skia.Rect.MakeLTRB(-30, 14, 30, 26), P("#8C93C0", a)); c.drawCircle(0, 0, 17, P("#C9CCD8", a))
+        rrect(c, -22, -26, 22, -18, 4, P("#E8ECFF", a)); c.drawLine(0, -18, 0, -14, P("#E8ECFF", a, stroke=4))
     elif kind == "slow":
         c.drawCircle(0, 0, 28, P("#F4F6FF", a, stroke=4)); c.drawLine(0, 0, 0, -18, P(GOLD, a, stroke=4))
         c.drawLine(0, 0, -12, 8, P(GOLD, a, stroke=4))
