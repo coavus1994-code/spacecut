@@ -1,39 +1,46 @@
 {
- "taken_at": "2026-12-11T09:31+09:00",
+ "taken_at": "2026-12-11T23:55+09:00",
  "youtube": [
+  {
+   "id": "4cRZj_HCeh4",
+   "title": "How Fast Are You Moving Right Now? 🌍💨 #shorts",
+   "published": "2026-12-11T12:02:53+00:00",
+   "views": 812,
+   "likes": 13
+  },
   {
    "id": "ioZ1CT3Fpd8",
    "title": "What Would You Weigh on the Sun? ⚖️☀️ #shorts",
    "published": "2026-12-10T12:02:10+00:00",
-   "views": 875,
-   "likes": 3
+   "views": 911,
+   "likes": 4
   },
   {
    "id": "fXoXOZo087A",
    "title": "How Long to Fall Off the Tallest Cliff in the Solar System? 🧗 #shorts",
    "published": "2026-12-09T12:02:09+00:00",
-   "views": 1113,
+   "views": 1210,
    "likes": 5
   },
   {
    "id": "jw6S6cYdAtU",
    "title": "What If You Jumped Into Jupiter? 🪐⬇️ #shorts",
    "published": "2026-12-08T12:02:10+00:00",
-   "views": 1461,
+   "views": 1462,
    "likes": 11
   },
   {
    "id": "knHFK-cbXGw",
    "title": "What If Earth Stopped Spinning? 🌍🛑 #shorts",
    "published": "2026-12-07T12:03:19+00:00",
-   "views": 1625,
+   "views": 1626,
    "likes": 9
   },
   {
    "id": "ZSP7qhX5Cm0",
    "title": "How Long Does \"Hi\" Take to Reach Voyager 1? 📡 #shorts",
    "published": "2026-12-06T12:01:33+00:00",
-   "views": 1681,
+   "views": 1684,
    "likes": 9
   },
   {
@@ -47,7 +54,7 @@
    "id": "CxLwWDR9VWM",
    "title": "How Long to WALK to the Edge of the Universe? 🚶🌌 #shorts",
    "published": "2026-12-04T12:02:32+00:00",
-   "views": 1706,
+   "views": 1711,
    "likes": 11
   },
   {
@@ -98,13 +105,6 @@
    "published": "2026-11-26T22:00:39+00:00",
    "views": 1146,
    "likes": 10
-  },
-  {
-   "id": "s0VuBw6n2uk",
-   "title": "Leaving Earth at the speed of light 🚀 #shorts",
-   "published": "2026-11-25T22:00:13+00:00",
-   "views": 1238,
-   "likes": 11
   }
  ],
  "youtube_analytics": {
@@ -112,11 +112,19 @@
   "channel": {
    "id": "UCfTcsgpm_wo-op9tyklblYA",
    "title": "The Space Cut",
-   "viewCount": 21401,
-   "subscriberCount": 11,
-   "videoCount": 17
+   "viewCount": 22350,
+   "subscriberCount": 12,
+   "videoCount": 18
   },
   "videos": [
+   {
+    "id": "4cRZj_HCeh4",
+    "title": "How Fast Are You Moving Right Now? 🌍💨 #shorts",
+    "published": "2026-12-11T12:02:53+00:00",
+    "duration": "PT16S",
+    "traffic_sources": {},
+    "retention": []
+   },
    {
     "id": "ioZ1CT3Fpd8",
     "title": "What Would You Weigh on the Sun? ⚖️☀️ #shorts",
@@ -273,9 +281,9 @@
     "subscribersGained": 0,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 1455,
-     "YT_SEARCH": 41,
-     "YT_OTHER_PAGE": 12,
+     "SHORTS": 1448,
+     "YT_SEARCH": 47,
+     "YT_OTHER_PAGE": 10,
      "YT_CHANNEL": 7,
      "NO_LINK_OTHER": 0
     },
@@ -292,7 +300,7 @@
      ],
      [
       0.11,
-      1.593,
+      1.592,
       0.728
      ],
      [
@@ -302,53 +310,53 @@
      ],
      [
       0.21,
-      1.482,
+      1.481,
       0.718
      ],
      [
       0.26,
-      1.472,
+      1.471,
       0.711
      ],
      [
       0.31,
-      1.419,
+      1.418,
       0.703
      ],
      [
       0.36,
-      1.329,
+      1.328,
       0.695
      ],
      [
       0.41,
-      1.27,
+      1.269,
       0.686
      ],
      [
       0.46,
-      1.217,
+      1.216,
       0.679
      ],
      [
       0.51,
-      1.183,
+      1.182,
       0.671
      ],
      [
       0.56,
-      1.141,
+      1.139,
       0.665
      ],
      [
       0.61,
-      1.119,
+      1.117,
       0.66
      ],
      [
       0.66,
-      1.076,
-      0.655
+      1.075,
+      0.656
      ],
      [
       0.71,
@@ -377,7 +385,7 @@
      ],
      [
       0.96,
-      0.484,
+      0.485,
       0.661
      ]
     ]
@@ -387,8 +395,8 @@
     "title": "How Long Does \"Hi\" Take to Reach Voyager 1? 📡 #shorts",
     "published": "2026-12-06T12:01:33+00:00",
     "duration": "PT16S",
-    "views": 1605,
-    "engagedViews": 569,
+    "views": 1601,
+    "engagedViews": 568,
     "estimatedMinutesWatched": 190,
     "averageViewDuration": 16,
     "averageViewPercentage": 103.79,
@@ -649,8 +657,8 @@
     "subscribersGained": 0,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 1612,
-     "YT_SEARCH": 83,
+     "SHORTS": 1611,
+     "YT_SEARCH": 81,
      "YT_CHANNEL": 9,
      "YT_OTHER_PAGE": 4,
      "NO_LINK_OTHER": 0
@@ -1643,133 +1651,6 @@
       0.745
      ]
     ]
-   },
-   {
-    "id": "s0VuBw6n2uk",
-    "title": "Leaving Earth at the speed of light 🚀 #shorts",
-    "published": "2026-11-25T22:00:13+00:00",
-    "duration": "PT22S",
-    "views": 1238,
-    "engagedViews": 544,
-    "estimatedMinutesWatched": 186,
-    "averageViewDuration": 18,
-    "averageViewPercentage": 84.5,
-    "likes": 11,
-    "comments": 1,
-    "shares": 0,
-    "subscribersGained": 2,
-    "subscribersLost": 0,
-    "traffic_sources": {
-     "SHORTS": 1176,
-     "YT_SEARCH": 40,
-     "YT_CHANNEL": 14,
-     "YT_OTHER_PAGE": 4,
-     "EXT_URL": 2,
-     "NO_LINK_OTHER": 1,
-     "PLAYLIST": 1
-    },
-    "retention": [
-     [
-      0.01,
-      1.421,
-      0.638
-     ],
-     [
-      0.06,
-      1.298,
-      0.577
-     ],
-     [
-      0.11,
-      1.213,
-      0.534
-     ],
-     [
-      0.16,
-      1.184,
-      0.504
-     ],
-     [
-      0.21,
-      1.123,
-      0.483
-     ],
-     [
-      0.26,
-      1.033,
-      0.471
-     ],
-     [
-      0.31,
-      0.971,
-      0.469
-     ],
-     [
-      0.36,
-      0.908,
-      0.475
-     ],
-     [
-      0.41,
-      0.877,
-      0.493
-     ],
-     [
-      0.46,
-      0.844,
-      0.522
-     ],
-     [
-      0.51,
-      0.803,
-      0.556
-     ],
-     [
-      0.56,
-      0.757,
-      0.588
-     ],
-     [
-      0.61,
-      0.721,
-      0.615
-     ],
-     [
-      0.66,
-      0.71,
-      0.636
-     ],
-     [
-      0.71,
-      0.675,
-      0.654
-     ],
-     [
-      0.76,
-      0.64,
-      0.67
-     ],
-     [
-      0.81,
-      0.627,
-      0.687
-     ],
-     [
-      0.86,
-      0.616,
-      0.708
-     ],
-     [
-      0.91,
-      0.574,
-      0.737
-     ],
-     [
-      0.96,
-      0.515,
-      0.771
-     ]
-    ]
    }
   ],
   "daily": [
@@ -1979,22 +1860,22 @@
    {
     "id": "18393383044230213",
     "timestamp": "2026-12-11T00:31:00+0000",
-    "like_count": 0,
+    "like_count": 3,
     "comments_count": 1,
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgychhtuTsI/",
     "caption": "Step on a bathroom scale on other worlds. ⚖️☀️",
-    "views": 0,
-    "reach": 0,
+    "views": 138,
+    "reach": 100,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 1,
-    "ig_reels_avg_watch_time": 0
+    "total_interactions": 4,
+    "ig_reels_avg_watch_time": 8266
    },
    {
     "id": "18148847692609787",
     "timestamp": "2026-12-10T00:51:54+0000",
-    "like_count": 0,
+    "like_count": 1,
     "comments_count": 1,
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/Dgv6Hebx38q/",
@@ -2003,13 +1884,13 @@
     "reach": 7,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 1,
-    "ig_reels_avg_watch_time": 7669
+    "total_interactions": 2,
+    "ig_reels_avg_watch_time": 6638
    },
    {
     "id": "18103846466434698",
     "timestamp": "2026-12-09T11:01:26+0000",
-    "like_count": 2,
+    "like_count": 3,
     "comments_count": 1,
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgubE9wg223/",
@@ -2018,13 +1899,13 @@
     "reach": 117,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 3,
-    "ig_reels_avg_watch_time": 8127
+    "total_interactions": 4,
+    "ig_reels_avg_watch_time": 7960
    },
    {
     "id": "18184455217431202",
     "timestamp": "2026-12-08T11:00:56+0000",
-    "like_count": 0,
+    "like_count": 1,
     "comments_count": 1,
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/Dgr2Oq0BN8-/",
@@ -2033,13 +1914,13 @@
     "reach": 1,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 1,
-    "ig_reels_avg_watch_time": 21569
+    "total_interactions": 2,
+    "ig_reels_avg_watch_time": 13419
    },
    {
     "id": "18122067635046798",
     "timestamp": "2026-12-07T11:01:01+0000",
-    "like_count": 1,
+    "like_count": 2,
     "comments_count": 1,
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgpRcbMzsDi/",
@@ -2048,13 +1929,13 @@
     "reach": 115,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 2,
-    "ig_reels_avg_watch_time": 9903
+    "total_interactions": 3,
+    "ig_reels_avg_watch_time": 9752
    },
    {
     "id": "18140343298737547",
     "timestamp": "2026-12-06T11:00:51+0000",
-    "like_count": 1,
+    "like_count": 2,
     "comments_count": 1,
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgmsoMAxIz1/",
@@ -2063,8 +1944,8 @@
     "reach": 126,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 2,
-    "ig_reels_avg_watch_time": 10781
+    "total_interactions": 3,
+    "ig_reels_avg_watch_time": 10625
    },
    {
     "id": "17912425536333022",
@@ -2079,12 +1960,12 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
-    "ig_reels_avg_watch_time": 9624
+    "ig_reels_avg_watch_time": 9503
    },
    {
     "id": "18149892076575572",
     "timestamp": "2026-12-04T11:00:29+0000",
-    "like_count": 1,
+    "like_count": 2,
     "comments_count": 1,
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/Dghi_zWuvQL/",
@@ -2093,13 +1974,13 @@
     "reach": 117,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 2,
-    "ig_reels_avg_watch_time": 10138
+    "total_interactions": 3,
+    "ig_reels_avg_watch_time": 9980
    },
    {
     "id": "18062487518589921",
     "timestamp": "2026-12-03T11:01:08+0000",
-    "like_count": 0,
+    "like_count": 1,
     "comments_count": 1,
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/Dge-R30RoaJ/",
@@ -2108,8 +1989,8 @@
     "reach": 117,
     "saved": 1,
     "shares": 0,
-    "total_interactions": 2,
-    "ig_reels_avg_watch_time": 8901
+    "total_interactions": 3,
+    "ig_reels_avg_watch_time": 8785
    },
    {
     "id": "17916708111589349",
@@ -2124,12 +2005,12 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
-    "ig_reels_avg_watch_time": 9154
+    "ig_reels_avg_watch_time": 9066
    },
    {
     "id": "18138191743664214",
     "timestamp": "2026-12-01T11:00:58+0000",
-    "like_count": 1,
+    "like_count": 2,
     "comments_count": 0,
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgZ0rQrHAGu/",
@@ -2138,13 +2019,13 @@
     "reach": 103,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 1,
-    "ig_reels_avg_watch_time": 5368
+    "total_interactions": 2,
+    "ig_reels_avg_watch_time": 5281
    },
    {
     "id": "17892257892688594",
     "timestamp": "2026-11-30T11:00:49+0000",
-    "like_count": 1,
+    "like_count": 2,
     "comments_count": 0,
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgXP3ZPDZ2H/",
@@ -2153,8 +2034,8 @@
     "reach": 111,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 1,
-    "ig_reels_avg_watch_time": 7572
+    "total_interactions": 2,
+    "ig_reels_avg_watch_time": 7525
    },
    {
     "id": "18143108857555682",
@@ -2169,12 +2050,12 @@
     "saved": 1,
     "shares": 0,
     "total_interactions": 5,
-    "ig_reels_avg_watch_time": 5818
+    "ig_reels_avg_watch_time": 5779
    },
    {
     "id": "17994912965862761",
     "timestamp": "2026-11-28T11:00:58+0000",
-    "like_count": 1,
+    "like_count": 2,
     "comments_count": 0,
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DgSGSK3GT4_/",
@@ -2183,8 +2064,8 @@
     "reach": 111,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 1,
-    "ig_reels_avg_watch_time": 8593
+    "total_interactions": 2,
+    "ig_reels_avg_watch_time": 8575
    },
    {
     "id": "18102169082391120",
