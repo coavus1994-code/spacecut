@@ -12,7 +12,8 @@ import math, random, sys
 import numpy as np
 import skia
 from flatkit import *
-from astro import draw_astro, blend
+from astro import blend
+from catastro import draw_cat, FOOT
 
 DUR = 15.0
 KEYS = [(2.0, -43.0), (3.6, 30.0), (7.2, 327.0), (10.4, 470.0)]
@@ -21,7 +22,7 @@ S_CLOUD, S_NICE, S_ACID, S_BELOW, S_GROUND, T_LAND = 2.0, 3.6, 4.9, 6.2, 8.6, 10
 T_PULL = 13.4
 
 # altitude (km) and fall minutes vs story time (from the drag simulation; visual interpolation between)
-ALT_KEYS = [(2.0, 70), (3.6, 55), (4.1, 55), (4.9, 54), (6.2, 48), (7.2, 17.4), (7.7, 17.4), (8.6, 11), (9.4, 4), (9.8, 0.8), (10.1, 0.08), (10.4, 0)]
+ALT_KEYS = [(2.0, 70), (3.6, 55), (4.1, 55), (4.9, 55), (6.2, 48), (7.2, 17.45), (7.7, 17.45), (8.6, 11), (9.4, 4), (9.8, 0.8), (10.1, 0.08), (10.4, 0)]
 # temperature vs altitude: VIRA-style profile (K -> C); surface set to the sourced ~470 C average
 T_OF_ALT = [(0, 470), (5, 424), (10, 385), (15, 348), (20, 306), (25, 264), (30, 223), (35, 180), (40, 143), (45, 110),
             (50, 77), (55, 29), (60, -10), (65, -30), (70, -43)]
@@ -131,10 +132,25 @@ def entry_trail(c, x, y, sc, a):
     c.drawCircle(x, y - 40 * sc, 150 * sc, P("#FFB060", 0.45 * a, blur=40 * sc))
 
 
+def mood(s):
+    """mascot expression per story beat"""
+    if s < S_NICE - 0.1:
+        return "shock"          # 360 km/h winds
+    if s < S_ACID:
+        return "hero"           # the nice layer
+    if s < S_BELOW:
+        return "worry"          # acid
+    if s < 7.7:
+        return "shock"          # oven / lead melts
+    if s < T_DIE:
+        return "worry"
+    return "shock"              # the lander dies
+
+
 def jumper_xy(s):
     q = s + 0.55
     u = ss(cl(q / 2.55))
-    return lerp(0.36, 0.95, u), lerp(930, 1060, u)
+    return lerp(0.6, 1.0, u), lerp(930, 1060, u)
 
 
 # ---------------------------------------------------------------- shots
@@ -153,7 +169,8 @@ def shot_space(c, s, t, drop=0.0):
     ay -= drop
     heat = cl((q - 0.6) / 1.6)
     entry_trail(c, W / 2, ay - 70 * sc, sc, heat)
-    draw_astro(c, W / 2 + 10 * math.sin(t * 2), ay, blend("leap", "spread", ss(cl(q / 0.8))), scale=sc,
+    draw_cat(c, W / 2 + 10 * math.sin(t * 2), ay, blend("leap", "spread", ss(cl(q / 0.8))), scale=sc, t=t,
+             expr="hero" if q < 1.9 else "shock",
                rot=8 * math.sin(t * 1.7), heat=heat * 0.6)
     w = seg(s, 1.55, 2.0)
     if 0 < w < 1:
@@ -250,7 +267,7 @@ def acid_rain(c, s, t, ax, ay):
 
 
 # ---------------------------------------------------------------- surface
-WALK_A, WALK_B, WALK_X = 10.75, 12.1, 540
+WALK_A, WALK_B, WALK_X = 10.75, 12.1, 580
 GROUND_Y = 1390          # where the feet touch at landing
 HORIZON = 1080
 
@@ -336,6 +353,9 @@ def draw_fall(c, s, t):
     if T_LAND - 0.25 <= s < T_LAND + 0.9:
         z = 1 + 0.12 * math.sin(math.pi * seg(s, T_LAND - 0.25, T_LAND + 0.9))
         fy = 1260
+    if S_BELOW <= s < T_LAND - 0.25:   # slow push-in through the haze so it never sits still
+        z = 1 + 0.14 * math.sin(math.pi * seg(s, S_BELOW, T_LAND - 0.25))
+        fy = 1150
     if s >= T_LAND + 0.5:      # push-in on the surface, then hard onto the lander as it dies
         z *= (1 + 0.3 * ss(seg(s, T_LAND + 0.4, 12.0))) * (1 + 0.25 * ss(seg(s, 12.0, 12.9)))
         fx, fy = lerp(640, 780, ss(seg(s, 12.0, 12.9))), 1300
@@ -347,18 +367,19 @@ def draw_fall(c, s, t):
         # haze sky dims into the surface sky as the ground rises
         c.drawRect(skia.Rect.MakeWH(W, H), P("#C86A30", 0.6 * ss(seg(s, S_GROUND, S_GROUND + 1.0))))
         shot_surface(c, s, t, off)
-        draw_lander(c, 840, GROUND_Y + 40 + off, a=ss(seg(s, 9.5, 9.9)), glow=bell(s, 12.0, 12.2, 12.8, 12.9), dead=ss(seg(s, T_DIE, T_DIE + 0.35)), t=t)
+        draw_lander(c, 840, GROUND_Y + 40 + off, a=cl((1530 - (GROUND_Y + 40 + off)) / 30),   # rises out from behind the caption scrim
+                    glow=bell(s, 12.0, 12.2, 12.8, 12.9), dead=ss(seg(s, T_DIE, T_DIE + 0.35)), t=t)
     wind = bell(s, S_CLOUD, S_CLOUD + 0.2, S_NICE - 0.15, S_NICE + 0.1)
     # astronaut: wind shoves sideways, relaxes in the nice layer, cooks below
     ax = W / 2 + 20 * math.sin(t * 1.3) - 120 * wind * (0.6 + 0.4 * math.sin(t * 5))
     ay = 1120 + 18 * math.sin(t * 2.1)
     landed = ss(seg(s, T_LAND - 0.15, T_LAND + 0.25))
     if s >= 9.4:
-        ay = lerp(ay, GROUND_Y - 142 * 0.95, ss(seg(s, 9.4, T_LAND)))
+        ay = lerp(ay, GROUND_Y - FOOT * 0.95, ss(seg(s, 9.4, T_LAND)))
         ax = lerp(ax, 420, ss(seg(s, 9.4, T_LAND)))
     walk = 0.0
     if s >= T_LAND:
-        ay = GROUND_Y - 142 * 0.95 + 14 * math.sin(math.pi * seg(s, T_LAND, T_LAND + 0.3))    # knees soak the bump
+        ay = GROUND_Y - FOOT * 0.95 + 14 * math.sin(math.pi * seg(s, T_LAND, T_LAND + 0.3))    # knees soak the bump
         wu = seg(s, WALK_A, WALK_B)
         ax = lerp(420, WALK_X, wu)
         walk = math.sin(math.pi * wu) ** 0.3 if 0 < wu < 1 else 0.0
@@ -385,9 +406,10 @@ def draw_fall(c, s, t):
                         la=pose["la"] + 0.3 * walk * ph, ra=pose["ra"] - 0.3 * walk * ph)
         rot = 4 * walk * math.sin(t * 9)
     if off is not None:   # contact shadow grows as the ground arrives
-        k = ss(seg(s, 10.0, T_LAND))
-        c.drawOval(skia.Rect.MakeLTRB(ax - 90 * k, GROUND_Y + off - 12, ax + 90 * k, GROUND_Y + off + 14), P("#2A120A", 0.45 * k))
-    draw_astro(c, ax, ay, pose, scale=0.95, rot=rot, heat=heat, glow=glow)
+        k = ss(seg(s, 9.45, 9.8)) * lerp(0.6, 1.0, seg(s, 9.8, T_LAND))
+        c.drawOval(skia.Rect.MakeLTRB(ax - 90 * k, GROUND_Y + off - 12, ax + 90 * k, GROUND_Y + off + 14), P("#2A120A", 0.55 * k))
+    csc = lerp(1.1, 0.95, ss(seg(s, 9.4, T_LAND)))     # mascot a bit bigger while falling, true size on the ground
+    draw_cat(c, ax, ay, pose, scale=csc, rot=rot, heat=heat, glow=glow, t=t, expr=mood(s))
     acid_rain(c, s, t, ax, ay)
     if s >= T_LAND:        # dust puff on touchdown, then smoke curls off the cooking suit
         u = seg(s, T_LAND, T_LAND + 0.9)
@@ -404,12 +426,13 @@ def draw_fall(c, s, t):
     # Venera tag
     va = bell(s, 12.0, 12.2, 13.2, 13.4)
     if va > 0:
-        L, T_ = 640, 880 + 20 * (1 - va)
+        L, T_ = 600, 760 + 20 * (1 - va)
         dead = s >= T_DIE
         rrect(c, L, T_, L + 400, T_ + 96, 20, P("#0B1030", 0.82 * va))
         rrect(c, L, T_, L + 400, T_ + 96, 20, P(RED if dead else GOLD, 0.9 * va, stroke=3))
         if dead and int(t * 6) % 2 == 0:
-            draw_text(c, "SIGNAL LOST", L + 200, T_ + 136, font(TF_BLACK, 30), P(RED, va), track=3)
+            rrect(c, L + 40, T_ + 108, L + 360, T_ + 162, 16, P("#0B1030", 0.85 * va))
+            draw_text(c, "SIGNAL LOST", L + 200, T_ + 148, font(TF_BLACK, 40), P(RED, va), track=3)
         draw_text(c, "VENERA 13  ·  1982", L + 200, T_ + 40, font(TF_XB, 26), P(WHITE, va), track=2)
         mins = int(min(127, 127 * seg(s, 12.1, 12.9)))
         draw_text(c, f"SURVIVED {mins} MIN", L + 200, T_ + 78, font(TF_BLACK, 28), P(GOLD, va), track=2)
@@ -431,13 +454,14 @@ def draw_rise(c, t):
         x = (j * 61) % W
         y = ((j * 233) + 4200 * (t - T_PULL)) % (H + 400) - 200
         c.drawLine(x, y, x, y + 220, P(WHITE, 0.35, stroke=5))
+        c.drawLine(x + 30, y + 400, x + 30, y + 560, P("#C89A5A", 0.45 * ss(seg(t, 13.8, 14.0)), stroke=6))
     g = 1 - ss(seg(t, T_PULL, T_PULL + 0.3))      # the ground and the cooking astronaut fall out of frame
     if g > 0:
         off = (1 - g) * 1400
         c.save(); c.translate(0, off)
         shot_surface(c, T_LAND + 3, t, 0)
         draw_lander(c, 840, GROUND_Y + 40)
-        draw_astro(c, WALK_X, GROUND_Y - 142 * 0.95, "stand", scale=0.95, heat=1.0)
+        draw_cat(c, WALK_X, GROUND_Y - FOOT * 0.95, "stand", scale=0.95, heat=1.0, t=t, expr="shock")
         c.restore()
     w = seg(t, 13.95, 14.25)        # cloud wipe out into space
     if 0 < w < 1:
@@ -510,10 +534,10 @@ def draw_hud(c, t):
     f = font(TF_NUM, 190)
     tw = text_w(fmt_temp(v), f)
     draw_text(c, "°C", W / 2 - 40 + tw / 2 * (1 + pop) + 70, 470 - 80, font(TF_NUM, 96), P(colr), align="c")
-    unit_text(c, "AROUND YOU", W / 2, 540, 9.0)
+    unit_text(c, "AROUND YOU" if s >= S_CLOUD else "AT THE CLOUD TOPS", W / 2, 540, 9.0)
     alt = interp(s, ALT_KEYS)
     if s < S_CLOUD:
-        desc = "AT THE CLOUD TOPS"
+        desc = "YOUR FIRST STOP, 70 KM UP"
     elif s < T_LAND:
         up = f"{alt:.0f} KM UP" if alt >= 1 else f"{alt * 1000:.0f} M UP"
         desc = f"{up}  ·  {interp(alt, MIN_OF_ALT):.0f} MIN INTO THE FALL"
@@ -529,19 +553,41 @@ def draw_hud(c, t):
 CAPS = [
     (0.85, 1.98, "IT LOOKS PEACEFUL.", "Venus is almost Earth's size.", WHITE, "venus"),
     (2.05, 3.55, "FIRST: 360 KM/H WINDS", "Stronger than a Category 5 hurricane.", WHITE, "wind"),
-    (3.62, 4.9, "NICEST SPOT IN THE SOLAR SYSTEM?", "~55 km up: about 30 °C. Room temperature!", MINT, "sun"),
-    (4.95, 6.15, "THEN IT RAINS ACID.", "These clouds are sulfuric acid.", WHITE, "drop"),
-    (6.25, 7.05, None, "Below the clouds: an oven.", WHITE, "thermo"),
-    (7.1, 8.55, "LEAD WOULD MELT HERE", "And you're still ~17 km up.", WHITE, "thermo"),
+    (3.62, 4.9, "SOLAR SYSTEM'S NICEST SPOT?", "~55 km up: ~30 °C. Room temp!", MINT, "sun"),
+    (4.95, 6.15, "THE CLOUDS? SULFURIC ACID.", "Thicker the deeper you go.", WHITE, "drop"),
+    (6.25, 8.55, "LEAD MELTS AT 327 °C", "You pass that ~17 km above the ground.", WHITE, "thermo"),
     (8.65, 10.35, "~1 HOUR OF FALLING...", "Air so thick you land at bike speed (est.)", WHITE, "slow"),
     (10.45, 11.95, "THE GROUND: ~470 °C", "90× Earth's air pressure.", GOLD, "boom"),
-    (12.0, 13.38, "THE RECORD: 127 MINUTES", "A Soviet lander, 1982. Then it died.", WHITE, "lander"),
+    (12.0, 13.38, "RECORD: 127 MINUTES", "Soviet lander, 1982. Then it died.", WHITE, "lander"),
     (13.42, 14.6, "STILL WANT TO JUMP?", "Venus: Earth's evil twin.", MINT, None),
 ]
 
 
+def caption_narrow(c, t, caps, y_title=1660, y_sub=1724, maxw=900):
+    """flatkit.caption with a narrower max width"""
+    for (t0, t1, title, sub, tc, ic) in caps:
+        if not (t0 <= t < t1):
+            continue
+        a_in = eout(seg(t, t0, t0 + 0.18))
+        a_out = 1 - seg(t, t1 - 0.15, t1) if t1 < 14.99 else 1.0
+        a = a_in * a_out
+        dy = (1 - a_in) * 30
+        ipop = max(0.01, back_out(seg(t, t0 + 0.05, t0 + 0.35), 2.2))
+        size = fit_size(title, TF_BLACK, 64, maxw - (96 if ic else 0))
+        f = font(TF_BLACK, size)
+        tw = text_w(title, f)
+        total = (94 if ic else 0) + tw
+        x0 = W / 2 - total / 2
+        if ic:
+            icon(c, ic, x0 + 36, y_title - size * 0.36 + dy, s=ipop, a=a, t=t)
+        shadow_text(c, title, x0 + (94 if ic else 0) + tw / 2, y_title + dy, f, tc, a)
+        if sub:
+            fs = font(TF_SEMI, fit_size(sub, TF_SEMI, 38, maxw))
+            shadow_text(c, sub, W / 2, y_sub + dy, fs, "#D6D8F5", a)
+
+
 def render(c, t):
-    sx, sy = shake_xy(t, [(0.0, 6, 0.25), (1.9, 10, 0.4), (2.2, 6, 1.2), (S_ACID, 6, 0.4), (T_LAND, 7, 0.4), (T_DIE, 9, 0.4), (T_PULL, 10, 0.5)])
+    sx, sy = shake_xy(t, [(0.0, 6, 0.25), (1.9, 10, 0.4), (2.2, 6, 1.2), (S_ACID, 6, 0.4), (T_LAND, 7, 0.4), (11.0, 3, 1.0), (T_DIE, 9, 0.4), (T_PULL, 10, 0.5)])
     c.save(); c.translate(sx, sy)
     if sx or sy:                     # overscan so the shake never shows the frame edge
         c.translate(W / 2, H / 2); c.scale(1.025, 1.025); c.translate(-W / 2, -H / 2)
@@ -551,19 +597,20 @@ def render(c, t):
     for (a_, b_, c_, d_) in ((1.72, 1.9, 1.98, 2.15), (13.98, 14.12, 14.22, 14.42)):
         f = bell(t, a_, b_, c_, d_)
         if f > 0:
-            c.drawRect(skia.Rect.MakeWH(W, H), P("#FFF6DE", 0.9 * f))
+            c.drawRect(skia.Rect.MakeWH(W, H), P("#FFF6DE", 0.75 * f))
     # the counter pops in once the hook has docked (a fresh event right where viewers usually drop at ~1 s);
     # it fades out again before the loop point so the last frame matches frame 0
     ha = ss(seg(t, 0.85, 1.05)) * (1 - ss(seg(t, 13.35, 13.55)))
-    ga = ss(seg(t, 0.85, 1.05)) * (1 - ss(seg(t, 14.3, 14.65)))       # top shade follows the docked header
+    ga = ss(seg(t, 0.85, 1.05)) * (1 - ss(seg(t, 13.95, 14.25)))       # top shade follows the docked header
     c.drawRect(skia.Rect.MakeLTRB(0, 0, W, 760), lin_grad(0, 0, 0, 760, [("#0B1030", 0.9 * ga), ("#0B1030", 0.82 * ha), ("#0B1030", 0.0)]))
-    c.drawRect(skia.Rect.MakeLTRB(0, 1520, W, H), lin_grad(0, 1520, 0, H, [("#0B1030", 0.0), ("#0B1030", 0.7), ("#0B1030", 0.88)]))
+    ba = ss(seg(t, 0.7, 0.9)) * (1 - ss(seg(t, 14.55, 14.8)))         # caption scrim only while captions show
+    c.drawRect(skia.Rect.MakeLTRB(0, 1520, W, H), lin_grad(0, 1520, 0, H, [("#0B1030", 0.0), ("#0B1030", 0.82 * ba), ("#0B1030", 0.94 * ba)]))
     if ha > 0:
         c.saveLayerAlpha(skia.Rect.MakeLTRB(0, 0, W, 760), int(255 * ha))
         draw_hud(c, t)
         c.restore()
-    HOOK.draw(c, t, alpha=1 - ss(seg(t, 14.3, 14.65)))
-    caption(c, t, CAPS)
+    HOOK.draw(c, t, alpha=1 - ss(seg(t, 13.95, 14.25)))
+    caption_narrow(c, t, CAPS)
 
 
 def audio(path):
