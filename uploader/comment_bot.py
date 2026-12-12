@@ -43,6 +43,11 @@ SO_CLOSE = [
     "{t} — that's a near miss! ☄️ Can you get it to 0 ms?",
     "Ooh {t}! Only a few frames off 👀 Try again!",
 ]
+DID_IT = [
+    "Let's go!! 🏆 Was it exactly 0 ms? Cosmo needs proof 😼",
+    "Earth thanks you 🌍🙏 What was your time?",
+    "Hero move! ☄️🛡️ Can you do it twice in a row?",
+]
 PAUSE_GENERIC = [
     "What time did you get? 👀 Drop your ms below!",
     "Did you manage to stop it before impact? ☄️🌍",
@@ -75,6 +80,8 @@ def compose(text, video_title, cid):
         m = re.search(r'([+\-−]?\s*\d{1,4})\s*ms', t)
         if m:
             return pick(SO_CLOSE, cid).format(t=m.group(1).replace(' ', '') + ' ms')
+        if re.search(r'did it|got it|nailed|i won|saved|perfect|easy|ez|🎉|🏆', t):
+            return pick(DID_IT, cid)
         if '?' not in t:
             return pick(PAUSE_GENERIC, cid)
     if '?' in t:
