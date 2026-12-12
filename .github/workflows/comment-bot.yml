@@ -1,0 +1,30 @@
+name: comment-bot
+
+on:
+  schedule:
+    - cron: '23 * * * *'   # hourly
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only print replies (1 = dry run)'
+        default: '0'
+
+concurrency: comment-bot
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Reply to new YouTube comments
+        env:
+          YTC_CLIENT_ID: ${{ secrets.YTC_CLIENT_ID }}
+          YTC_CLIENT_SECRET: ${{ secrets.YTC_CLIENT_SECRET }}
+          YTC_REFRESH_TOKEN: ${{ secrets.YTC_REFRESH_TOKEN }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+        run: python uploader/comment_bot.py

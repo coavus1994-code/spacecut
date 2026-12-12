@@ -1,0 +1,141 @@
+"""YouTube auto-reply bot for The Space Cut.
+
+Every run: list recent comment threads on the channel, and reply once to each new top-level
+comment that the channel has not answered yet. Rule-based English replies, varied per comment.
+
+Secrets (scope https://www.googleapis.com/auth/youtube.force-ssl):
+  YTC_CLIENT_ID, YTC_CLIENT_SECRET, YTC_REFRESH_TOKEN
+Env:
+  DRY_RUN=1        -> print what would be posted, post nothing
+  MAX_REPLIES=8    -> cap per run (comments.insert costs 50 quota units; daily quota 10,000)
+"""
+import hashlib, json, os, random, re, sys, time
+from datetime import datetime, timedelta, timezone
+import requests
+
+CHANNEL = 'UCfTcsgpm_wo-op9tyklblYA'
+API = 'https://www.googleapis.com/youtube/v3'
+MAX_REPLIES = int(os.environ.get('MAX_REPLIES', '8'))
+MAX_AGE_DAYS = 14
+DRY = os.environ.get('DRY_RUN') == '1'
+
+
+def token():
+    r = requests.post('https://oauth2.googleapis.com/token', data={
+        'client_id': os.environ['YTC_CLIENT_ID'], 'client_secret': os.environ['YTC_CLIENT_SECRET'],
+        'refresh_token': os.environ['YTC_REFRESH_TOKEN'], 'grant_type': 'refresh_token'}, timeout=30)
+    r.raise_for_status()
+    return r.json()['access_token']
+
+
+def pick(options, key):
+    h = int(hashlib.sha1(key.encode()).hexdigest(), 16)
+    return options[h % len(options)]
+
+
+CONGRATS_0MS = [
+    "No way, 0 ms?! 🏆 You just saved Earth. Cosmo is proud of you 🐱🚀",
+    "PERFECT! 0 ms is one single frame — legendary reflexes ⚡🌍",
+    "You actually hit 0 ms?! 🏆 Screenshot or it didn't happen 😼",
+]
+SO_CLOSE = [
+    "So close! {t} 😮 One more try and Earth is safe 🌍",
+    "{t} — that's a near miss! ☄️ Can you get it to 0 ms?",
+    "Ooh {t}! Only a few frames off 👀 Try again!",
+]
+PAUSE_GENERIC = [
+    "What time did you get? 👀 Drop your ms below!",
+    "Did you manage to stop it before impact? ☄️🌍",
+    "Hint: 0 ms is just ONE frame 😼 Good luck!",
+]
+QUESTION = [
+    "Great question! 🤔 We might turn this into a video soon — stay tuned 🚀",
+    "Love this question 🌌 Adding it to our video idea list!",
+    "Good one! 🪐 Space is wild — more answers coming in future videos 🚀",
+]
+PRAISE = [
+    "Thank you so much! 🙏🚀 More space videos every day!",
+    "Glad you enjoyed it! 🌍✨ New one tomorrow 👀",
+    "Thanks for watching! 🪐 What should we do next?",
+]
+GENERIC = [
+    "Thanks for watching! 🚀 What should we cover next?",
+    "Space never stops being crazy 🌌 Thanks for the comment!",
+    "Appreciate you being here 🪐 New video every day!",
+    "🙌🚀 Thanks! Got a space question? Drop it below!",
+]
+SKIP = re.compile(r'(https?://|www\.|t\.me/|whatsapp|telegram|sub4sub|check my channel)', re.I)
+
+
+def compose(text, video_title, cid):
+    t = text.lower()
+    if 'pause' in video_title.lower() or ' ms' in video_title.lower():
+        if re.search(r'(^|[^\d+\-−])0\s*ms', t) or re.search(r'\b0\s*ms\b', t):
+            return pick(CONGRATS_0MS, cid)
+        m = re.search(r'([+\-−]?\s*\d{1,4})\s*ms', t)
+        if m:
+            return pick(SO_CLOSE, cid).format(t=m.group(1).replace(' ', '') + ' ms')
+        if '?' not in t:
+            return pick(PAUSE_GENERIC, cid)
+    if '?' in t:
+        return pick(QUESTION, cid)
+    if re.search(r'\b(wow|cool|amazing|awesome|love|great|nice|beautiful|insane|crazy|mind|fire|goat)\b|🔥|😍|❤|🤯', t):
+        return pick(PRAISE, cid)
+    return pick(GENERIC, cid)
+
+
+def main():
+    if not all(os.environ.get(k) for k in ('YTC_CLIENT_ID', 'YTC_CLIENT_SECRET', 'YTC_REFRESH_TOKEN')):
+        print('comment bot: YTC_* secrets not set, skipping'); return
+    H = {'Authorization': f'Bearer {token()}'}
+    cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
+    titles = {}
+    threads, page = [], None
+    for _ in range(3):
+        params = {'part': 'snippet,replies', 'allThreadsRelatedToChannelId': CHANNEL, 'maxResults': 100,
+                  'order': 'time', 'textFormat': 'plainText'}
+        if page: params['pageToken'] = page
+        r = requests.get(f'{API}/commentThreads', params=params, headers=H, timeout=30); r.raise_for_status()
+        js = r.json(); threads += js.get('items', [])
+        page = js.get('nextPageToken')
+        if not page: break
+    todo = []
+    for th in threads:
+        top = th['snippet']['topLevelComment']; sn = top['snippet']
+        if sn.get('authorChannelId', {}).get('value') == CHANNEL:
+            continue
+        if datetime.fromisoformat(sn['publishedAt'].replace('Z', '+00:00')) < cutoff:
+            continue
+        replies = (th.get('replies') or {}).get('comments', [])
+        if any(c['snippet'].get('authorChannelId', {}).get('value') == CHANNEL for c in replies):
+            continue
+        if th['snippet'].get('totalReplyCount', 0) > len(replies):
+            continue  # can't see all replies; play safe
+        text = sn.get('textOriginal') or sn.get('textDisplay') or ''
+        if not text.strip() or SKIP.search(text):
+            continue
+        todo.append((top['id'], sn['videoId'], text))
+    print(f'{len(threads)} threads, {len(todo)} need a reply')
+    vids = sorted({v for _, v, _ in todo})
+    for i in range(0, len(vids), 50):
+        r = requests.get(f'{API}/videos', params={'part': 'snippet', 'id': ','.join(vids[i:i + 50])}, headers=H, timeout=30)
+        r.raise_for_status()
+        titles.update({v['id']: v['snippet']['title'] for v in r.json().get('items', [])})
+    done = 0
+    for cid, vid, text in reversed(todo):          # oldest first
+        if done >= MAX_REPLIES:
+            break
+        reply = compose(text, titles.get(vid, ''), cid)
+        print(f'- [{titles.get(vid, vid)[:40]}] "{text[:60]}" -> "{reply}"')
+        if not DRY:
+            r = requests.post(f'{API}/comments', params={'part': 'snippet'}, headers=H, timeout=30,
+                              json={'snippet': {'parentId': cid, 'textOriginal': reply}})
+            if r.status_code >= 400:
+                print('  ! failed', r.status_code, r.text[:200]); continue
+            time.sleep(random.uniform(8, 20))
+        done += 1
+    print(f'replied: {done}{" (dry run)" if DRY else ""}')
+
+
+if __name__ == '__main__':
+    main()
