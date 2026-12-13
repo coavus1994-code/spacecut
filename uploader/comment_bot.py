@@ -56,6 +56,10 @@ TRIES = [
     "{n} try?! That's elite 😤🏆 Cosmo salutes you 🐱🫡",
     "Got it on try {n} — persistence wins 🏆🌍",
 ]
+LAG = [
+    "Phone lag is the real asteroid 😂🐢 Try again — Earth believes in you 🌍",
+    "Blame the phone, not the reflexes 😼📱 One more try!",
+]
 HOW_SEND = [
     "YouTube comments can't hold pictures 😅 Just type your time — we trust you 😼🏆",
 ]
@@ -84,20 +88,23 @@ SKIP = re.compile(r'(https?://|www\.|t\.me/|whatsapp|telegram|sub4sub|check my c
 
 
 def compose(text, video_title, cid):
-    t = text.lower()
+    t = text.lower().replace('milliseconds', 'ms').replace('millisecond', 'ms')
     if 'pause' in video_title.lower() or ' ms' in video_title.lower():
         if re.search(r'\b(send|screenshot|post (a|the) pic|upload)\b', t) and '?' in t:
             return pick(HOW_SEND, cid)
         if re.search(r'(^|[^\d+\-−])[0o]\s*(ms|m|fs)\b', t) or re.search(r'\b0\s*ms\b', t):
             return pick(CONGRATS_0MS, cid)
-        m = re.search(r'\b(1st|2nd|3rd|\d+th|first|second|third)\s+try\b', t)
+        if re.search(r'\b(lag|laggy|phone|slow|🐢)', t) and not re.search(r'\b0\s*ms\b', t):
+            return pick(LAG, cid)
+        m = re.search(r'\b(1st|2nd|3rd|\d+th|first|second|third|fourth|fifth|tenth)\s+try\b', t)
         if m:
-            n = {'first': '1st', 'second': '2nd', 'third': '3rd'}.get(m.group(1), m.group(1))
+            n = {'first': '1st', 'second': '2nd', 'third': '3rd', 'fourth': '4th', 'fifth': '5th',
+                 'tenth': '10th'}.get(m.group(1), m.group(1))
             return pick(TRIES, cid).format(n=n)
         m = re.search(r'([+\-−]?\s*\d{1,4})\s*ms', t)
         if m:
             return pick(SO_CLOSE, cid).format(t=m.group(1).replace(' ', '') + ' ms')
-        if re.search(r'did it|got it|nailed|i won|i can|save|perfect|easy|\bez\b|finally|^yes\b|🎉|🏆', t):
+        if re.search(r'did it|got it|nailed|i won|i can|save|perfect|easy|\bez\b|finally|^ye+s+|🎉|🏆', t):
             return pick(DID_IT, cid)
         if '?' not in t:
             return pick(PAUSE_GENERIC, cid)
