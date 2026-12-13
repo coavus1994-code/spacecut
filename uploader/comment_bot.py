@@ -37,6 +37,9 @@ CONGRATS_0MS = [
     "No way, 0 ms?! 🏆 You just saved Earth. Cosmo is proud of you 🐱🚀",
     "PERFECT! 0 ms is one single frame — legendary reflexes ⚡🌍",
     "You actually hit 0 ms?! 🏆 Screenshot or it didn't happen 😼",
+    "0 ms club 🏆 Only the sharpest reflexes get in. Welcome! 🐱🚀",
+    "Earth: saved ✅ Asteroid: stopped ✅ You: legend 🏆",
+    "ONE frame and you caught it?! ⚡ Cosmo is cheering for you 🐱🎉",
 ]
 SO_CLOSE = [
     "So close! {t} 😮 One more try and Earth is safe 🌍",
@@ -47,6 +50,14 @@ DID_IT = [
     "Let's go!! 🏆 Was it exactly 0 ms? Cosmo needs proof 😼",
     "Earth thanks you 🌍🙏 What was your time?",
     "Hero move! ☄️🛡️ Can you do it twice in a row?",
+    "Nice!! 🎉 Now try our next challenge — it's even harder 😼",
+]
+TRIES = [
+    "{n} try?! That's elite 😤🏆 Cosmo salutes you 🐱🫡",
+    "Got it on try {n} — persistence wins 🏆🌍",
+]
+HOW_SEND = [
+    "YouTube comments can't hold pictures 😅 Just type your time — we trust you 😼🏆",
 ]
 PAUSE_GENERIC = [
     "What time did you get? 👀 Drop your ms below!",
@@ -75,12 +86,18 @@ SKIP = re.compile(r'(https?://|www\.|t\.me/|whatsapp|telegram|sub4sub|check my c
 def compose(text, video_title, cid):
     t = text.lower()
     if 'pause' in video_title.lower() or ' ms' in video_title.lower():
-        if re.search(r'(^|[^\d+\-−])0\s*ms', t) or re.search(r'\b0\s*ms\b', t):
+        if re.search(r'\b(send|screenshot|post (a|the) pic|upload)\b', t) and '?' in t:
+            return pick(HOW_SEND, cid)
+        if re.search(r'(^|[^\d+\-−])[0o]\s*(ms|m|fs)\b', t) or re.search(r'\b0\s*ms\b', t):
             return pick(CONGRATS_0MS, cid)
+        m = re.search(r'\b(1st|2nd|3rd|\d+th|first|second|third)\s+try\b', t)
+        if m:
+            n = {'first': '1st', 'second': '2nd', 'third': '3rd'}.get(m.group(1), m.group(1))
+            return pick(TRIES, cid).format(n=n)
         m = re.search(r'([+\-−]?\s*\d{1,4})\s*ms', t)
         if m:
             return pick(SO_CLOSE, cid).format(t=m.group(1).replace(' ', '') + ' ms')
-        if re.search(r'did it|got it|nailed|i won|saved|perfect|easy|ez|🎉|🏆', t):
+        if re.search(r'did it|got it|nailed|i won|i can|save|perfect|easy|\bez\b|finally|^yes\b|🎉|🏆', t):
             return pick(DID_IT, cid)
         if '?' not in t:
             return pick(PAUSE_GENERIC, cid)
