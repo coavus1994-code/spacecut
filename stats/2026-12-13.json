@@ -1,110 +1,110 @@
 {
- "taken_at": "2026-12-13T09:31+09:00",
+ "taken_at": "2026-12-13T22:15+09:00",
  "youtube": [
+  {
+   "id": "QB83D2_vwY8",
+   "title": "On Friday, April 13, 2029, This Asteroid Flies Closer Than Our Satellites ☄️ #shorts",
+   "published": "2026-12-13T12:01:40+00:00",
+   "views": 249,
+   "likes": 2
+  },
   {
    "id": "nOzzvSalhP0",
    "title": "Pause Before It Hits Earth! ☄️ Can You Stop at 0 ms? #shorts",
    "published": "2026-12-12T12:02:00+00:00",
-   "views": 5248,
-   "likes": 80
+   "views": 29762,
+   "likes": 354
   },
   {
    "id": "4cRZj_HCeh4",
    "title": "How Fast Are You Moving Right Now? 🌍💨 #shorts",
    "published": "2026-12-11T12:02:53+00:00",
-   "views": 1548,
+   "views": 1611,
    "likes": 13
   },
   {
    "id": "ioZ1CT3Fpd8",
    "title": "What Would You Weigh on the Sun? ⚖️☀️ #shorts",
    "published": "2026-12-10T12:02:10+00:00",
-   "views": 1049,
+   "views": 1079,
    "likes": 5
   },
   {
    "id": "fXoXOZo087A",
    "title": "How Long to Fall Off the Tallest Cliff in the Solar System? 🧗 #shorts",
    "published": "2026-12-09T12:02:09+00:00",
-   "views": 1251,
+   "views": 1280,
    "likes": 6
   },
   {
    "id": "jw6S6cYdAtU",
    "title": "What If You Jumped Into Jupiter? 🪐⬇️ #shorts",
    "published": "2026-12-08T12:02:10+00:00",
-   "views": 1484,
+   "views": 1496,
    "likes": 12
   },
   {
    "id": "knHFK-cbXGw",
    "title": "What If Earth Stopped Spinning? 🌍🛑 #shorts",
    "published": "2026-12-07T12:03:19+00:00",
-   "views": 1627,
+   "views": 1643,
    "likes": 10
   },
   {
    "id": "ZSP7qhX5Cm0",
    "title": "How Long Does \"Hi\" Take to Reach Voyager 1? 📡 #shorts",
    "published": "2026-12-06T12:01:33+00:00",
-   "views": 1688,
+   "views": 1702,
    "likes": 10
   },
   {
    "id": "mfjSOCweadY",
    "title": "What If the Moon Fell to Earth? 🌕💥 #shorts",
    "published": "2026-12-05T12:01:42+00:00",
-   "views": 1307,
+   "views": 1313,
    "likes": 12
   },
   {
    "id": "CxLwWDR9VWM",
    "title": "How Long to WALK to the Edge of the Universe? 🚶🌌 #shorts",
    "published": "2026-12-04T12:02:32+00:00",
-   "views": 1711,
+   "views": 1718,
    "likes": 11
   },
   {
    "id": "8AWauZLsGeI",
    "title": "What If You Jumped Into a Hole Through Earth? 🕳️🌍 #shorts",
    "published": "2026-12-03T12:00:50+00:00",
-   "views": 3925,
+   "views": 3929,
    "likes": 25
   },
   {
    "id": "fgpqwrQa4e4",
    "title": "How Long to Drive to the Moon? 🚗🌕 #shorts",
    "published": "2026-12-02T12:01:25+00:00",
-   "views": 1474,
+   "views": 1478,
    "likes": 17
   },
   {
    "id": "8NDT8h81w-Q",
    "title": "What If Earth Stopped Orbiting the Sun? 🌍☀️ #shorts",
    "published": "2026-12-01T12:01:43+00:00",
-   "views": 1904,
+   "views": 1905,
    "likes": 15
   },
   {
    "id": "PRqwWXTHMHA",
    "title": "You just fell into a black hole ⚫ #shorts",
    "published": "2026-11-30T12:00:33+00:00",
-   "views": 450,
+   "views": 452,
    "likes": 7
   },
   {
    "id": "XFkMA0uZIIU",
    "title": "What if the Sun vanished right now? ☀️ #shorts",
    "published": "2026-11-28T22:00:21+00:00",
-   "views": 1380,
+   "views": 1382,
    "likes": 14
-  },
-  {
-   "id": "UsSbPy1HKRM",
-   "title": "There's a hole in the universe 🕳️ #shorts",
-   "published": "2026-11-27T22:00:31+00:00",
-   "views": 440,
-   "likes": 5
   }
  ],
  "youtube_analytics": {
@@ -112,11 +112,19 @@
   "channel": {
    "id": "UCfTcsgpm_wo-op9tyklblYA",
    "title": "The Space Cut",
-   "viewCount": 24105,
-   "subscriberCount": 16,
-   "videoCount": 19
+   "viewCount": 27583,
+   "subscriberCount": 28,
+   "videoCount": 20
   },
   "videos": [
+   {
+    "id": "QB83D2_vwY8",
+    "title": "On Friday, April 13, 2029, This Asteroid Flies Closer Than Our Satellites ☄️ #shorts",
+    "published": "2026-12-13T12:01:40+00:00",
+    "duration": "PT12S",
+    "traffic_sources": {},
+    "retention": []
+   },
    {
     "id": "nOzzvSalhP0",
     "title": "Pause Before It Hits Earth! ☄️ Can You Stop at 0 ms? #shorts",
@@ -274,11 +282,11 @@
     "subscribersGained": 0,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 1176,
+     "SHORTS": 1174,
      "YT_SEARCH": 22,
      "YT_OTHER_PAGE": 12,
      "YT_CHANNEL": 2,
-     "NO_LINK_OTHER": 1
+     "NO_LINK_OTHER": 0
     },
     "retention": [
      [
@@ -388,8 +396,8 @@
     "title": "What If You Jumped Into Jupiter? 🪐⬇️ #shorts",
     "published": "2026-12-08T12:02:10+00:00",
     "duration": "PT16S",
-    "views": 1468,
-    "engagedViews": 563,
+    "views": 1463,
+    "engagedViews": 561,
     "estimatedMinutesWatched": 244,
     "averageViewDuration": 22,
     "averageViewPercentage": 143.3,
@@ -513,8 +521,8 @@
     "title": "What If Earth Stopped Spinning? 🌍🛑 #shorts",
     "published": "2026-12-07T12:03:19+00:00",
     "duration": "PT16S",
-    "views": 1624,
-    "engagedViews": 636,
+    "views": 1626,
+    "engagedViews": 637,
     "estimatedMinutesWatched": 223,
     "averageViewDuration": 18,
     "averageViewPercentage": 114.75,
@@ -1642,133 +1650,6 @@
       0.617
      ]
     ]
-   },
-   {
-    "id": "UsSbPy1HKRM",
-    "title": "There's a hole in the universe 🕳️ #shorts",
-    "published": "2026-11-27T22:00:31+00:00",
-    "duration": "PT16S",
-    "views": 440,
-    "engagedViews": 125,
-    "estimatedMinutesWatched": 42,
-    "averageViewDuration": 17,
-    "averageViewPercentage": 109.35,
-    "likes": 5,
-    "comments": 1,
-    "shares": 0,
-    "subscribersGained": 0,
-    "subscribersLost": 0,
-    "traffic_sources": {
-     "SHORTS": 407,
-     "YT_CHANNEL": 17,
-     "YT_SEARCH": 12,
-     "NO_LINK_OTHER": 1,
-     "YT_OTHER_PAGE": 1,
-     "PLAYLIST": 1,
-     "NOTIFICATION": 1
-    },
-    "retention": [
-     [
-      0.01,
-      1.616,
-      0.696
-     ],
-     [
-      0.06,
-      1.56,
-      0.686
-     ],
-     [
-      0.11,
-      1.496,
-      0.677
-     ],
-     [
-      0.16,
-      1.464,
-      0.67
-     ],
-     [
-      0.21,
-      1.44,
-      0.666
-     ],
-     [
-      0.26,
-      1.416,
-      0.662
-     ],
-     [
-      0.31,
-      1.376,
-      0.66
-     ],
-     [
-      0.36,
-      1.304,
-      0.659
-     ],
-     [
-      0.41,
-      1.248,
-      0.658
-     ],
-     [
-      0.46,
-      1.192,
-      0.659
-     ],
-     [
-      0.51,
-      1.128,
-      0.66
-     ],
-     [
-      0.56,
-      1.064,
-      0.662
-     ],
-     [
-      0.61,
-      0.984,
-      0.665
-     ],
-     [
-      0.66,
-      0.928,
-      0.668
-     ],
-     [
-      0.71,
-      0.88,
-      0.673
-     ],
-     [
-      0.76,
-      0.832,
-      0.677
-     ],
-     [
-      0.81,
-      0.784,
-      0.682
-     ],
-     [
-      0.86,
-      0.744,
-      0.685
-     ],
-     [
-      0.91,
-      0.712,
-      0.687
-     ],
-     [
-      0.96,
-      0.672,
-      0.688
-     ]
-    ]
    }
   ],
   "daily": [
@@ -1978,17 +1859,17 @@
    {
     "id": "17950130793362536",
     "timestamp": "2026-12-13T00:30:43+0000",
-    "like_count": 0,
+    "like_count": 2,
     "comments_count": 1,
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/Dg3mFe_NSCu/",
     "caption": "Friday, April 13, 2029 ☄️",
-    "views": 0,
-    "reach": 0,
+    "views": 136,
+    "reach": 111,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 1,
-    "ig_reels_avg_watch_time": 0
+    "total_interactions": 3,
+    "ig_reels_avg_watch_time": 5860
    },
    {
     "id": "18174799111475564",
@@ -2003,7 +1884,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 5,
-    "ig_reels_avg_watch_time": 7574
+    "ig_reels_avg_watch_time": 7885
    },
    {
     "id": "18393383044230213",
@@ -2018,7 +1899,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 5,
-    "ig_reels_avg_watch_time": 8130
+    "ig_reels_avg_watch_time": 8062
    },
    {
     "id": "18148847692609787",
