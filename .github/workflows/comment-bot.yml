@@ -33,7 +33,7 @@ jobs:
           YTC_REFRESH_TOKEN: ${{ secrets.YTC_REFRESH_TOKEN }}
           DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
         run: |
-          if [ "$DRY_RUN" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "$DRY_RUN" = "1" ]; then
             python uploader/comment_bot.py; exit 0
           fi
           end=$((SECONDS + 340*60))
