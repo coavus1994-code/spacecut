@@ -60,6 +60,27 @@ LAG = [
     "Phone lag is the real asteroid 😂🐢 Try again — Earth believes in you 🌍",
     "Blame the phone, not the reflexes 😼📱 One more try!",
 ]
+MOON_PERFECT = [
+    "CONTACT LIGHT! 🏆 Perfect landing — Cosmo is cheering 🐱🚀",
+    "0.0 m?! 🌕 Screenshot or it didn't happen 😏🏆",
+    "Certified Moon lander 🌕🐱 Welcome to the 0.0 m club",
+]
+MOON_CLOSE = [
+    "{v} m... SO close. One frame earlier! 😱",
+    "{v} m — the probe almost touched. Run it back 👇",
+]
+MOON_EARLY = [
+    "Still floating up there 🌕 The Moon is waiting!",
+    "Early! Cosmo believes in you — try again 🐱",
+]
+MOON_LATE = [
+    "TOO LATE 💥 Cosmo felt that one 😵",
+    "Crash landing counts as landing... right? 😅",
+]
+MOON_LAG = [
+    "Houston, we have a lag problem 📱😂",
+    "The lag is part of the mission 😏 Try again!",
+]
 HOW_SEND = [
     "YouTube comments can't hold pictures 😅 Just type your time — we trust you 😼🏆",
 ]
@@ -89,6 +110,26 @@ SKIP = re.compile(r'(https?://|www\.|t\.me/|whatsapp|telegram|sub4sub|check my c
 
 def compose(text, video_title, cid):
     t = text.lower().replace('milliseconds', 'ms').replace('millisecond', 'ms')
+    vt = video_title.lower()
+    if 'moon' in vt and '0.0 m' in vt:
+        if re.search(r'\b(lag|laggy|phone|🐢)', t):
+            return pick(MOON_LAG, cid)
+        m = re.search(r'([+\-−]?)\s*(\d{1,2}(?:\.\d)?)\s*(?:m|meters?)\b', t)
+        if m:
+            v = float(m.group(2))
+            if v == 0:
+                return pick(MOON_PERFECT, cid)
+            if m.group(1) in ('+',) or re.search(r'late|crash', t):
+                return pick(MOON_LATE if v > 0.4 else MOON_CLOSE, cid).format(v='+' + m.group(2))
+            if v <= 0.4:
+                return pick(MOON_CLOSE, cid).format(v=m.group(2))
+            return pick(MOON_EARLY, cid)
+        if re.search(r'late|crash', t):
+            return pick(MOON_LATE, cid)
+        if re.search(r'did it|got it|landed|contact|perfect|🏆|🎉', t):
+            return pick(MOON_PERFECT, cid)
+        if '?' not in t:
+            return pick(["What altitude did you get? 👀 Drop it below!", "Hint: 0.0 m is just ONE frame 😼 Good luck!"], cid)
     if 'pause' in video_title.lower() or ' ms' in video_title.lower():
         if re.search(r'\b(send|screenshot|post (a|the) pic|upload)\b', t) and '?' in t:
             return pick(HOW_SEND, cid)
