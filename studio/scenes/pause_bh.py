@@ -17,7 +17,7 @@ from pause_px import C, SPR, blit, disk_px, LW, LH, S, _xx, _yy
 F_H = 75                      # jackpot frame: exactly 0 m
 F_SNAP = 83                   # tether snaps
 F_GONE = 104                  # Cosmo fully swallowed
-F_NEW = 112                   # fresh Cosmo starts being lowered in
+F_NEW = 118                   # fresh Cosmo starts being lowered in (later: longer fail/share hold)
 N = 130
 DUR = (N + 0.5) / FPS        # +0.5 frame so int(DUR*FPS) == N (float safety)
 TAU = 2 * math.pi
@@ -314,7 +314,7 @@ def ui(c, f):
                 font(TF_BLACK, fit_size("PAUSE AT THE BLACK HOLE'S EDGE!", TF_BLACK, 74, 980)), WHITE, 1)
     shadow_text(c, "Stop at exactly 0 m to save Cosmo!", W / 2, 376, font(TF_BOLD, 42), GOLD, 1)
     # in-scene label for the horizon
-    la = 1 - cl((f - 40) / 8) if f < F_H else (cl((f - F_NEW) / 8) if f >= F_NEW else 0.0)
+    la = 1 - cl((f - 40) / 8) if f < F_H else (cl((f - F_NEW - 4) / 6) if f >= F_NEW + 4 else 0.0)
     if la > 0:
         lx, ly = 890, 820
         draw_text(c, "EVENT HORIZON", lx, ly, font(TF_BOLD, 36), P(MINT, la), align="r", track=2)
@@ -354,6 +354,13 @@ def ui(c, f):
         rrect(c, -410, -84, 410, 84, 24, P("#0A0820", 0.9)); rrect(c, -410, -84, 410, 84, 24, P(RED, stroke=7))
         draw_text(c, "TOO LATE · NO WAY BACK", 0, -8, font(TF_BLACK, fit_size("TOO LATE · NO WAY BACK", TF_BLACK, 62, 740)), P(RED))
         draw_text(c, "TRY AGAIN · COMMENT YOUR METERS", 0, 50, font(TF_BOLD, 32), P(WHITE), track=1)
+        c.restore()
+    if F_GONE - 6 <= f < F_NEW + 4:   # share call-to-action in the empty sky (Cosmo is already inside the hole)
+        k2 = back_out(cl((f - F_GONE + 7) / 4))
+        c.save(); c.translate(W / 2, 742); c.scale(k2, k2)
+        rrect(c, -410, -92, 410, 92, 30, P("#0A0820", 0.88)); rrect(c, -410, -92, 410, 92, 30, P(GOLD, stroke=6))
+        draw_text(c, "SEND THIS TO A FRIEND", 0, -14, font(TF_BLACK, 60), P(GOLD))
+        draw_text(c, "WHO'D GET SPAGHETTIFIED", 0, 56, font(TF_BLACK, fit_size("WHO'D GET SPAGHETTIFIED", TF_BLACK, 52, 740)), P(WHITE))
         c.restore()
 
 
