@@ -111,6 +111,26 @@ SKIP = re.compile(r'(https?://|www\.|t\.me/|whatsapp|telegram|sub4sub|check my c
 def compose(text, video_title, cid):
     t = text.lower().replace('milliseconds', 'ms').replace('millisecond', 'ms')
     vt = video_title.lower()
+    if 'black hole' in vt and '0 m' in vt:
+        if re.search(r'\b(lag|laggy|phone|🐢)', t):
+            return pick(["The lag crossed the event horizon 😏", "Houston, we have a lag problem 📱"], cid)
+        m = re.search(r'([+\-−]?)\s*(\d{1,3})\s*(?:m|meters?)\b', t)
+        if m:
+            v = int(m.group(2)); neg = m.group(1) in ('-', '−')
+            if v == 0:
+                return pick(["YOU SAVED COSMO! 🏆 0 m club, welcome 🐱", "Perfect rescue! Screenshot or it didn't happen 😏🏆"], cid)
+            if v <= 2:
+                return pick(["{v} m! Cosmo almost made it 😱 One frame off", "SO close. The black hole is still hungry 🕳️"],
+                            cid).format(v=('-' if neg else '+') + str(v))
+            if neg:
+                return pick(["Spaghettified 🍝 Cosmo felt that one", "No way back... but a new Cosmo is coming 😅"], cid)
+            return pick(["Cosmo is still floating out there 🌌 Try again", "Early! He believes in you 🐱"], cid)
+        if re.search(r'spaghett|late|lost|dead|rip', t):
+            return pick(["Spaghettified 🍝 Cosmo felt that one", "No way back... but a new Cosmo is coming 😅"], cid)
+        if re.search(r'did it|got it|saved|perfect|🏆|🎉', t):
+            return pick(["YOU SAVED COSMO! 🏆 0 m club, welcome 🐱", "Perfect rescue! Screenshot or it didn't happen 😏🏆"], cid)
+        if '?' not in t:
+            return pick(["How many meters did you get? 👀 Drop it below!", "Hint: 0 m is just ONE frame 😼 Good luck!"], cid)
     if '100%' in vt and 'eclipse' in vt:
         m = re.search(r'(\d{1,3}(?:\.\d)?)\s*%', t)
         if m and float(m.group(1)) == 100:
