@@ -2,8 +2,8 @@ name: comment-bot
 
 on:
   schedule:
-    # GitHub often skips scheduled runs under load, so several slots per hour;
-    # the reply cap per run + API daily quota keep the total in check.
+    # GitHub skips many scheduled runs, so each run stays alive ~5.7 h and
+    # checks every 20 min; concurrency keeps only one loop running at a time.
     - cron: '7 * * * *'
     - cron: '23 * * * *'
     - cron: '41 * * * *'
@@ -19,7 +19,7 @@ concurrency: comment-bot
 jobs:
   reply:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,4 +32,13 @@ jobs:
           YTC_CLIENT_SECRET: ${{ secrets.YTC_CLIENT_SECRET }}
           YTC_REFRESH_TOKEN: ${{ secrets.YTC_REFRESH_TOKEN }}
           DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
-        run: python uploader/comment_bot.py
+        run: |
+          if [ "$DRY_RUN" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python uploader/comment_bot.py; exit 0
+          fi
+          end=$((SECONDS + 340*60))
+          while [ $SECONDS -lt $end ]; do
+            git pull -q --ff-only || true          # pick up rule fixes without a restart
+            python uploader/comment_bot.py || true
+            sleep 1200
+          done
