@@ -350,6 +350,14 @@ def ui(c, f):
         draw_text(c, "TOO LATE  +2.0 m", 0, -8, font(TF_BLACK, 66), P(RED))
         draw_text(c, "BEAT MY LANDING · COMMENT YOUR ALTITUDE", 0, 46, font(TF_BOLD, 28), P(WHITE), track=1)
         c.restore()
+        # share call-to-action in the empty sky while the fail card holds
+        k2 = back_out(cl((f - F_TOP + 1) / 4))           # pops in together with the fail card
+        if k2 > 0:
+            c.save(); c.translate(W / 2, 640); c.scale(k2, k2)
+            rrect(c, -400, -92, 400, 92, 30, P("#0A0820", 0.88)); rrect(c, -400, -92, 400, 92, 30, P(GOLD, stroke=6))
+            draw_text(c, "SEND THIS TO A FRIEND", 0, -14, font(TF_BLACK, 60), P(GOLD))
+            draw_text(c, "WHO WOULD CRASH IT", 0, 56, font(TF_BLACK, 52), P(WHITE))
+            c.restore()
     else:
         tp, b = 1352, 1452
         rrect(c, 250, tp, 830, b, 50, P("#0A0820", 0.82)); rrect(c, 250, tp, 830, b, 50, P(sc, stroke=4))
