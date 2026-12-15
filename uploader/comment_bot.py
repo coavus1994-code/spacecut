@@ -54,7 +54,7 @@ DID_IT = [
 ]
 TRIES = [
     "{n} try?! That's elite 😤🏆 Cosmo salutes you 🐱🫡",
-    "Got it on try {n} — persistence wins 🏆🌍",
+    "Got it on the {n} try — persistence wins 🏆🌍",
 ]
 LAG = [
     "Phone lag is the real asteroid 😂🐢 Try again — Earth believes in you 🌍",
@@ -111,6 +111,34 @@ SKIP = re.compile(r'(https?://|www\.|t\.me/|whatsapp|telegram|sub4sub|check my c
 def compose(text, video_title, cid):
     t = text.lower().replace('milliseconds', 'ms').replace('millisecond', 'ms')
     vt = video_title.lower()
+    if '100%' in vt and 'eclipse' in vt:
+        m = re.search(r'(\d{1,3}(?:\.\d)?)\s*%', t)
+        if m and float(m.group(1)) == 100:
+            return pick(["100%! 🌑 You saw the corona — Cosmo is speechless 🐱✨",
+                         "TOTALITY 🌑🏆 One frame and you caught it ⚡"], cid)
+        if m and float(m.group(1)) >= 99:
+            return pick(["{v}% — SO close! The corona was one frame away 😱", "{v}%... the Sun peeked out 🌤 Run it back!"],
+                        cid).format(v=m.group(1))
+        if m:
+            return pick(["{v}% — still some Sun showing ☀️ Try again!", "{v}%? Cosmo needs 100% for the corona 🐱🌑"],
+                        cid).format(v=m.group(1))
+    if '11.2' in vt:
+        m = re.search(r'\b(\d{1,2}\.\d)\b', t)
+        if m and m.group(1) == '11.2':
+            mt = re.search(r'\b(1st|2nd|3rd|\d+th|first|second|third|fourth|fifth|tenth)\s+try\b', t)
+            if mt:
+                n = {'first': '1st', 'second': '2nd', 'third': '3rd', 'fourth': '4th', 'fifth': '5th',
+                     'tenth': '10th'}.get(mt.group(1), mt.group(1))
+                return pick(TRIES, cid).format(n=n)
+            return pick(["11.2 km/s — you escaped Earth! 🚀🏆 Cosmo is proud of you 🐱",
+                         "PERFECT ESCAPE 🚀 One frame and you caught it ⚡",
+                         "Escape velocity unlocked 🏆🌍 Screenshot or it didn't happen 😏"], cid)
+        if m and abs(float(m.group(1)) - 11.2) < 0.45:
+            return pick(["{v} km/s — SO close! One frame away 😱", "{v}... the escape was right there 🚀 Run it back!"],
+                        cid).format(v=m.group(1))
+        if m:
+            return pick(["{v} km/s — gravity says not yet 🌍 Try again!", "{v}? Cosmo needs exactly 11.2 to escape 🐱🚀"],
+                        cid).format(v=m.group(1))
     if 'moon' in vt and '0.0 m' in vt:
         if re.search(r'\b(lag|laggy|phone|🐢)', t):
             return pick(MOON_LAG, cid)
