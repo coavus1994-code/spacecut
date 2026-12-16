@@ -132,6 +132,23 @@ def compose(text, video_title, cid):
         if '?' not in t:
             return pick(["How many meters did you get? 👀 Drop it below!", "Hint: 0 m is just ONE frame 😼 Good luck!"], cid)
     if '15°c' in vt:
+        mo = re.search(r'([+\-−]?)\s*(\d{1,3})\s*°?\s*(?:degrees?\s*)?off\b', t)
+        if mo:
+            d = int(mo.group(2))
+            if d == 0:
+                return pick(["JUST RIGHT! 🌍 Earth saved, 0° off club 🏆", "Perfect temperature! Screenshot or it didn't happen 😏"], cid)
+            if d <= 3:
+                return pick(["{d}° off... SO close. One frame away 😱", "Almost just right. Cosmo almost thawed 🐱"], cid).format(d=d)
+            if mo.group(1) == '+':
+                return pick(["+{d}° off?! Earth is still roasting 🔥", "Way too hot. Run it back 👇"], cid).format(d=d)
+            return pick(["{d}° off — Cosmo is an ice cube now 🧊🐱 Try again!", "{d}° off? Run it back 👇"], cid).format(d=d)
+        mf = re.search(r'([\-−]?)\s*(\d{1,3})\s*°?\s*f\b', t)
+        if mf:
+            v = round(((-1 if mf.group(1) else 1) * int(mf.group(2)) - 32) * 5 / 9)
+            if v == 15:
+                return pick(["59°F = 15°C — JUST RIGHT! 🌍🏆", "Perfect 59°F! Earth saved 🌍 One frame and you caught it ⚡"], cid)
+            return pick(["That's {d}° off! So close 🌍" if abs(v - 15) <= 3 else "That's {d}° off — run it back 👀",
+                         "Nice catch — {d}° off 👀 Can you hit 0?"], cid).format(d=abs(v - 15))
         m = re.search(r'([\-−]?)\s*(\d{1,3})(?!\d)\s*(?:°|º|degrees?\b|deg\b|c\b|celsius)', t) or re.fullmatch(r'(?:i )?(?:got |hit )?\s*([\-−]?)(\d{1,3})\s*[!.]*\s*', t)
         if m:
             v = int(m.group(2)) * (-1 if m.group(1) else 1)

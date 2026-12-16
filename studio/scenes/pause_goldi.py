@@ -48,6 +48,8 @@ def temp_c(f):
 
 def shown(f):
     """integer on the counter; exactly 15 only on F_OK"""
+    if f >= N - 3:
+        return T0_
     if f <= F_TOP:
         return T0_ - STEP * f
     v = T0_ - STEP * int(round((T0_ - temp_c(f)) / STEP))
@@ -66,8 +68,8 @@ PAL = [  # (temp, ocean bands, land bands)
     (195, ["#5A0F14", "#B32A16", "#F2631F", "#FFB347"], ["#2E0A12", "#5E1718", "#8F2B1C", "#C24A24"]),
     (110, ["#4A1512", "#9A3A1A", "#D9742C", "#F5AE5A"], ["#33130F", "#6B2C1A", "#A14A26", "#CC7238"]),
     (75, ["#3B2A22", "#7A5A3C", "#B48A58", "#D9B67E"], ["#35221A", "#6E4A2C", "#9C6E3E", "#C2935A"]),
-    (48, ["#39312E", "#6F6350", "#A39470", "#CDBE93"], ["#33261C", "#6A4F30", "#957142", "#B9925C"]),
-    (18, ["#1F2E4A", "#35587A", "#5688A0", "#8DB8BE"], ["#30281C", "#665230", "#937643", "#B99A5E"]),
+    (48, ["#4A2E1C", "#8A5530", "#C4823F", "#E8B06A"], ["#3A2416", "#6E4426", "#9E6634", "#C98E4E"]),
+    (18, ["#2C3036", "#4C5157", "#6F7376", "#979A98"], ["#3A3024", "#5F5038", "#83704E", "#A89270"]),   # dull, dusty
 ]
 LUSH = (["#0E2466", "#1A44B8", "#2E6FEA", "#5FA0FF"], ["#0F3D2A", "#1F7A47", "#36B35E", "#7BE07A"],
         ["#5B6094", "#B9C0E0", "#F4F6FF", "#FFFFFF"])
@@ -333,7 +335,7 @@ def scene(f):
 # ---------------------------------------------------------------- crisp UI
 def status(f):
     v = shown(f)
-    if f > F_RW:
+    if F_RW < f < N - 3:
         return "REWIND", "#C9CCE8"
     if v == T_OK:
         return "JUST RIGHT!", MINT
@@ -357,8 +359,9 @@ def ui(c, f):
     fn = font(TF_NUM, 150)
     draw_text(c, num, W / 2 + 4, 498, fn, P("#05071A", 0.75, blur=9))
     draw_text(c, num, W / 2, 492, fn, P(sc))
-    if ok:
-        draw_text(c, "= 59°F", W / 2 + fn.measureText(num) / 2 + 28, 492, font(TF_BOLD, 46), P(MINT), align="l")
+    fv = int(round(v * 9 / 5 + 32))
+    draw_text(c, f"{fv}°F".replace("-", "−"), W / 2 + fn.measureText(num) / 2 + 24, 492, font(TF_BOLD, 40),
+              P(MINT if ok else "#C9CCE8", 1.0 if ok else 0.85), align="l")
     shadow_text(c, "@thespacecut", W / 2, 1600, font(TF_BOLD, 30), "#EDEFFF", 0.85, track=1)
     fail = F_TOP + 2 <= f <= F_RW
     if ok:
@@ -366,7 +369,7 @@ def ui(c, f):
         c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(l - 14, tp - 14, r + 14, b + 14), 42, 42), P(MINT, 0.55, blur=22))
         rrect(c, l, tp, r, b, 32, P("#0A0820", 0.92)); rrect(c, l, tp, r, b, 32, P(MINT, stroke=6))
         draw_text(c, "JUST RIGHT!", W / 2, tp + 90, font(TF_BLACK, 92), P(MINT))
-        draw_text(c, "Screenshot this & comment \"15°C\"", W / 2, tp + 142, font(TF_BOLD, 38), P(WHITE))
+        draw_text(c, "EARTH SAVED · comment \"0° off\"", W / 2, tp + 142, font(TF_BOLD, 38), P(WHITE))
         return
     if fail:
         k = back_out(cl((f - F_TOP - 1) / 4))
@@ -379,7 +382,7 @@ def ui(c, f):
         c.save(); c.translate(490, 1392); c.rotate(-4); c.scale(k, k)
         rrect(c, -390, -84, 390, 84, 24, P("#0A0820", 0.92)); rrect(c, -390, -84, 390, 84, 24, P(ICE, stroke=7))
         draw_text(c, "TOO COLD · EARTH FROZE", 0, -8, font(TF_BLACK, fit_size("TOO COLD · EARTH FROZE", TF_BLACK, 62, 710)), P(ICE))
-        draw_text(c, "TRY AGAIN · COMMENT YOUR °C", 0, 50, font(TF_BOLD, 36), P(WHITE), track=1)
+        draw_text(c, "COMMENT HOW FAR OFF YOU WERE", 0, 50, font(TF_BOLD, 34), P(WHITE), track=1)
         c.restore()
         return
     # status pill
