@@ -1,12 +1,12 @@
-"""Pause challenge #6 — pause at EXACTLY 15 °C (Earth's average surface temperature) and save Earth.
-Earth slides away from the Sun: Mercury's distance -> today's orbit -> Mars' distance.
-The counter drops 3 °C per frame, so 15 °C is ONE frame (jackpot: green Earth, JUST RIGHT!).
+"""Pause challenge #6 (v3, Muse 40/40 design) — a rogue planet drags Earth away from the Sun.
+Pause = Cosmo fires the anchor. Pause at EXACTLY 15 °C (Earth's average surface temperature) to save Earth.
+The counter drops 1 °C per frame (75 °C -> -28 °C), so 15 °C is ONE frame (jackpot: green Earth, aurora,
+golden anchor chain to the Sun). Every other frame shows your score: "N° off · N×33 ms early/late".
 Miss it -> Earth freezes over and Cosmo ends up inside an ice cube, then a fast rewind loops to frame 0.
 
 Physics used: T ~ 1/sqrt(distance), with today's Earth (15 °C at 1 AU) as the reference, so
-195 °C -> 0.38 AU (Mercury 0.387), 15 °C -> 1.00 AU, -39 °C -> 1.51 AU (Mars 1.524). The Sun's drawn size
-follows 1/distance. Simplified: atmosphere and reflectivity stay as they are today, the change takes
-seconds, and a real Earth would not dry out at 18 °C or ice over at 12 °C (captions say so)."""
+75 °C -> 0.69 AU (inside Venus' orbit), 15 °C -> 1.00 AU, -28 °C -> 1.38 AU. The Sun's drawn size follows 1/distance.
+Simplified: the rogue planet is fiction, atmosphere and reflectivity stay as they are today, and the change takes seconds."""
 import math, random, sys
 import numpy as np
 import skia
@@ -15,9 +15,9 @@ import pause_px as PX
 from pause_px import C, SPR, blit, disk_px, LW, LH, S, _xx, _yy
 from pause_bh import kick
 
-T0_, STEP, T_OK = 195, 3, 15
+T0_, STEP, T_OK = 75, 1, 15
 F_OK = 60                     # jackpot frame: exactly 15 °C (2.0 s)
-F_TOP = 78                    # counter stops at -39 °C
+F_TOP = 78                    # fail card (counter keeps falling: Earth is dragged into the dark)
 F_RW = 103                    # rewind starts
 N = 118
 DUR = (N + 0.5) / FPS         # +0.5 frame so int(DUR*FPS) == N
@@ -33,27 +33,30 @@ def hexa(h):
 
 
 def run_u(f):
-    """0 at frame 0, 1 at F_TOP, back to 0 at frame N (== frame 0)"""
-    if f <= F_TOP:
-        return f / F_TOP
+    """0 at frame 0, 1 at F_RW, back to 0 at frame N (== frame 0)"""
     if f <= F_RW:
-        return 1.0
-    return 1 - ss((f - F_RW) / (N - F_RW))
+        return f / F_RW
+    return 1 - ss(cl((f - F_RW) / (N - 3 - F_RW)))
 
 
 def temp_c(f):
     """continuous temperature (°C)"""
-    return T0_ - STEP * F_TOP * run_u(f)
+    return T0_ - STEP * F_RW * run_u(f)
 
 
 def shown(f):
     """integer on the counter; exactly 15 only on F_OK"""
     if f >= N - 3:
         return T0_
-    if f <= F_TOP:
+    if f <= F_RW:
         return T0_ - STEP * f
     v = T0_ - STEP * int(round((T0_ - temp_c(f)) / STEP))
-    return 18 if v == T_OK else v
+    return 16 if v == T_OK else v
+
+
+def off_ms(v):
+    d = abs(v - T_OK)
+    return d, int(round(d * 1000 / FPS))
 
 
 def au(T):
@@ -65,10 +68,10 @@ assert [f for f in range(N) if shown(f) == T_OK] == [F_OK]
 # ---------------------------------------------------------------- Earth, coloured by temperature
 # palettes: 4 light bands each for (ocean basin, land)
 PAL = [  # (temp, ocean bands, land bands)
-    (195, ["#5A0F14", "#B32A16", "#F2631F", "#FFB347"], ["#2E0A12", "#5E1718", "#8F2B1C", "#C24A24"]),
-    (110, ["#4A1512", "#9A3A1A", "#D9742C", "#F5AE5A"], ["#33130F", "#6B2C1A", "#A14A26", "#CC7238"]),
-    (75, ["#3B2A22", "#7A5A3C", "#B48A58", "#D9B67E"], ["#35221A", "#6E4A2C", "#9C6E3E", "#C2935A"]),
-    (48, ["#4A2E1C", "#8A5530", "#C4823F", "#E8B06A"], ["#3A2416", "#6E4426", "#9E6634", "#C98E4E"]),
+    (75, ["#5A0F14", "#B32A16", "#F2631F", "#FFB347"], ["#2E0A12", "#5E1718", "#8F2B1C", "#C24A24"]),
+    (55, ["#4A1512", "#9A3A1A", "#D9742C", "#F5AE5A"], ["#33130F", "#6B2C1A", "#A14A26", "#CC7238"]),
+    (40, ["#3B2A22", "#7A5A3C", "#B48A58", "#D9B67E"], ["#35221A", "#6E4A2C", "#9C6E3E", "#C2935A"]),
+    (28, ["#4A2E1C", "#8A5530", "#C4823F", "#E8B06A"], ["#3A2416", "#6E4426", "#9E6634", "#C98E4E"]),
     (18, ["#2C3036", "#4C5157", "#6F7376", "#979A98"], ["#3A3024", "#5F5038", "#83704E", "#A89270"]),   # dull, dusty
 ]
 LUSH = (["#0E2466", "#1A44B8", "#2E6FEA", "#5FA0FF"], ["#0F3D2A", "#1F7A47", "#36B35E", "#7BE07A"],
@@ -134,7 +137,7 @@ def earth(img, f, T, sx, sy, jack):
         oc, la = hot_pal(T)
     else:
         oc, la = COLD
-        k = cl((T_OK - T) / 42.0)                        # ice sheets close in from both poles
+        k = cl((T_OK - T) / 30.0)                        # ice sheets close in from both poles
         lim = lerp(1.12, -0.12, k)
         ice = np.abs(lat) + 0.10 * np.sin(lon * 6 + 1) + 0.07 * np.sin(lon * 13) > lim
     for q in range(4):
@@ -144,18 +147,34 @@ def earth(img, f, T, sx, sy, jack):
         img[m & ice] = ICEP[q]
         if jack:
             img[m & cloud] = LUSH[2][q]
-    if T > 60 and not jack:                              # glowing cracks
-        k = cl((T - 60) / 100)
+    if T > 42 and not jack:                              # glowing cracks
+        k = cl((T - 42) / 30)
         cr = np.abs(np.sin(lon * 6.3 + 2.2 * np.sin(lat * 5)) * np.cos(lat * 6.1 + 1.6 * np.sin(lon * 4))) < 0.07 * k
         img[_IN & land & cr & (band > 0)] = hexa("#FFC84A")
-    if T < -15 and not jack:                             # cracks in the ice
+    if T < -8 and not jack:                             # cracks in the ice
         cr = np.abs(np.sin(lon * 5.3 + 2 * np.sin(lat * 4)) * np.cos(lat * 5.1 + 1.2 * np.sin(lon * 5))) < 0.03
         img[_IN & ice & cr & (band > 0)] = hexa("#6FA0DC")
-    rimc = hexa("#8CC8FF") if jack else (lerp(hexa("#FFD9A0"), hexa("#FF7A2E"), cl((T - 18) / 120)) if T > T_OK else hexa("#BFE6FF"))
+    rimc = hexa("#8CC8FF") if jack else (lerp(hexa("#FFD9A0"), hexa("#FF7A2E"), cl((T - 18) / 50)) if T > T_OK else hexa("#BFE6FF"))
     rr = np.sqrt(_D2)
     lit = _dx * L[0] + _dy * L[1] > -0.35
     img[(rr > 1) & (rr <= 1 + 1.6 / ER) & lit] = rimc
-    if jack:
+    if jack:                                             # big aurora curtains over both poles
+        ang = np.arctan2(_dy, _dx)
+        for (b0, b1, base, h) in ((-2.85, -0.30, 1.16, 0.42), (0.75, 2.40, 1.10, 0.22)):
+            t_ = np.clip((ang - b0) / (b1 - b0), 0, 1)
+            inarc = (ang > b0) & (ang < b1)
+            lo = base + 0.06 * np.sin(t_ * 9.0) + 0.03 * np.sin(t_ * 23 + 1)
+            hi = lo + h * (0.55 + 0.45 * np.sin(math.pi * t_)) * (0.8 + 0.2 * np.sin(t_ * 14 + 2))
+            cur = inarc & (rr > lo) & (rr < hi)
+            q = np.clip((rr - lo) / (hi - lo + 1e-6), 0, 1)
+            fold = (np.sin(t_ * 70) > 0.2)
+            cg = np.where(fold[..., None], hexa("#7DFFC2"), hexa("#3EE89A"))
+            m1 = cur & (q < 0.6)
+            img[m1] = cg[m1]
+            m2 = cur & (q >= 0.6) & (q < 0.82) & (((_xx + _yy) % 2 == 0) | fold)
+            img[m2] = hexa("#C8FFE4")
+            m3 = cur & (q >= 0.82) & ((_xx + _yy) % 2 == 0)
+            img[m3] = hexa("#FF7AD9")
         img[(rr > 1 + 1.6 / ER) & (rr <= 1 + 3.2 / ER) & (((_xx + _yy) % 2) == 0)] = C['m']
 
 
@@ -211,7 +230,7 @@ def scene(f):
     u = run_u(f)
     jack = f == F_OK
     img = BG.astype(np.float32)
-    hot, cold = cl((T - 15) / 180), cl((15 - T) / 54)
+    hot, cold = cl((T - 15) / 60), cl((15 - T) / 43)
     if not jack:                                         # the whole sky warms / cools (stepped, pixel style)
         stepq = lambda v: round(v * 6) / 6
         a = 0.50 * stepq(hot)
@@ -219,8 +238,8 @@ def scene(f):
         a = 0.42 * stepq(cold)
         img = img * (1 - a) + hexa("#1E5C9A") * a
     # dust rushes toward the Sun = we are drifting away from it
-    run = 260 * u + (0.6 * (f - F_TOP) if F_TOP < f <= F_RW else 0)
-    sp = 260 / F_TOP if f <= F_TOP else (9 if f > F_RW else 0.6)
+    run = 260 * u
+    sp = 260 / F_RW if f <= F_RW else 9
     for (a, b, w) in DUST:
         x = (a * 175 + run * 0.62 * w) % 175 - 20
         y = (b * 260 - run * 0.78 * w) % 260 - 10
@@ -231,10 +250,11 @@ def scene(f):
                 img[yi, xi] = (205, 210, 245) if w > 1 else (140, 146, 200)
     sx, sy, sr = sun_state(f)
     sun(img, f, sx, sy, sr)
+    rogue(img, f, u)
     earth(img, f, T, sx, sy, jack)
     # steam from the boiling planet
-    if T > 45 and not jack:
-        k = cl((T - 45) / 70)
+    if T > 30 and not jack:
+        k = cl((T - 30) / 35)
         for (a, ph, w) in STEAM:
             q = (ph + f / 24 * w) % 1.0
             x = EX + (ER + 1) * math.sin(a) + 3 * math.sin(q * 7 + a * 5)
@@ -253,7 +273,7 @@ def scene(f):
     hop = 0
     shx = 0
     if jack:
-        hop = 4
+        hop = 11
     elif T > T_OK:                                       # hot feet: hops quickly, slower as it cools down
         per = 8
         hop = int(round((1 + 5 * hot) * abs(math.sin(math.pi * f / per))))
@@ -275,6 +295,7 @@ def scene(f):
     if cold > 0.05:
         a = 0.22 * cold
         img[m] = img[m] * (1 - a) + hexa("#4FA8FF") * a
+    anchor(img, f, x0, y0, sx, sy, sr, jack)
     # sweat drops fly off while it is hot
     if T > 24:
         for j in range(4):
@@ -286,7 +307,7 @@ def scene(f):
                 img[yi:yi + 2, xi] = C['q']; img[yi + 1, xi] = C['Q']
     # ice cube climbs up around Cosmo
     if f > F_OK:
-        ck = cl((f - 66) / 11) if f <= F_RW else cl((T_OK - T - 20) / 30)
+        ck = cl((f - 66) / 11) if f <= F_RW else cl((-T - 5) / 20)
         if ck > 0:
             bx0, bx1 = EX - 23, EX + 20
             by1 = FEET + 2
@@ -313,7 +334,7 @@ def scene(f):
                 img[py, px - 2:px + 3] = 255; img[py - 2:py + 3, px] = 255
     # snow
     if T < 6:
-        k = cl((6 - T) / 30)
+        k = cl((6 - T) / 25)
         for (a, b, w, sz) in SNOW[:int(60 * k)]:
             x = int((a * LW + 5 * math.sin(f / 9 + a * 20)) % LW)
             y = int((b * 190 + f * 1.5 * w) % 190) + 48
@@ -326,10 +347,84 @@ def scene(f):
         for (x, y) in ((EX - 27, 104), (EX + 27, 100), (EX - 30, 128)):
             img[y, x - 2:x + 3] = C['y']; img[y - 2:y + 3, x] = C['y']
         # a little flag-sized flower field on top of the world
-        for x, ck in ((EX - 25, 'p'), (EX - 20, 'y'), (EX + 18, 'p'), (EX + 23, 'w')):
+        def bloom(x, y, ck):
+            img[y - 1:y + 2, x] = C['M']
+            img[y - 5:y - 1, x - 1:x + 2] = C[ck]; img[y - 4:y - 2, x - 2:x + 3] = C[ck]
+            img[y - 3, x] = C['Y']
+        for x, ck in ((EX - 34, 'p'), (EX - 28, 'y'), (EX - 22, 'r'), (EX + 20, 'p'), (EX + 26, 'y'), (EX + 32, 'r')):
             y = int(EY - math.sqrt(ER ** 2 - (x - EX) ** 2))
-            img[y - 2:y + 1, x] = C['M']; img[y - 4:y - 2, x - 1:x + 2] = C[ck]; img[y - 3, x] = C['Y']
+            bloom(x, y, ck)
+        for (x, y, ck) in ((EX - 20, EY - 6, 'p'), (EX - 8, EY + 8, 'y'), (EX + 6, EY - 12, 'r'),
+                           (EX + 14, EY + 14, 'p'), (EX - 26, EY + 18, 'y'), (EX + 24, EY - 2, 'y')):
+            bloom(x, y, ck)
+    dk = 0.55 * cl((u - F_TOP / F_RW) / (1 - F_TOP / F_RW))   # dragged into the dark
+    if dk > 0:
+        img = img * (1 - dk) + hexa("#02030C") * dk
     return np.clip(img, 0, 255).astype(np.uint8)
+
+
+RX, RY = -4, 112
+
+
+def rogue(img, f, u):
+    """the rogue planet that drags Earth away: dark violet, lit on the Sun side, pulling streaks toward it"""
+    r = 30 + 12 * u
+    d = np.hypot(_xx + 0.5 - RX, _yy + 0.5 - RY)
+    m = d <= r
+    lx = (_xx + 0.5 - RX) / r
+    img[m] = hexa("#1C1230")
+    img[m & (lx > 0.35)] = hexa("#3A2560")
+    img[m & (lx > 0.70)] = hexa("#6B3FA8")
+    for (cx, cy, cr) in ((0.25, -0.35, 0.16), (0.45, 0.30, 0.12), (-0.1, 0.1, 0.2)):
+        img[np.hypot(_xx + 0.5 - (RX + cx * r), _yy + 0.5 - (RY + cy * r)) <= cr * r] = hexa("#140B24")
+    img[(d > r) & (d <= r + 1.2) & (lx > 0.2)] = hexa("#B98CFF")
+    # gravity pull: dotted streaks from Earth toward the rogue planet, dots flowing in
+    for j, (a0, a1) in enumerate(((-0.95, -0.55), (-0.45, -0.25), (0.05, 0.25))):
+        p0 = (EX + ER * math.cos(math.pi + a0 + 0.6), EY + ER * math.sin(math.pi + a0 + 0.6) - 8)
+        ang = math.atan2(p0[1] - RY, p0[0] - RX)
+        p1 = (RX + (r + 3) * math.cos(ang), RY + (r + 3) * math.sin(ang))
+        L_ = math.hypot(p0[0] - p1[0], p0[1] - p1[1])
+        for k in range(int(L_ // 2)):
+            q = (k * 2 + (f + j) % 2) / L_
+            x, y = int(lerp(p0[0], p1[0], q)), int(lerp(p0[1], p1[1], q))
+            if 0 <= x < LW and 0 <= y < LH and not in_text(x, y):
+                img[y, x] = hexa("#D2B4FF")
+
+
+def anchor(img, f, x0, y0, sx, sy, sr, jack):
+    """Cosmo's anchor: aim line + reticle on the Sun; on the jackpot frame a golden chain locks Earth to the Sun"""
+    hx, hy = x0 + 31, y0 + 22
+    ang = math.atan2(sy - hy, sx - hx)
+    ex, ey = sx - (sr + 2) * math.cos(ang), sy - (sr + 2) * math.sin(ang)
+    L_ = math.hypot(ex - hx, ey - hy)
+    if jack:
+        for k in range(int(L_)):
+            x, y = int(lerp(hx, ex, k / L_)), int(lerp(hy, ey, k / L_))
+            img[y - 2:y + 3, x] = C['k']
+        for k in range(int(L_)):
+            x, y = int(lerp(hx, ex, k / L_)), int(lerp(hy, ey, k / L_))
+            img[y - 1:y + 2, x] = C['Y']
+            img[y - 1, x] = hexa("#FFF6C8")
+            if k % 4 == 0:
+                img[y - 1:y + 2, x] = C['y']
+        ax, ay = int(ex), int(ey)                        # the anchor hook bites the Sun
+        img[ay - 4:ay + 5, ax - 1:ax + 2] = C['k']; img[ay - 3:ay + 4, ax] = C['y']
+        img[ay - 4, ax - 3:ax + 4] = C['k']; img[ay + 4, ax - 3:ax + 4] = C['k']
+        return
+    if F_TOP < f < N - 4:
+        return
+    on = (f // 2) % 2 == 0
+    for k in range(0, int(L_), 3):
+        x, y = int(lerp(hx, ex, k / L_)), int(lerp(hy, ey, k / L_))
+        img[y, x] = C['y'] if on else hexa("#B08A2E")
+    rr = sr + 4
+    for a in np.linspace(0, TAU, 40, endpoint=False):
+        if (a % (TAU / 4)) < TAU / 4 * 0.6:
+            x, y = int(sx + rr * math.cos(a + f * 0.1)), int(sy + rr * math.sin(a + f * 0.1))
+            if 0 <= x < LW and 0 <= y < LH:
+                img[y, x] = C['y']
+    # the anchor launcher in Cosmo's paw
+    img[hy - 1:hy + 2, hx - 3:hx + 3] = C['k']; img[hy, hx - 2:hx + 2] = hexa("#C9CCE8"); img[hy, hx + 2] = C['y']
 
 
 # ---------------------------------------------------------------- crisp UI
@@ -339,7 +434,7 @@ def status(f):
         return "REWIND", "#C9CCE8"
     if v == T_OK:
         return "JUST RIGHT!", MINT
-    if abs(v - T_OK) <= 6:
+    if abs(v - T_OK) <= 3:
         return "SO CLOSE!", GOLD
     return ("TOO HOT", "#FF7A5C") if v > T_OK else ("TOO COLD", ICE)
 
@@ -354,7 +449,8 @@ def ui(c, f):
     x = W / 2 - (w1 + w2) / 2
     shadow_text(c, "PAUSE AT EXACTLY ", x + w1 / 2, 282, f2, WHITE, 1)
     shadow_text(c, "15°C", x + w1 + w2 / 2, 282, f2, MINT, 1)
-    draw_text(c, "SAVE EARTH · ONE FRAME ONLY", W / 2, 334, font(TF_BOLD, 36), P("#E4E6FA"), track=3)
+    sub = "A ROGUE PLANET IS DRAGGING EARTH AWAY"
+    draw_text(c, sub, W / 2, 334, font(TF_BOLD, fit_size(sub, TF_BOLD, 36, 940)), P("#E4E6FA"), track=2)
     num = f"{v}°C".replace("-", "−")
     fn = font(TF_NUM, 150)
     draw_text(c, num, W / 2 + 4, 498, fn, P("#05071A", 0.75, blur=9))
@@ -362,6 +458,10 @@ def ui(c, f):
     fv = int(round(v * 9 / 5 + 32))
     draw_text(c, f"{fv}°F".replace("-", "−"), W / 2 + fn.measureText(num) / 2 + 24, 492, font(TF_BOLD, 40),
               P(MINT if ok else "#C9CCE8", 1.0 if ok else 0.85), align="l")
+    if not ok:
+        fr = font(TF_BLACK, 24)
+        for i, w_ in enumerate(("ROGUE", "PLANET")):
+            draw_text(c, w_, 20, 870 + 30 * i, fr, P("#D2B4FF", 0.95), align="l", track=2)
     shadow_text(c, "@thespacecut", W / 2, 1600, font(TF_BOLD, 30), "#EDEFFF", 0.85, track=1)
     fail = F_TOP + 2 <= f <= F_RW
     if ok:
@@ -369,7 +469,7 @@ def ui(c, f):
         c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(l - 14, tp - 14, r + 14, b + 14), 42, 42), P(MINT, 0.55, blur=22))
         rrect(c, l, tp, r, b, 32, P("#0A0820", 0.92)); rrect(c, l, tp, r, b, 32, P(MINT, stroke=6))
         draw_text(c, "JUST RIGHT!", W / 2, tp + 90, font(TF_BLACK, 92), P(MINT))
-        draw_text(c, "EARTH SAVED · comment \"0° off\"", W / 2, tp + 142, font(TF_BOLD, 38), P(WHITE))
+        draw_text(c, "EARTH ANCHORED · 0° off · 0 ms", W / 2, tp + 142, font(TF_BOLD, 38), P(WHITE))
         return
     if fail:
         k = back_out(cl((f - F_TOP - 1) / 4))
@@ -381,27 +481,33 @@ def ui(c, f):
         k = back_out(cl((f - F_TOP - 2) / 5))
         c.save(); c.translate(490, 1392); c.rotate(-4); c.scale(k, k)
         rrect(c, -390, -84, 390, 84, 24, P("#0A0820", 0.92)); rrect(c, -390, -84, 390, 84, 24, P(ICE, stroke=7))
-        draw_text(c, "TOO COLD · EARTH FROZE", 0, -8, font(TF_BLACK, fit_size("TOO COLD · EARTH FROZE", TF_BLACK, 62, 710)), P(ICE))
-        draw_text(c, "COMMENT HOW FAR OFF YOU WERE", 0, 50, font(TF_BOLD, 34), P(WHITE), track=1)
+        draw_text(c, "TOO LATE · EARTH FROZE", 0, -8, font(TF_BLACK, fit_size("TOO LATE · EARTH FROZE", TF_BLACK, 62, 710)), P(ICE))
+        draw_text(c, "COMMENT YOUR ° OFF + ms", 0, 50, font(TF_BOLD, 36), P(WHITE), track=1)
         c.restore()
         return
-    # status pill
-    fs = font(TF_BLACK, 50)
-    pw = fs.measureText(st) / 2 + 44
-    rrect(c, W / 2 - pw, 524, W / 2 + pw, 594, 36, P("#0A0820", 0.85)); rrect(c, W / 2 - pw, 524, W / 2 + pw, 594, 36, P(sc, stroke=4))
-    draw_text(c, st, W / 2, 577, fs, P(sc))
+    # status pill: your personal score on every frame
+    fs, fs2 = font(TF_BLACK, 46), font(TF_BOLD, 34)
+    if st == "REWIND":
+        l1, l2 = "REWIND", "ONE MORE TRY?"
+    else:
+        d, ms = off_ms(v)
+        l1, l2 = f"{st} · {d}° OFF", f"{ms} ms {'EARLY' if v > T_OK else 'LATE'}"
+    pw = max(fs.measureText(l1), fs2.measureText(l2)) / 2 + 44
+    rrect(c, W / 2 - pw, 516, W / 2 + pw, 624, 34, P("#0A0820", 0.85)); rrect(c, W / 2 - pw, 516, W / 2 + pw, 624, 34, P(sc, stroke=4))
+    draw_text(c, l1, W / 2, 566, fs, P(sc))
+    draw_text(c, l2, W / 2, 607, fs2, P(WHITE, 0.9), track=1)
     # where Earth is: distance from the Sun, true scale
-    x0, x1, y = 150, 930, 632
-    X = lambda d: lerp(x0, x1, cl((d - 0.379) / (1.524 - 0.379)))
+    x0, x1, y = 150, 930, 664
+    X = lambda d: lerp(x0, x1, cl((d - 0.66) / (1.40 - 0.66)))
     rrect(c, x0 - 34, y - 26, x1 + 34, y + 62, 28, P("#0A0820", 0.72))
     xe = X(1.0)
     c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x0, y - 8, x1, y + 8), 8, 8), skia.Paint(
         AntiAlias=True, Shader=skia.GradientShader.MakeLinear([skia.Point(x0, 0), skia.Point(x1, 0)],
         [col("#FF4E4E"), col("#FFB04A"), col(MINT), col("#58B8FF"), col("#4F7BFF")], [0, 0.36, (xe - x0) / (x1 - x0), 0.74, 1])))
     fl = font(TF_BOLD, 28)
-    draw_text(c, "MERCURY", x0 - 6, y + 46, fl, P("#FFB9A6"), align="l", track=1)
+    draw_text(c, "VENUS", x0 - 6, y + 46, fl, P("#FFB9A6"), align="l", track=1)
     draw_text(c, "EARTH'S ORBIT", xe, y + 46, fl, P(MINT), track=1)
-    draw_text(c, "MARS", x1 + 6, y + 46, fl, P("#B9D6FF"), align="r", track=1)
+    draw_text(c, "DEEP SPACE", x1 + 6, y + 46, fl, P("#B9D6FF"), align="r", track=1)
     c.drawLine(xe, y - 18, xe, y + 18, P(WHITE, stroke=5))
     mx = X(au(temp_c(f)))
     c.drawCircle(mx, y, 19, P(WHITE)); c.drawCircle(mx, y, 19, P("#0A0820", stroke=6))

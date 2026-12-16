@@ -132,6 +132,12 @@ def compose(text, video_title, cid):
         if '?' not in t:
             return pick(["How many meters did you get? 👀 Drop it below!", "Hint: 0 m is just ONE frame 😼 Good luck!"], cid)
     if '15°c' in vt:
+        mm = re.search(r'(\d{1,4})\s*ms\b', t)
+        if mm and not re.search(r'°\s*off|\bdeg', t):
+            d = int(round(int(mm.group(1)) * 30 / 1000))      # 1 frame = 1 °C = 33 ms
+            if d == 0:
+                return pick(["0 ms — EARTH ANCHORED! 🌍⚓ Screenshot or it didn't happen 😏", "Zero ms?! The anchor hit the Sun 🏆"], cid)
+            return pick(["{ms} ms = {d}° off 👀 So close — one more try?", "{d}° off ({ms} ms)! The rogue planet won this round 🪐"], cid).format(ms=mm.group(1), d=d)
         mo = re.search(r'([+\-−]?)\s*(\d{1,3})\s*°?\s*(?:degrees?\s*)?off\b', t)
         if mo:
             d = int(mo.group(2))
