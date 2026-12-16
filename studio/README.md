@@ -29,6 +29,7 @@ python studio/make.py moonfall                      # 최종: 오디오 + 영상
 | `scenes/weigh.py` | What would you weigh on the Sun? (12/10 YT). 체중계 들고 행성 점프(지구→달→토성→목성→태양→중성자별→지구), 착지 후 행성별 연기, 되감기 없는 펀치라인 루프 |
 | `scenes/speed.py` | How fast are you moving right now? (12/11 YT). 지구 위 우주인 → 공전 → 은하 → 은하군 4단 줌아웃(로그 줌 연결), 속도 카운터 + '재생 후 이동 거리' 타이머, 워프 후 처음 구도로 돌아오는 펀치라인 루프(되감기 없음) |
 | `scenes/pause_eclipse.py` | Pause at TOTAL ECLIPSE (12/15 YT·IG). 정지 챌린지 #3: 달=태양 같은 크기, 100.0%는 단 1프레임(코로나·홍염), 일식 안경 쓴 Cosmo, 달은 오른쪽→왼쪽, 2.2초 루프×2 |
+| `scenes/pause_goldi.py` | Pause at Exactly 15°C (12/19 YT·IG). 정지 챌린지 #6: 지구가 수성 거리→지구 궤도→화성 거리로 밀려나며 프레임당 3°C씩 식음(T∝1/√거리), 15°C는 60프레임 단 1장, 실패하면 Cosmo가 얼음 블록 |
 | `scenes/astro.py` | 정면 우주인 + 포즈 블렌딩(stand/crouch/leap/spread/selfie/land) |
 | `scenes/walk2.py` | How long to WALK to the edge of the universe? (12/4 YT). 미니맵, 세대 교대, 카메라 줌 포함 |
 | `scenes/walk.py` | walk2의 기반(타임라인·도로·천체). 단독 사용하지 않음 |
