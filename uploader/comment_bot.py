@@ -131,6 +131,49 @@ def compose(text, video_title, cid):
             return pick(["YOU SAVED COSMO! 🏆 0 m club, welcome 🐱", "Perfect rescue! Screenshot or it didn't happen 😏🏆"], cid)
         if '?' not in t:
             return pick(["How many meters did you get? 👀 Drop it below!", "Hint: 0 m is just ONE frame 😼 Good luck!"], cid)
+    if '15°c' in vt:
+        mm = re.search(r'(\d{1,4})\s*ms\b', t)
+        if mm and not re.search(r'°\s*off|\bdeg', t):
+            d = int(round(int(mm.group(1)) * 30 / 1000))      # 1 frame = 1 °C = 33 ms
+            if d == 0:
+                return pick(["0 ms — EARTH ANCHORED! 🌍⚓ Screenshot or it didn't happen 😏", "Zero ms?! The anchor hit the Sun 🏆"], cid)
+            return pick(["{ms} ms = {d}° off 👀 So close — one more try?", "{d}° off ({ms} ms)! The rogue planet won this round 🪐"], cid).format(ms=mm.group(1), d=d)
+        mo = re.search(r'([+\-−]?)\s*(\d{1,3})\s*°?\s*(?:degrees?\s*)?off\b', t)
+        if mo:
+            d = int(mo.group(2))
+            if d == 0:
+                return pick(["JUST RIGHT! 🌍 Earth saved, 0° off club 🏆", "Perfect temperature! Screenshot or it didn't happen 😏"], cid)
+            if d <= 3:
+                return pick(["{d}° off... SO close. One frame away 😱", "Almost just right. Cosmo almost thawed 🐱"], cid).format(d=d)
+            if mo.group(1) == '+':
+                return pick(["+{d}° off?! Earth is still roasting 🔥", "Way too hot. Run it back 👇"], cid).format(d=d)
+            return pick(["{d}° off — Cosmo is an ice cube now 🧊🐱 Try again!", "{d}° off? Run it back 👇"], cid).format(d=d)
+        mf = re.search(r'([\-−]?)\s*(\d{1,3})\s*°?\s*f\b', t)
+        if mf:
+            v = round(((-1 if mf.group(1) else 1) * int(mf.group(2)) - 32) * 5 / 9)
+            if v == 15:
+                return pick(["59°F = 15°C — JUST RIGHT! 🌍🏆", "Perfect 59°F! Earth saved 🌍 One frame and you caught it ⚡"], cid)
+            return pick(["That's {d}° off! So close 🌍" if abs(v - 15) <= 3 else "That's {d}° off — run it back 👀",
+                         "Nice catch — {d}° off 👀 Can you hit 0?"], cid).format(d=abs(v - 15))
+        m = re.search(r'([\-−]?)\s*(\d{1,3})(?!\d)\s*(?:°|º|degrees?\b|deg\b|c\b|celsius)', t) or re.fullmatch(r'(?:i )?(?:got |hit )?\s*([\-−]?)(\d{1,3})\s*[!.]*\s*', t)
+        if m:
+            v = int(m.group(2)) * (-1 if m.group(1) else 1)
+            if v == 15:
+                return pick(["15°C — JUST RIGHT! 🌍🏆 You saved Earth, Cosmo is proud 🐱", "Perfect 15°C! 🌍 One frame and you caught it ⚡",
+                             "Goldilocks would be proud 🏆 Screenshot or it didn't happen 😏"], cid)
+            if 12 <= v <= 18:
+                return pick(["{v}°C — SO close! One frame away 😱", "{v}°C... Earth was almost perfect 🌍 Run it back!"], cid).format(v=v)
+            if v > 18:
+                return pick(["{v}°C — Cosmo's paws are burning 🔥🐾 Try again!", "{v}°C? Still too close to the Sun ☀️ One more try!"], cid).format(v=v)
+            return pick(["{v}°C — Cosmo is an ice cube now 🧊🐱 Try again!", "{v}°C? You froze the whole planet 🥶 Run it back!"], cid).format(v=v)
+        if re.search(r'\b(lag|laggy|phone)\b|🐢', t):
+            return pick(["The lag froze Earth 🧊😂 Try again!", "Blame the phone, not the reflexes 😼📱 One more try!"], cid)
+        if re.search(r'froze|frozen|\bice\b|\bcold\b|\blate\b|🧊|🥶', t):
+            return pick(["Cosmo is an ice cube now 🧊🐱 Try again!", "You froze the whole planet 🥶 Run it back!"], cid)
+        if re.search(r'did it|got it|saved|perfect|just right|first try|1st try|🏆|🎉', t):
+            return pick(["YOU SAVED EARTH! 🌍🏆 Cosmo is proud of you 🐱", "Just right! 🌍 Screenshot or it didn't happen 😏"], cid)
+        if '?' not in t:
+            return pick(["What temperature did you get? 👀 Drop it below!", "Hint: 15°C is just ONE frame 😼 Good luck!"], cid)
     if '100%' in vt and 'eclipse' in vt:
         m = re.search(r'(\d{1,3}(?:\.\d)?)\s*%', t)
         if m and float(m.group(1)) == 100:
@@ -181,9 +224,9 @@ def compose(text, video_title, cid):
     if 'pause' in video_title.lower() or ' ms' in video_title.lower():
         if re.search(r'\b(send|screenshot|post (a|the) pic|upload)\b', t) and '?' in t:
             return pick(HOW_SEND, cid)
-        if re.search(r'(^|[^\d+\-−])[0o]\s*(ms|m|fs)\b', t) or re.search(r'\b0\s*ms\b', t):
+        if re.search(r'(^|[^\w+\-−.])[0o]\s*(ms|m|fs)\b', t) or re.search(r'\b0\s*ms\b', t):
             return pick(CONGRATS_0MS, cid)
-        if re.search(r'\b(lag|laggy|phone|slow|🐢)', t) and not re.search(r'\b0\s*ms\b', t):
+        if re.search(r'\b(lag|laggy|phone|slow\b|🐢)', t) and not re.search(r'\b0\s*ms\b', t):
             return pick(LAG, cid)
         m = re.search(r'\b(1st|2nd|3rd|\d+th|first|second|third|fourth|fifth|tenth)\s+try\b', t)
         if m:
@@ -194,6 +237,8 @@ def compose(text, video_title, cid):
         if m:
             return pick(SO_CLOSE, cid).format(t=m.group(1).replace(' ', '') + ' ms')
         if re.search(r'did it|got it|nailed|i won|i can|save|perfect|easy|\bez\b|finally|^ye+s+|🎉|🏆', t):
+            if ' ms' not in vt:                         # other challenges: don't ask about 0 ms
+                return pick(["Let's go!! 🏆 What was your exact score? 😼", "Nice!! 🎉 Can you do it twice in a row?"], cid)
             return pick(DID_IT, cid)
         if '?' not in t:
             return pick(PAUSE_GENERIC, cid)
