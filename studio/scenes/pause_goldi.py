@@ -23,7 +23,7 @@ N = 118
 DUR = (N + 0.5) / FPS         # +0.5 frame so int(DUR*FPS) == N
 TAU = 2 * math.pi
 
-EX, EY, ER = 62, 184, 42      # Earth (low-res px)
+EX, EY, ER = 62, 158, 42      # Earth (low-res px)
 FEET = EY - ER                # Cosmo stands on top
 ICE = "#7FD8FF"
 
@@ -204,14 +204,14 @@ def in_text(x, y):
 
 STEAM = [(_r.choice((-1, 1)) * _r.uniform(0.28, 1.25), _r.random(), _r.uniform(0.8, 1.4)) for _ in range(26)]
 SNOW = [(_r.random(), _r.random(), _r.uniform(0.6, 1.3), _r.choice((1, 1, 2))) for _ in range(60)]
-CONF = [(_r.randrange(LW), _r.randrange(92, 204), _r.choice('ympqr')) for _ in range(90)]
+CONF = [(_r.randrange(LW), _r.randrange(66, 178), _r.choice('ympqr')) for _ in range(90)]
 
 
 def sun_state(f):
     d = au(temp_c(f))
     r = 13.6 / d
     u = cl((36 - r) / 27)
-    return lerp(108, 116, u), lerp(122, 110, u), r
+    return lerp(108, 116, u), lerp(96, 84, u), r
 
 
 def sun(img, f, x, y, r):
@@ -342,9 +342,9 @@ def scene(f):
                 img[y:y + sz, x:x + sz] = (240, 248, 255)
     if jack:
         for (x, y, ck) in CONF:
-            if not (EX - 20 <= x <= EX + 20 and 88 <= y <= FEET) and math.hypot(x - EX, y - EY) > ER + 4:
+            if not (EX - 20 <= x <= EX + 20 and 62 <= y <= FEET) and math.hypot(x - EX, y - EY) > ER + 4:
                 img[y:y + 2, x:x + 1] = C[ck]
-        for (x, y) in ((EX - 27, 104), (EX + 27, 100), (EX - 30, 128)):
+        for (x, y) in ((EX - 27, 78), (EX + 27, 74), (EX - 30, 102)):
             img[y, x - 2:x + 3] = C['y']; img[y - 2:y + 3, x] = C['y']
         # a little flag-sized flower field on top of the world
         def bloom(x, y, ck):
@@ -363,7 +363,7 @@ def scene(f):
     return np.clip(img, 0, 255).astype(np.uint8)
 
 
-RX, RY = -4, 112
+RX, RY = -4, 86
 
 
 def rogue(img, f, u):
@@ -439,6 +439,45 @@ def status(f):
     return ("TOO HOT", "#FF7A5C") if v > T_OK else ("TOO COLD", ICE)
 
 
+PX0, PX1, PY0, PY1 = 62, 1018, 1346, 1564
+
+
+def panel(c, f):
+    """wide instrument panel + gauge bar, same format as the two breakout videos (asteroid, escape speed):
+    the knob moves at constant speed and the ONE perfect frame sits exactly in the centre"""
+    v = shown(f)
+    st, sc = status(f)
+    ok = f == F_OK
+    d, ms = off_ms(v)
+    l, r, tp, b = PX0, PX1, PY0, PY1
+    if ok:
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(l - 16, tp - 16, r + 16, b + 16), 42, 42), P(MINT, 0.75, blur=24))
+    rrect(c, l, tp, r, b, 30, P("#0A0820", 0.95)); rrect(c, l, tp, r, b, 30, P(MINT if ok else "#5B4BB0", stroke=7 if ok else 4))
+    if st == "REWIND":
+        l1, l2 = "ONE MORE TRY?", "REWIND"
+    elif ok:
+        l1, l2 = "EARTH ANCHORED · 0° OFF · 0 ms", "JUST RIGHT!"
+    else:
+        l1, l2 = f"{st} · {ms} ms {'EARLY' if v > T_OK else 'LATE'}", f"{d}° OFF"
+    draw_text(c, l1, l + 36, tp + 44, font(TF_XB, 32), P(WHITE, 0.95), align="l", track=1)
+    draw_text(c, l2, l + 36, tp + 116, font(TF_BLACK, 63 if ok else 70), P(sc), align="l")
+    draw_text(c, f"{int(round(v * 9 / 5 + 32))}°F".replace("-", "−"), r - 36, tp + 38, font(TF_XB, 30), P("#D3D8F5"), align="r")
+    draw_text(c, f"{v}°C".replace("-", "−"), r - 36, tp + 120, font(TF_NUM, 82), P(sc), align="r")
+    x0, x1, y = l + 40, r - 40, tp + 154
+    xc = (x0 + x1) / 2
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x0, y - 13, x1, y + 13), 13, 13),
+                lin_grad(x0, 0, x1, 0, ["#FF4E4E", "#FF8A4A", "#FFD27A", "#7EF0C8", "#58B8FF", "#4F8BFF", "#4F5BFF"]))
+    c.drawLine(xc, y - 44, xc, y + 19, P(WHITE, stroke=7))
+    mx = lerp(x0, x1, F_RW * run_u(f) / (2 * F_OK))
+    if ok:
+        c.drawCircle(mx, y, 34, P(MINT, 0.9, blur=10))
+    c.drawCircle(mx, y, 25, P(WHITE)); c.drawCircle(mx, y, 25, P(MINT if ok else "#0A0820", stroke=7))
+    fs = font(TF_XB, 30)
+    draw_text(c, "75°C", x0 - 4, b - 12, fs, P("#FFB9A6"), align="l")
+    draw_text(c, "15°C", xc, b - 12, font(TF_BLACK, 30), P(MINT))
+    draw_text(c, "FROZEN", x1 + 4, b - 12, fs, P("#B9D6FF"), align="r")
+
+
 def ui(c, f):
     v = shown(f)
     st, sc = status(f)
@@ -450,67 +489,33 @@ def ui(c, f):
     shadow_text(c, "PAUSE AT EXACTLY ", x + w1 / 2, 282, f2, WHITE, 1)
     shadow_text(c, "15°C", x + w1 + w2 / 2, 282, f2, MINT, 1)
     sub = "A ROGUE PLANET IS DRAGGING EARTH AWAY"
-    draw_text(c, sub, W / 2, 334, font(TF_BOLD, fit_size(sub, TF_BOLD, 36, 940)), P("#E4E6FA"), track=2)
-    num = f"{v}°C".replace("-", "−")
-    fn = font(TF_NUM, 150)
-    draw_text(c, num, W / 2 + 4, 498, fn, P("#05071A", 0.75, blur=9))
-    draw_text(c, num, W / 2, 492, fn, P(sc))
-    fv = int(round(v * 9 / 5 + 32))
-    draw_text(c, f"{fv}°F".replace("-", "−"), W / 2 + fn.measureText(num) / 2 + 24, 492, font(TF_BOLD, 40),
-              P(MINT if ok else "#C9CCE8", 1.0 if ok else 0.85), align="l")
+    if not F_TOP + 2 <= f <= F_RW:                       # the share banner takes this space
+        draw_text(c, sub, W / 2, 334, font(TF_BOLD, fit_size(sub, TF_BOLD, 36, 940)), P("#E4E6FA"), track=2)
     if not ok:
         fr = font(TF_BLACK, 24)
         for i, w_ in enumerate(("ROGUE", "PLANET")):
-            draw_text(c, w_, 20, 870 + 30 * i, fr, P("#D2B4FF", 0.95), align="l", track=2)
-    shadow_text(c, "@thespacecut", W / 2, 1600, font(TF_BOLD, 30), "#EDEFFF", 0.85, track=1)
-    fail = F_TOP + 2 <= f <= F_RW
+            draw_text(c, w_, 20, 662 + 30 * i, fr, P("#D2B4FF", 0.95), align="l", track=2)
     if ok:
-        l, tp, r, b = 110, 526, 970, 694
-        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(l - 14, tp - 14, r + 14, b + 14), 42, 42), P(MINT, 0.55, blur=22))
-        rrect(c, l, tp, r, b, 32, P("#0A0820", 0.92)); rrect(c, l, tp, r, b, 32, P(MINT, stroke=6))
-        draw_text(c, "JUST RIGHT!", W / 2, tp + 90, font(TF_BLACK, 92), P(MINT))
-        draw_text(c, "EARTH ANCHORED · 0° off · 0 ms", W / 2, tp + 142, font(TF_BOLD, 38), P(WHITE))
+        rrect(c, W / 2 - 140, 1576, W / 2 + 140, 1622, 25, P("#0A0820", 0.85))
+    shadow_text(c, "@thespacecut", W / 2, 1606, font(TF_BOLD, 30), "#EDEFFF", 0.85, track=1)
+    fail = F_TOP + 2 <= f <= F_RW
+    panel(c, f)
+    if ok:
         return
     if fail:
         k = back_out(cl((f - F_TOP - 1) / 4))
-        c.save(); c.translate(W / 2, 614); c.scale(k, k)
+        c.save(); c.translate(W / 2, 408); c.scale(k, k)
         rrect(c, -420, -88, 420, 88, 30, P("#0A0820", 0.9)); rrect(c, -420, -88, 420, 88, 30, P(GOLD, stroke=6))
         draw_text(c, "SEND THIS TO A FRIEND", 0, -12, font(TF_BLACK, 62), P(GOLD))
         draw_text(c, "WHO'D FREEZE EARTH", 0, 56, font(TF_BLACK, 54), P(WHITE))
         c.restore()
         k = back_out(cl((f - F_TOP - 2) / 5))
-        c.save(); c.translate(490, 1392); c.rotate(-4); c.scale(k, k)
+        c.save(); c.translate(490, 1222); c.rotate(-4); c.scale(k, k)
         rrect(c, -390, -84, 390, 84, 24, P("#0A0820", 0.92)); rrect(c, -390, -84, 390, 84, 24, P(ICE, stroke=7))
         draw_text(c, "TOO LATE · EARTH FROZE", 0, -8, font(TF_BLACK, fit_size("TOO LATE · EARTH FROZE", TF_BLACK, 62, 710)), P(ICE))
         draw_text(c, "COMMENT YOUR ° OFF + ms", 0, 50, font(TF_BOLD, 36), P(WHITE), track=1)
         c.restore()
         return
-    # status pill: your personal score on every frame
-    fs, fs2 = font(TF_BLACK, 46), font(TF_BOLD, 34)
-    if st == "REWIND":
-        l1, l2 = "REWIND", "ONE MORE TRY?"
-    else:
-        d, ms = off_ms(v)
-        l1, l2 = f"{st} · {d}° OFF", f"{ms} ms {'EARLY' if v > T_OK else 'LATE'}"
-    pw = max(fs.measureText(l1), fs2.measureText(l2)) / 2 + 44
-    rrect(c, W / 2 - pw, 516, W / 2 + pw, 624, 34, P("#0A0820", 0.85)); rrect(c, W / 2 - pw, 516, W / 2 + pw, 624, 34, P(sc, stroke=4))
-    draw_text(c, l1, W / 2, 566, fs, P(sc))
-    draw_text(c, l2, W / 2, 607, fs2, P(WHITE, 0.9), track=1)
-    # where Earth is: distance from the Sun, true scale
-    x0, x1, y = 150, 930, 664
-    X = lambda d: lerp(x0, x1, cl((d - 0.66) / (1.40 - 0.66)))
-    rrect(c, x0 - 34, y - 26, x1 + 34, y + 62, 28, P("#0A0820", 0.72))
-    xe = X(1.0)
-    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x0, y - 8, x1, y + 8), 8, 8), skia.Paint(
-        AntiAlias=True, Shader=skia.GradientShader.MakeLinear([skia.Point(x0, 0), skia.Point(x1, 0)],
-        [col("#FF4E4E"), col("#FFB04A"), col(MINT), col("#58B8FF"), col("#4F7BFF")], [0, 0.36, (xe - x0) / (x1 - x0), 0.74, 1])))
-    fl = font(TF_BOLD, 28)
-    draw_text(c, "VENUS", x0 - 6, y + 46, fl, P("#FFB9A6"), align="l", track=1)
-    draw_text(c, "EARTH'S ORBIT", xe, y + 46, fl, P(MINT), track=1)
-    draw_text(c, "DEEP SPACE", x1 + 6, y + 46, fl, P("#B9D6FF"), align="r", track=1)
-    c.drawLine(xe, y - 18, xe, y + 18, P(WHITE, stroke=5))
-    mx = X(au(temp_c(f)))
-    c.drawCircle(mx, y, 19, P(WHITE)); c.drawCircle(mx, y, 19, P("#0A0820", stroke=6))
 
 
 def render(c, t):
