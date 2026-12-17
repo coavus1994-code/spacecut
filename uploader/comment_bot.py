@@ -131,6 +131,42 @@ def compose(text, video_title, cid):
             return pick(["YOU SAVED COSMO! 🏆 0 m club, welcome 🐱", "Perfect rescue! Screenshot or it didn't happen 😏🏆"], cid)
         if '?' not in t:
             return pick(["How many meters did you get? 👀 Drop it below!", "Hint: 0 m is just ONE frame 😼 Good luck!"], cid)
+    if '9 mm' in vt:                                         # 1 frame = 1 mm = 33 ms
+        early = re.search(r'\bearly\b|too soon|\+', t)
+        late = re.search(r'\blate\b|too far|[\-−]\s*\d', t)
+        mo = re.search(r'(\d{1,3})\s*(?:mm|millimet(?:er|re)s?)?\s*(?:off|early|late)\b', t)
+        ms = re.search(r'(\d{1,4})\s*ms\b', t)
+        mr = re.search(r'(\d{1,3})\s*(?:mm|millimet(?:er|re)s?)\b', t)
+        d = None
+        if mo:
+            d = int(mo.group(1))
+        elif ms:
+            d = int(round(int(ms.group(1)) * 30 / 1000))
+        elif mr:                                             # they typed the radius on the display ("12 mm")
+            d = abs(int(mr.group(1)) - 9) if int(mr.group(1)) else 0
+        elif re.fullmatch(r'\s*[+\-−]?\d{1,2}\s*[!.]*\s*', t):
+            d = int(re.search(r'\d+', t).group(0))
+            d = 0 if d == 9 else d
+        if d is not None:
+            if d == 0:
+                return pick(["SEALED! 🕳️🏆 0 mm off, black hole contained", "Perfect crush! Screenshot or it didn't happen 😏🏆"], cid)
+            if d <= 3 and late:
+                return pick(["{d} mm late... the black hole already had a snack 😱", "{d} mm late. Cosmo's boots say hi 👢"], cid).format(d=d)
+            if d <= 3:
+                return pick(["{d} mm off... SO close! 😱 One more try?", "Only {d} mm off! Earth was almost a black hole 🌍"], cid).format(d=d)
+            if late:
+                return pick(["{d} mm late? The lab is gone. BURP 👢", "{d} mm late, that black hole ate everything 😅 Run it back!"], cid).format(d=d)
+            if early:
+                return pick(["{d} mm early, still just a tiny Earth 🌍 Keep crushing 👇", "Early by {d} mm! The press believes in you 🐱"], cid).format(d=d)
+            return pick(["{d} mm off 👀 Can you hit 0?", "{d} mm off! Run it back 👇"], cid).format(d=d)
+        if re.search(r'\b(lag|laggy|phone)\b|🐢', t):
+            return pick(["The lag crossed the event horizon 😏", "Houston, we have a lag problem 📱"], cid)
+        if re.search(r'burp|boots?\b|ate|eaten|\blate\b|too far', t):
+            return pick(["The lab is gone. BURP 👢", "That black hole ate everything 😅 Run it back!"], cid)
+        if re.search(r'did it|got it|sealed|perfect|first try|1st try|🏆|🎉', t):
+            return pick(["SEALED! 🕳️🏆 Cosmo is proud of you 🐱", "Perfect crush! Screenshot or it didn't happen 😏🏆"], cid)
+        if '?' not in t:
+            return pick(["How many mm off were you? 👀 Drop it below!", "Hint: 9 mm is just ONE frame 😼 Good luck!"], cid)
     if '15°c' in vt:
         mm = re.search(r'(\d{1,4})\s*ms\b', t)
         if mm and not re.search(r'°\s*off|\bdeg', t):
