@@ -36,7 +36,7 @@ def pick(options, key):
 CONGRATS_0MS = [
     "No way, 0 ms?! 🏆 You just saved Earth. Cosmo is proud of you 🐱🚀",
     "PERFECT! 0 ms is one single frame — legendary reflexes ⚡🌍",
-    "You actually hit 0 ms?! 🏆 Screenshot or it didn't happen 😼",
+    "You actually hit 0 ms?! 🏆 Now send this to a friend and make them try 😼",
     "0 ms club 🏆 Only the sharpest reflexes get in. Welcome! 🐱🚀",
     "Earth: saved ✅ Asteroid: stopped ✅ You: legend 🏆",
     "ONE frame and you caught it?! ⚡ Cosmo is cheering for you 🐱🎉",
@@ -62,7 +62,7 @@ LAG = [
 ]
 MOON_PERFECT = [
     "CONTACT LIGHT! 🏆 Perfect landing — Cosmo is cheering 🐱🚀",
-    "0.0 m?! 🌕 Screenshot or it didn't happen 😏🏆",
+    "0.0 m?! 🌕 Now send this to a friend and make them try 😏🏆",
     "Certified Moon lander 🌕🐱 Welcome to the 0.0 m club",
 ]
 MOON_CLOSE = [
@@ -118,7 +118,7 @@ def compose(text, video_title, cid):
         if m:
             v = int(m.group(2)); neg = m.group(1) in ('-', '−')
             if v == 0:
-                return pick(["YOU SAVED COSMO! 🏆 0 m club, welcome 🐱", "Perfect rescue! Screenshot or it didn't happen 😏🏆"], cid)
+                return pick(["YOU SAVED COSMO! 🏆 0 m club, welcome 🐱", "Perfect rescue! Now send this to a friend and make them try 😏🏆"], cid)
             if v <= 2:
                 return pick(["{v} m! Cosmo almost made it 😱 One frame off", "SO close. The black hole is still hungry 🕳️"],
                             cid).format(v=('-' if neg else '+') + str(v))
@@ -128,7 +128,7 @@ def compose(text, video_title, cid):
         if re.search(r'spaghett|late|lost|dead|rip', t):
             return pick(["Spaghettified 🍝 Cosmo felt that one", "No way back... but a new Cosmo is coming 😅"], cid)
         if re.search(r'did it|got it|saved|perfect|🏆|🎉', t):
-            return pick(["YOU SAVED COSMO! 🏆 0 m club, welcome 🐱", "Perfect rescue! Screenshot or it didn't happen 😏🏆"], cid)
+            return pick(["YOU SAVED COSMO! 🏆 0 m club, welcome 🐱", "Perfect rescue! Now send this to a friend and make them try 😏🏆"], cid)
         if '?' not in t:
             return pick(["How many meters did you get? 👀 Drop it below!", "Hint: 0 m is just ONE frame 😼 Good luck!"], cid)
     if '9 mm' in vt:                                         # 1 frame = 1 mm = 33 ms
@@ -149,7 +149,7 @@ def compose(text, video_title, cid):
             d = 0 if d == 9 else d
         if d is not None:
             if d == 0:
-                return pick(["SEALED! 🕳️🏆 0 mm off, black hole contained", "Perfect crush! Screenshot or it didn't happen 😏🏆"], cid)
+                return pick(["SEALED! 🕳️🏆 0 mm off, black hole contained", "Perfect crush! Now send this to a friend and make them try 😏🏆"], cid)
             if d <= 3 and late:
                 return pick(["{d} mm late... the black hole already had a snack 😱", "{d} mm late. Cosmo's boots say hi 👢"], cid).format(d=d)
             if d <= 3:
@@ -164,7 +164,7 @@ def compose(text, video_title, cid):
         if re.search(r'burp|boots?\b|ate|eaten|\blate\b|too far', t):
             return pick(["The lab is gone. BURP 👢", "That black hole ate everything 😅 Run it back!"], cid)
         if re.search(r'did it|got it|sealed|perfect|first try|1st try|🏆|🎉', t):
-            return pick(["SEALED! 🕳️🏆 Cosmo is proud of you 🐱", "Perfect crush! Screenshot or it didn't happen 😏🏆"], cid)
+            return pick(["SEALED! 🕳️🏆 Cosmo is proud of you 🐱", "Perfect crush! Now send this to a friend and make them try 😏🏆"], cid)
         if '?' not in t:
             return pick(["How many mm off were you? 👀 Drop it below!", "Hint: 9 mm is just ONE frame 😼 Good luck!"], cid)
     if '15°c' in vt:
@@ -172,13 +172,13 @@ def compose(text, video_title, cid):
         if mm and not re.search(r'°\s*off|\bdeg', t):
             d = int(round(int(mm.group(1)) * 30 / 1000))      # 1 frame = 1 °C = 33 ms
             if d == 0:
-                return pick(["0 ms — EARTH ANCHORED! 🌍⚓ Screenshot or it didn't happen 😏", "Zero ms?! The anchor hit the Sun 🏆"], cid)
+                return pick(["0 ms — EARTH ANCHORED! 🌍⚓ Now send this to a friend and make them try 😏", "Zero ms?! The anchor hit the Sun 🏆"], cid)
             return pick(["{ms} ms = {d}° off 👀 So close — one more try?", "{d}° off ({ms} ms)! The rogue planet won this round 🪐"], cid).format(ms=mm.group(1), d=d)
         mo = re.search(r'([+\-−]?)\s*(\d{1,3})\s*°?\s*(?:degrees?\s*)?off\b', t)
         if mo:
             d = int(mo.group(2))
             if d == 0:
-                return pick(["JUST RIGHT! 🌍 Earth saved, 0° off club 🏆", "Perfect temperature! Screenshot or it didn't happen 😏"], cid)
+                return pick(["JUST RIGHT! 🌍 Earth saved, 0° off club 🏆", "Perfect temperature! Now send this to a friend and make them try 😏"], cid)
             if d <= 3:
                 return pick(["{d}° off... SO close. One frame away 😱", "Almost just right. Cosmo almost thawed 🐱"], cid).format(d=d)
             if mo.group(1) == '+':
@@ -196,7 +196,7 @@ def compose(text, video_title, cid):
             v = int(m.group(2)) * (-1 if m.group(1) else 1)
             if v == 15:
                 return pick(["15°C — JUST RIGHT! 🌍🏆 You saved Earth, Cosmo is proud 🐱", "Perfect 15°C! 🌍 One frame and you caught it ⚡",
-                             "Goldilocks would be proud 🏆 Screenshot or it didn't happen 😏"], cid)
+                             "Goldilocks would be proud 🏆 Now send this to a friend and make them try 😏"], cid)
             if 12 <= v <= 18:
                 return pick(["{v}°C — SO close! One frame away 😱", "{v}°C... Earth was almost perfect 🌍 Run it back!"], cid).format(v=v)
             if v > 18:
@@ -207,7 +207,7 @@ def compose(text, video_title, cid):
         if re.search(r'froze|frozen|\bice\b|\bcold\b|\blate\b|🧊|🥶', t):
             return pick(["Cosmo is an ice cube now 🧊🐱 Try again!", "You froze the whole planet 🥶 Run it back!"], cid)
         if re.search(r'did it|got it|saved|perfect|just right|first try|1st try|🏆|🎉', t):
-            return pick(["YOU SAVED EARTH! 🌍🏆 Cosmo is proud of you 🐱", "Just right! 🌍 Screenshot or it didn't happen 😏"], cid)
+            return pick(["YOU SAVED EARTH! 🌍🏆 Cosmo is proud of you 🐱", "Just right! 🌍 Now send this to a friend and make them try 😏"], cid)
         if '?' not in t:
             return pick(["What temperature did you get? 👀 Drop it below!", "Hint: 15°C is just ONE frame 😼 Good luck!"], cid)
     if '100%' in vt and 'eclipse' in vt:
@@ -231,7 +231,7 @@ def compose(text, video_title, cid):
                 return pick(TRIES, cid).format(n=n)
             return pick(["11.2 km/s — you escaped Earth! 🚀🏆 Cosmo is proud of you 🐱",
                          "PERFECT ESCAPE 🚀 One frame and you caught it ⚡",
-                         "Escape velocity unlocked 🏆🌍 Screenshot or it didn't happen 😏"], cid)
+                         "Escape velocity unlocked 🏆🌍 Now send this to a friend and make them try 😏"], cid)
         if m and abs(float(m.group(1)) - 11.2) < 0.45:
             return pick(["{v} km/s — SO close! One frame away 😱", "{v}... the escape was right there 🚀 Run it back!"],
                         cid).format(v=m.group(1))
