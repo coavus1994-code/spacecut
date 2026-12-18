@@ -146,6 +146,32 @@ def post_youtube(video_url, meta, due_utc, dry=False):
     raise last
 
 
+YT_GAP = dt.timedelta(hours=24, minutes=5)  # Buffer's YouTube limit acts as a rolling 24 h window
+
+
+def last_yt_time(day):
+    """Latest sent (or still scheduled) YouTube time among the previous queue days, from Buffer."""
+    q = 'query($id: PostId!){ post(input:{id:$id}){ status dueAt sentAt } }'
+    best = None
+    for k in range(1, 4):
+        p = os.path.join(ROOT, 'queue', (day - dt.timedelta(days=k)).isoformat(), 'done.json')
+        if not os.path.exists(p):
+            continue
+        pid = str(json.load(open(p)).get('yt', ''))
+        if len(pid) < 10:
+            continue
+        try:
+            po = gql(q, {'id': pid})['post']
+        except Exception as e:
+            log('last_yt_time query failed (ignored):', str(e)[:200]); continue
+        st = (po.get('status') or '').lower()
+        t = po.get('sentAt') if st == 'sent' else (po.get('dueAt') if st in ('scheduled', 'sending', 'draft') else None)
+        if t:
+            t = dt.datetime.fromisoformat(t.replace('Z', '+00:00'))
+            best = t if best is None or t > best else best
+    return best
+
+
 # ---------------------------------------------------------------- main
 MAX_IG_WAIT_MIN = 240  # must stay below the workflow's timeout-minutes
 
@@ -187,6 +213,13 @@ def main():
     if a.only != 'ig' and 'yt' not in done:
         url = f'https://raw.githubusercontent.com/{REPO}/{BRANCH}/queue/{day.isoformat()}/{yt_file}'
         due = kst_at(day, meta.get('yt_time', '21:00')).astimezone(dt.timezone.utc)
+        try:
+            prev = last_yt_time(day)
+        except Exception as e:
+            prev = None; log('last_yt_time failed (ignored):', e)
+        if prev and due < prev + YT_GAP:
+            log(f'YT pushed back to keep 24h after previous post ({prev.isoformat()})')
+            due = prev + YT_GAP
         if due < dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
             due = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=10)
         try:
