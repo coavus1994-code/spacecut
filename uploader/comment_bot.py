@@ -131,6 +131,46 @@ def compose(text, video_title, cid):
             return pick(["YOU SAVED COSMO! 🏆 0 m club, welcome 🐱", "Perfect rescue! Now send this to a friend and make them try 😏🏆"], cid)
         if '?' not in t:
             return pick(["How many meters did you get? 👀 Drop it below!", "Hint: 0 m is just ONE frame 😼 Good luck!"], cid)
+    if 'moons to get home' in vt:                            # 1 frame = 1 Moon = 33 ms; home = 108 Moons
+        late = re.search(r'\b(late|too tall|tall|over|fell)\b', t)
+        early = re.search(r'\b(early|too short|short|soon)\b', t)
+        mo = re.search(r'(\d{1,3})\s*(?:moons?\s*)?off\b', t)
+        mm = re.search(r'(\d{1,4})\s*ms\b', t)
+        d = None
+        if mo:
+            d = int(mo.group(1))
+        elif mm:
+            d = int(round(int(mm.group(1)) * 30 / 1000))
+        else:
+            for m in re.finditer(r'\b(\d{2,3})\b', t):
+                v = int(m.group(1))
+                pre = t[max(0, m.start() - 12):m.start()]
+                if 40 <= v <= 200 and not re.search(r'guess', pre):
+                    d = abs(v - 108)
+                    late = late or v > 108
+                    early = early or v < 108
+                    break
+        if d is not None:
+            if d == 0:
+                return pick(["108! YOU GOT COSMO HOME 🏆🌕 Now send this to a friend and bet they miss 😏",
+                             "Perfect stack! 0 moons off · 0 ms 🐱🏆"], cid)
+            if d <= 3:
+                return pick(["{d} off — SO close! The tower was almost there 😱", "{d} Moons from home. Cosmo believes in you 🌕"], cid).format(d=d)
+            if late:
+                return pick(["{d} too tall! You pushed Earth away 😅", "{d} off — the tower fell. Cosmo's tail says hi 🐱"], cid).format(d=d)
+            if early:
+                return pick(["{d} too short! Cosmo is still waving from the Moon 👋", "{d} off — the tower needs more Moons. Keep stacking 👇"], cid).format(d=d)
+            return pick(["{d} Moons off 👀 Can you hit 0?", "{d} off! Run it back 👇"], cid).format(d=d)
+        if re.search(r'guess', t):
+            return pick(["Good guess! Now pause and tell me where you stopped 👇", "Locked in! Did the tower agree with you? 🌕"], cid)
+        if re.search(r'\b(lag|laggy|phone)\b|🐢', t):
+            return pick(["The lag stacked one Moon too many 😂", "Blame the phone, not the reflexes 😼📱 One more try!"], cid)
+        if re.search(r'splat|tail|fell|collapse', t):
+            return pick(["SPLAT 🌕🐱 Cosmo is fine (mostly). Run it back!", "The tower fell. Cosmo's tail says hi 🐱"], cid)
+        if re.search(r'did it|got it|home|perfect|first try|1st try|🏆|🎉', t):
+            return pick(["YOU GOT COSMO HOME! 🏆🌕 Now send this to a friend and bet they miss 😏", "Perfect stack! Cosmo is proud of you 🐱"], cid)
+        if '?' not in t:
+            return pick(["How many Moons off were you? 👀 Drop it below!", "Hint: home is just ONE frame 😼 Good luck!"], cid)
     if '9 mm' in vt:                                         # 1 frame = 1 mm = 33 ms
         early = re.search(r'\bearly\b|too soon|\+', t)
         late = re.search(r'\blate\b|too far|[\-−]\s*\d', t)
