@@ -171,6 +171,47 @@ def compose(text, video_title, cid):
             return pick(["YOU GOT COSMO HOME! 🏆🌕 Now send this to a friend and bet they miss 😏", "Perfect stack! Cosmo is proud of you 🐱"], cid)
         if '?' not in t:
             return pick(["How many Moons off were you? 👀 Drop it below!", "Hint: home is just ONE frame 😼 Good luck!"], cid)
+    if 'earth = jupiter' in vt:                              # 1 frame = 1,000 km of radius = 33 ms; match = 70,000 km
+        early = re.search(r'\b(early|too soon|small|short)\b', t)
+        late = re.search(r'\b(late|too big|pop|popped|burst)\b', t)
+        ko = re.search(r'(\d{1,3}(?:,\d{3})+|\d+)\s*(k)?\s*(?:km|kilomet(?:er|re)s?)\s*(?:off|early|late)', t)
+        kr = re.search(r'(\d{1,3}(?:,\d{3})+|\d+)\s*(k)?\s*(?:km|kilomet(?:er|re)s?)\b', t)
+        ms = re.search(r'(\d{1,4})\s*ms\b', t)
+        d = None
+
+        def thousands(m):
+            n = int(m.group(1).replace(',', ''))
+            return n if (m.group(2) or n < 1000) else int(round(n / 1000))
+        if ko:
+            d = thousands(ko)
+        elif ms:
+            d = int(round(int(ms.group(1)) * 30 / 1000))
+        elif kr:                                             # they typed the radius on the display ("72,000 km")
+            v = thousands(kr)
+            if 18 <= v <= 300:
+                d = abs(v - 70)
+                late = late or v > 70
+                early = early or v < 70
+        if d is not None:
+            if d == 0:
+                return pick(["MATCH! 🪐🏆 Earth = Jupiter, Cosmo salutes you 🐱", "Perfect pump! Now share this with a friend and bet they miss 😏🏆"], cid)
+            if d <= 2:
+                return pick(["{d},000 km off — ONE pump away from Jupiter 😱", "So close! {d},000 km off 🪐 Run it back?"], cid).format(d=d)
+            if late and d >= 8:
+                return pick(["POP 💥 {d},000 km too big. Cosmo is wearing Earth as a hat now 🐱", "{d},000 km late... Earth popped and Cosmo flew away 🎈😅"], cid).format(d=d)
+            if late:
+                return pick(["{d},000 km late — Earth was about to POP 😬", "{d},000 km too big! Stretch marks everywhere 🌍"], cid).format(d=d)
+            if early:
+                return pick(["{d},000 km early — Earth is still smaller than Jupiter 🪐 Keep pumping 👇", "Early by {d},000 km! Cosmo needs a few more pumps 🐱"], cid).format(d=d)
+            return pick(["{d},000 km off 👀 Can you hit 0?", "{d},000 km off! Run it back 👇"], cid).format(d=d)
+        if re.search(r'\b(lag|laggy|phone)\b|🐢', t):
+            return pick(["The lag added one pump too many 😂", "Blame the phone, not the reflexes 😼📱 One more try!"], cid)
+        if re.search(r'\bpop|hat|balloon|burst', t):
+            return pick(["POP 💥 Cosmo is wearing Earth as a hat now 🐱", "RIP balloon Earth 🎈 Run it back!"], cid)
+        if re.search(r'did it|got it|match|perfect|first try|1st try|🏆|🎉', t):
+            return pick(["MATCH! 🪐🏆 Cosmo is proud of you 🐱", "Perfect pump! Now share this with a friend and bet they miss 😏🏆"], cid)
+        if '?' not in t:
+            return pick(["How many km off were you? 👀 Drop it below!", "Hint: Jupiter size is just ONE frame 😼 Good luck!"], cid)
     if '9 mm' in vt:                                         # 1 frame = 1 mm = 33 ms
         early = re.search(r'\bearly\b|too soon|\+', t)
         late = re.search(r'\blate\b|too far|[\-−]\s*\d', t)

@@ -30,3 +30,4 @@
   · 인스타 캡션은 짧게: 첫 줄 = 공유를 부르는 질문(예: "Bet your friend can't stop it at 9 mm 👀"), 둘째 줄 점수 쓰기, 단순화 고지는 맨 아래 한 줄
   · Muse D3 검토 때 인스타 버전도 첨부해서 "3초 건너뛰기" 관점으로 따로 채점받는다
   · Drive 로 넘길 때 manifest 에 "ig_scene": "<scene>_ig", "ig_frames": <프레임 수> 를 추가한다(게시 작업이 두 개를 따로 렌더함)
+- [2026-12-19] pause_pump(12/21 Earth = Jupiter): 공유 문구에 'send' 대신 'share'를 쓰라는 지시 → 화면 배너 'SHARE THIS WITH A FRIEND / WHO'D OVERINFLATE EARTH', 성공 카드 'SHARE THIS WITH A FRIEND · BET THEY MISS', 인스타 상단 줄 'SHARE THIS WITH A FRIEND WHO CAN'T', 캡션·설명 'Share this with a friend who'd …', 댓글 봇 답글 'Now share this with a friend'로 교체(글자 폭은 fit_size로 맞춤)
