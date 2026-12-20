@@ -171,6 +171,41 @@ def compose(text, video_title, cid):
             return pick(["YOU GOT COSMO HOME! 🏆🌕 Now send this to a friend and bet they miss 😏", "Perfect stack! Cosmo is proud of you 🐱"], cid)
         if '?' not in t:
             return pick(["How many Moons off were you? 👀 Drop it below!", "Hint: home is just ONE frame 😼 Good luck!"], cid)
+    if 'saturn floats' in vt:                                # 1 frame = 1 % of Saturn's height = 33 ms; floats at 63 %
+        early = re.search(r'\b(early|too soon|sink|sank|stuck)\b', t)
+        late = re.search(r'\b(late|flood|flooded|overflow|fish)\b', t)
+        po = re.search(r'(\d{1,3})\s*(?:%|percent)\s*(?:off|early|late)', t)
+        pr = re.search(r'(\d{1,3})\s*(?:%|percent)', t)
+        ms = re.search(r'(\d{1,4})\s*ms\b', t)
+        d = None
+        if po:
+            d = int(po.group(1))
+        elif ms:
+            d = int(round(int(ms.group(1)) * 30 / 1000))
+        elif pr:                                             # they typed the depth on the display ("65%")
+            v = int(pr.group(1))
+            if 11 <= v <= 250:
+                d = abs(v - 63)
+                late = late or v > 63
+                early = early or v < 63
+        if d is not None:
+            if d == 0:
+                return pick(["FLOATS! 🏆 Saturn is floating and the duck approves 🦆", "0% off · 0 ms — perfect bath! Now share this with a friend and bet they miss 😏🏆"], cid)
+            if d <= 2:
+                return pick(["{d}% off — so close! 🛁 One splash away from floating", "So close! {d}% off 🪐 Run it back?"], cid).format(d=d)
+            if late and d >= 10:
+                return pick(["FLOOD 💥 {d}% off. Cosmo's helmet is a fish tank now 🐟 Share this with a friend who'd do worse 😏", "{d}% too late... the whole bathroom is underwater 🛁🌊"], cid).format(d=d)
+            if d >= 10:
+                return pick(["{d}% off — Saturn is still sitting on the bottom 🪐 Run it back 👇", "{d}% early! Saturn needs more water 🛁"], cid).format(d=d)
+            return pick(["{d}% off — not bad! 🪐 Saturn survived the bath", "Nice try — {d}% off 👀 Can you hit 0?"], cid).format(d=d)
+        if re.search(r'\b(lag|laggy|phone)\b|🐢', t):
+            return pick(["The lag let in one splash too many 😂", "Blame the phone, not the reflexes 😼📱 One more try!"], cid)
+        if re.search(r'\bduck|🦆', t):
+            return pick(["You spotted the duck 🦆 It only shows up on ONE frame 👀", "The duck only rides Saturn if you nail it 🦆🏆"], cid)
+        if re.search(r'did it|got it|floats|perfect|first try|1st try|🏆|🎉', t):
+            return pick(["FLOATS! 🪐🏆 Cosmo is proud of you 🐱", "Perfect bath! Now share this with a friend and bet they miss 😏🏆"], cid)
+        if '?' not in t:
+            return pick(["How many % off were you? 👀 Drop it below!", "Hint: Saturn floats on just ONE frame 😼 Good luck!"], cid)
     if 'earth = jupiter' in vt:                              # 1 frame = 1,000 km of radius = 33 ms; match = 70,000 km
         early = re.search(r'\b(early|too soon|small|short)\b', t)
         late = re.search(r'\b(late|too big|pop|popped|burst)\b', t)
