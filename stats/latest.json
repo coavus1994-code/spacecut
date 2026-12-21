@@ -1,122 +1,130 @@
 {
- "taken_at": "2026-12-20T13:49+09:00",
+ "taken_at": "2026-12-21T09:26+09:00",
  "youtube": [
+  {
+   "id": "_pf_zsFTxcU",
+   "title": "How Many Moons to Get Home? 🌕 Cosmo Is Stuck #Shorts",
+   "published": "2026-12-20T13:37:34+00:00",
+   "views": 14706,
+   "likes": 289
+  },
   {
    "id": "IPhOCLmM3sM",
    "title": "Pause at Exactly 15°C 🌍 How Far Off Were You? #Shorts",
    "published": "2026-12-19T13:32:18+00:00",
-   "views": 24735,
-   "likes": 365
+   "views": 36201,
+   "likes": 436
   },
   {
    "id": "XPROzndYBwY",
    "title": "Pause at Exactly 9 mm 🕳️ Earth Becomes a Black Hole #Shorts",
    "published": "2026-12-18T13:27:15+00:00",
-   "views": 20636,
-   "likes": 237
+   "views": 20718,
+   "likes": 238
   },
   {
    "id": "S9URExP8KCA",
    "title": "Pause at Exactly 0 m 🕳️ Save Cosmo From the Black Hole #Shorts",
    "published": "2026-12-17T13:24:28+00:00",
-   "views": 8885,
-   "likes": 84
+   "views": 9710,
+   "likes": 107
   },
   {
    "id": "I4JyjRLIvd0",
    "title": "Pause at Exactly 0.0 m 🌕 Perfect Moon Landing? #Shorts",
    "published": "2026-12-16T12:03:24+00:00",
-   "views": 21226,
-   "likes": 278
+   "views": 21496,
+   "likes": 285
   },
   {
    "id": "NRIOQ2IkS_s",
    "title": "Pause at Exactly 11.2 km/s 🚀 Can You Escape Earth? #Shorts",
    "published": "2026-12-14T12:02:18+00:00",
-   "views": 28341,
+   "views": 28419,
    "likes": 281
   },
   {
    "id": "QB83D2_vwY8",
    "title": "On Friday, April 13, 2029, This Asteroid Flies Closer Than Our Satellites ☄️ #shorts",
    "published": "2026-12-13T12:01:40+00:00",
-   "views": 1744,
+   "views": 1757,
    "likes": 9
   },
   {
    "id": "nOzzvSalhP0",
    "title": "Pause Before It Hits Earth! ☄️ Can You Stop at 0 ms? #shorts",
    "published": "2026-12-12T12:02:00+00:00",
-   "views": 29833,
+   "views": 29857,
    "likes": 358
   },
   {
    "id": "4cRZj_HCeh4",
    "title": "How Fast Are You Moving Right Now? 🌍💨 #shorts",
    "published": "2026-12-11T12:02:53+00:00",
-   "views": 1743,
+   "views": 1744,
    "likes": 14
   },
   {
    "id": "ioZ1CT3Fpd8",
    "title": "What Would You Weigh on the Sun? ⚖️☀️ #shorts",
    "published": "2026-12-10T12:02:10+00:00",
-   "views": 1112,
+   "views": 1127,
    "likes": 5
   },
   {
    "id": "fXoXOZo087A",
    "title": "How Long to Fall Off the Tallest Cliff in the Solar System? 🧗 #shorts",
    "published": "2026-12-09T12:02:09+00:00",
-   "views": 1309,
+   "views": 1325,
    "likes": 6
   },
   {
    "id": "jw6S6cYdAtU",
    "title": "What If You Jumped Into Jupiter? 🪐⬇️ #shorts",
    "published": "2026-12-08T12:02:10+00:00",
-   "views": 1517,
+   "views": 1528,
    "likes": 12
   },
   {
    "id": "knHFK-cbXGw",
    "title": "What If Earth Stopped Spinning? 🌍🛑 #shorts",
    "published": "2026-12-07T12:03:19+00:00",
-   "views": 1661,
+   "views": 1667,
    "likes": 10
   },
   {
    "id": "ZSP7qhX5Cm0",
    "title": "How Long Does \"Hi\" Take to Reach Voyager 1? 📡 #shorts",
    "published": "2026-12-06T12:01:33+00:00",
-   "views": 1716,
+   "views": 1720,
    "likes": 11
   },
   {
    "id": "mfjSOCweadY",
    "title": "What If the Moon Fell to Earth? 🌕💥 #shorts",
    "published": "2026-12-05T12:01:42+00:00",
-   "views": 1318,
+   "views": 1320,
    "likes": 12
-  },
-  {
-   "id": "CxLwWDR9VWM",
-   "title": "How Long to WALK to the Edge of the Universe? 🚶🌌 #shorts",
-   "published": "2026-12-04T12:02:32+00:00",
-   "views": 1722,
-   "likes": 11
   }
  ],
  "youtube_analytics": {
-  "end_date": "2026-12-20",
+  "end_date": "2026-12-21",
   "channel": {
    "id": "UCfTcsgpm_wo-op9tyklblYA",
    "title": "The Space Cut",
-   "viewCount": 133931,
-   "subscriberCount": 63,
-   "videoCount": 25
+   "viewCount": 167771,
+   "subscriberCount": 74,
+   "videoCount": 26
   },
   "videos": [
+   {
+    "id": "_pf_zsFTxcU",
+    "title": "How Many Moons to Get Home? 🌕 Cosmo Is Stuck #Shorts",
+    "published": "2026-12-20T13:37:34+00:00",
+    "duration": "PT4S",
+    "traffic_sources": {},
+    "retention": []
+   },
    {
     "id": "IPhOCLmM3sM",
     "title": "Pause at Exactly 15°C 🌍 How Far Off Were You? #Shorts",
@@ -130,133 +138,254 @@
     "title": "Pause at Exactly 9 mm 🕳️ Earth Becomes a Black Hole #Shorts",
     "published": "2026-12-18T13:27:15+00:00",
     "duration": "PT4S",
-    "traffic_sources": {},
-    "retention": []
-   },
-   {
-    "id": "S9URExP8KCA",
-    "title": "Pause at Exactly 0 m 🕳️ Save Cosmo From the Black Hole #Shorts",
-    "published": "2026-12-17T13:24:28+00:00",
-    "duration": "PT5S",
-    "views": 5518,
-    "engagedViews": 1455,
-    "estimatedMinutesWatched": 483,
-    "averageViewDuration": 17,
-    "averageViewPercentage": 343.7,
-    "likes": 48,
-    "comments": 8,
-    "shares": 0,
-    "subscribersGained": 2,
+    "views": 20543,
+    "engagedViews": 5372,
+    "estimatedMinutesWatched": 1249,
+    "averageViewDuration": 11,
+    "averageViewPercentage": 292.7,
+    "likes": 234,
+    "comments": 29,
+    "shares": 1,
+    "subscribersGained": 6,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 5321,
-     "YT_OTHER_PAGE": 78,
-     "YT_SEARCH": 75,
-     "YT_CHANNEL": 35,
-     "PLAYLIST": 6,
-     "EXT_URL": 2,
+     "SHORTS": 19784,
+     "YT_SEARCH": 535,
+     "YT_OTHER_PAGE": 183,
+     "YT_CHANNEL": 31,
+     "SOUND_PAGE": 6,
+     "PLAYLIST": 3,
      "SUBSCRIBER": 1,
      "NO_LINK_OTHER": 0
     },
     "retention": [
      [
       0.01,
-      3.828,
+      2.817,
       0.834
      ],
      [
       0.06,
-      4.41,
+      3.51,
       0.878
      ],
      [
       0.11,
-      4.39,
+      3.481,
       0.913
      ],
      [
       0.16,
-      4.375,
+      3.454,
       0.935
      ],
      [
       0.21,
-      4.354,
+      3.449,
       0.946
      ],
      [
       0.26,
-      4.331,
-      0.95
+      3.227,
+      0.951
      ],
      [
       0.31,
-      4.347,
+      3.2,
       0.952
      ],
      [
       0.36,
-      4.381,
+      3.203,
       0.952
      ],
      [
       0.41,
-      4.398,
+      3.224,
       0.952
      ],
      [
       0.46,
-      4.078,
+      3.258,
       0.952
      ],
      [
       0.51,
-      4.094,
+      3.195,
       0.952
      ],
      [
       0.56,
-      4.194,
+      3.043,
       0.952
      ],
      [
       0.61,
-      4.091,
+      2.912,
       0.952
      ],
      [
       0.66,
-      3.905,
+      2.835,
       0.952
      ],
      [
       0.71,
-      3.792,
+      2.762,
       0.952
      ],
      [
       0.76,
-      3.704,
+      2.686,
       0.952
      ],
      [
       0.81,
-      3.628,
+      2.629,
       0.952
      ],
      [
       0.86,
-      3.568,
+      2.578,
       0.952
      ],
      [
       0.91,
-      3.519,
+      2.529,
       0.952
      ],
      [
       0.96,
-      3.49,
+      2.493,
+      0.952
+     ]
+    ]
+   },
+   {
+    "id": "S9URExP8KCA",
+    "title": "Pause at Exactly 0 m 🕳️ Save Cosmo From the Black Hole #Shorts",
+    "published": "2026-12-17T13:24:28+00:00",
+    "duration": "PT5S",
+    "views": 7875,
+    "engagedViews": 2103,
+    "estimatedMinutesWatched": 625,
+    "averageViewDuration": 15,
+    "averageViewPercentage": 304.71,
+    "likes": 62,
+    "comments": 11,
+    "shares": 0,
+    "subscribersGained": 3,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 7569,
+     "YT_SEARCH": 117,
+     "YT_OTHER_PAGE": 103,
+     "YT_CHANNEL": 76,
+     "PLAYLIST": 7,
+     "EXT_URL": 2,
+     "SUBSCRIBER": 1,
+     "NO_LINK_OTHER": 0,
+     "RELATED_VIDEO": 0
+    },
+    "retention": [
+     [
+      0.01,
+      3.344,
+      0.834
+     ],
+     [
+      0.06,
+      3.968,
+      0.878
+     ],
+     [
+      0.11,
+      3.95,
+      0.913
+     ],
+     [
+      0.16,
+      3.939,
+      0.935
+     ],
+     [
+      0.21,
+      3.914,
+      0.946
+     ],
+     [
+      0.26,
+      3.896,
+      0.95
+     ],
+     [
+      0.31,
+      3.914,
+      0.952
+     ],
+     [
+      0.36,
+      3.944,
+      0.952
+     ],
+     [
+      0.41,
+      3.947,
+      0.952
+     ],
+     [
+      0.46,
+      3.549,
+      0.952
+     ],
+     [
+      0.51,
+      3.53,
+      0.952
+     ],
+     [
+      0.56,
+      3.646,
+      0.952
+     ],
+     [
+      0.61,
+      3.556,
+      0.952
+     ],
+     [
+      0.66,
+      3.403,
+      0.952
+     ],
+     [
+      0.71,
+      3.302,
+      0.952
+     ],
+     [
+      0.76,
+      3.224,
+      0.952
+     ],
+     [
+      0.81,
+      3.145,
+      0.952
+     ],
+     [
+      0.86,
+      3.094,
+      0.952
+     ],
+     [
+      0.91,
+      3.053,
+      0.952
+     ],
+     [
+      0.96,
+      3.028,
       0.952
      ]
     ]
@@ -266,126 +395,126 @@
     "title": "Pause at Exactly 0.0 m 🌕 Perfect Moon Landing? #Shorts",
     "published": "2026-12-16T12:03:24+00:00",
     "duration": "PT5S",
-    "views": 16952,
-    "engagedViews": 4515,
-    "estimatedMinutesWatched": 1143,
+    "views": 21010,
+    "engagedViews": 5576,
+    "estimatedMinutesWatched": 1388,
     "averageViewDuration": 11,
-    "averageViewPercentage": 236.74,
-    "likes": 222,
-    "comments": 48,
-    "shares": 1,
-    "subscribersGained": 5,
+    "averageViewPercentage": 232.33,
+    "likes": 267,
+    "comments": 52,
+    "shares": 2,
+    "subscribersGained": 7,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 16207,
-     "YT_SEARCH": 503,
-     "YT_OTHER_PAGE": 165,
-     "YT_CHANNEL": 47,
-     "PLAYLIST": 14,
+     "SHORTS": 20080,
+     "YT_SEARCH": 620,
+     "YT_OTHER_PAGE": 192,
+     "YT_CHANNEL": 78,
+     "PLAYLIST": 18,
      "SOUND_PAGE": 12,
+     "SUBSCRIBER": 7,
      "NO_LINK_OTHER": 2,
-     "SUBSCRIBER": 1,
      "EXT_URL": 1
     },
     "retention": [
      [
       0.01,
-      2.526,
+      2.458,
       0.834
      ],
      [
       0.06,
-      3.188,
+      3.14,
       0.878
      ],
      [
       0.11,
-      3.168,
+      3.119,
       0.913
      ],
      [
       0.16,
-      3.152,
+      3.103,
       0.935
      ],
      [
       0.21,
-      3.137,
+      3.086,
       0.946
      ],
      [
       0.26,
-      3.048,
+      2.996,
       0.95
      ],
      [
       0.31,
-      3.049,
+      2.998,
       0.952
      ],
      [
       0.36,
-      3.057,
+      3.006,
       0.952
      ],
      [
       0.41,
-      3.064,
+      3.013,
       0.952
      ],
      [
       0.46,
-      2.957,
+      2.901,
       0.952
      ],
      [
       0.51,
-      2.677,
+      2.619,
       0.952
      ],
      [
       0.56,
-      2.719,
+      2.658,
       0.952
      ],
      [
       0.61,
-      2.732,
+      2.669,
       0.952
      ],
      [
       0.66,
-      2.648,
+      2.6,
       0.952
      ],
      [
       0.71,
-      2.54,
+      2.495,
       0.952
      ],
      [
       0.76,
-      2.479,
+      2.435,
       0.952
      ],
      [
       0.81,
-      2.388,
+      2.343,
       0.952
      ],
      [
       0.86,
-      2.339,
+      2.294,
       0.952
      ],
      [
       0.91,
-      2.255,
+      2.208,
       0.952
      ],
      [
       0.96,
-      2.218,
+      2.172,
       0.952
      ]
     ]
@@ -395,23 +524,23 @@
     "title": "Pause at Exactly 11.2 km/s 🚀 Can You Escape Earth? #Shorts",
     "published": "2026-12-14T12:02:18+00:00",
     "duration": "PT4S",
-    "views": 28304,
-    "engagedViews": 6645,
-    "estimatedMinutesWatched": 1637,
+    "views": 28277,
+    "engagedViews": 6641,
+    "estimatedMinutesWatched": 1635,
     "averageViewDuration": 12,
-    "averageViewPercentage": 315.02,
-    "likes": 275,
+    "averageViewPercentage": 314.78,
+    "likes": 279,
     "comments": 78,
     "shares": 4,
     "subscribersGained": 10,
     "subscribersLost": 2,
     "traffic_sources": {
-     "SHORTS": 26888,
-     "YT_SEARCH": 761,
+     "SHORTS": 26914,
+     "YT_SEARCH": 783,
      "YT_OTHER_PAGE": 420,
-     "YT_CHANNEL": 77,
+     "YT_CHANNEL": 121,
      "PLAYLIST": 15,
-     "NOTIFICATION": 9,
+     "NOTIFICATION": 14,
      "EXT_URL": 4,
      "SUBSCRIBER": 3,
      "NO_LINK_OTHER": 2,
@@ -420,47 +549,47 @@
     "retention": [
      [
       0.01,
-      3.091,
+      3.09,
       0.834
      ],
      [
       0.06,
-      4.186,
+      4.185,
       0.878
      ],
      [
       0.11,
-      4.167,
+      4.166,
       0.913
      ],
      [
       0.16,
-      4.151,
+      4.15,
       0.936
      ],
      [
       0.21,
-      4.132,
+      4.131,
       0.946
      ],
      [
       0.26,
-      4.014,
+      4.013,
       0.951
      ],
      [
       0.31,
-      3.642,
+      3.641,
       0.952
      ],
      [
       0.36,
-      3.58,
+      3.579,
       0.952
      ],
      [
       0.41,
-      3.576,
+      3.575,
       0.952
      ],
      [
@@ -470,7 +599,7 @@
      ],
      [
       0.51,
-      3.695,
+      3.694,
       0.952
      ],
      [
@@ -480,42 +609,42 @@
      ],
      [
       0.61,
-      3.47,
+      3.469,
       0.952
      ],
      [
       0.66,
-      3.429,
+      3.428,
       0.952
      ],
      [
       0.71,
-      3.387,
+      3.386,
       0.952
      ],
      [
       0.76,
-      3.342,
+      3.341,
       0.952
      ],
      [
       0.81,
-      3.307,
+      3.306,
       0.952
      ],
      [
       0.86,
-      3.265,
+      3.264,
       0.952
      ],
      [
       0.91,
-      3.215,
+      3.214,
       0.952
      ],
      [
       0.96,
-      3.185,
+      3.184,
       0.952
      ]
     ]
@@ -525,22 +654,22 @@
     "title": "On Friday, April 13, 2029, This Asteroid Flies Closer Than Our Satellites ☄️ #shorts",
     "published": "2026-12-13T12:01:40+00:00",
     "duration": "PT12S",
-    "views": 1666,
-    "engagedViews": 715,
-    "estimatedMinutesWatched": 149,
+    "views": 1704,
+    "engagedViews": 725,
+    "estimatedMinutesWatched": 151,
     "averageViewDuration": 10,
-    "averageViewPercentage": 86.22,
+    "averageViewPercentage": 86.25,
     "likes": 9,
     "comments": 0,
     "shares": 0,
     "subscribersGained": 1,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 1343,
-     "YT_SEARCH": 290,
-     "YT_CHANNEL": 22,
+     "SHORTS": 1346,
+     "YT_SEARCH": 295,
+     "YT_CHANNEL": 52,
      "YT_OTHER_PAGE": 9,
-     "PLAYLIST": 1,
+     "PLAYLIST": 2,
      "NO_LINK_OTHER": 0
     },
     "retention": [
@@ -551,27 +680,27 @@
      ],
      [
       0.06,
-      1.383,
+      1.382,
       0.574
      ],
      [
       0.11,
-      1.339,
+      1.337,
       0.545
      ],
      [
       0.16,
-      1.307,
+      1.305,
       0.521
      ],
      [
       0.21,
       1.262,
-      0.503
+      0.504
      ],
      [
       0.26,
-      1.232,
+      1.231,
       0.489
      ],
      [
@@ -581,22 +710,22 @@
      ],
      [
       0.36,
-      1.129,
+      1.13,
       0.467
      ],
      [
       0.41,
-      1.045,
+      1.047,
       0.459
      ],
      [
       0.46,
-      0.985,
+      0.986,
       0.453
      ],
      [
       0.51,
-      0.935,
+      0.936,
       0.45
      ],
      [
@@ -606,43 +735,43 @@
      ],
      [
       0.61,
-      0.809,
-      0.451
+      0.81,
+      0.45
      ],
      [
       0.66,
-      0.729,
-      0.454
+      0.727,
+      0.453
      ],
      [
       0.71,
-      0.648,
-      0.461
+      0.645,
+      0.459
      ],
      [
       0.76,
-      0.575,
-      0.469
+      0.573,
+      0.468
      ],
      [
       0.81,
-      0.529,
-      0.48
+      0.528,
+      0.478
      ],
      [
       0.86,
-      0.488,
-      0.492
+      0.487,
+      0.49
      ],
      [
       0.91,
       0.398,
-      0.505
+      0.503
      ],
      [
       0.96,
       0.274,
-      0.516
+      0.514
      ]
     ]
    },
@@ -651,22 +780,22 @@
     "title": "Pause Before It Hits Earth! ☄️ Can You Stop at 0 ms? #shorts",
     "published": "2026-12-12T12:02:00+00:00",
     "duration": "PT6S",
-    "views": 29735,
-    "engagedViews": 7549,
-    "estimatedMinutesWatched": 2254,
+    "views": 29788,
+    "engagedViews": 7557,
+    "estimatedMinutesWatched": 2258,
     "averageViewDuration": 14,
-    "averageViewPercentage": 238.61000000000004,
+    "averageViewPercentage": 238.68999999999997,
     "likes": 358,
     "comments": 126,
     "shares": 4,
     "subscribersGained": 18,
     "subscribersLost": 2,
     "traffic_sources": {
-     "SHORTS": 28056,
+     "SHORTS": 28078,
      "YT_SEARCH": 1350,
      "YT_OTHER_PAGE": 208,
-     "YT_CHANNEL": 71,
-     "PLAYLIST": 22,
+     "YT_CHANNEL": 101,
+     "PLAYLIST": 24,
      "SUBSCRIBER": 11,
      "EXT_URL": 9,
      "NOTIFICATION": 4,
@@ -676,7 +805,7 @@
     "retention": [
      [
       0.01,
-      2.748,
+      2.747,
       0.834
      ],
      [
@@ -696,42 +825,42 @@
      ],
      [
       0.21,
-      2.998,
+      2.999,
       0.945
      ],
      [
       0.26,
-      2.942,
+      2.943,
       0.949
      ],
      [
       0.31,
-      2.899,
+      2.901,
       0.951
      ],
      [
       0.36,
-      2.864,
+      2.865,
       0.951
      ],
      [
       0.41,
-      2.812,
+      2.813,
       0.951
      ],
      [
       0.46,
-      2.78,
+      2.781,
       0.951
      ],
      [
       0.51,
-      2.76,
+      2.762,
       0.951
      ],
      [
       0.56,
-      2.679,
+      2.681,
       0.951
      ],
      [
@@ -741,37 +870,37 @@
      ],
      [
       0.66,
-      2.425,
+      2.424,
       0.951
      ],
      [
       0.71,
-      2.526,
+      2.527,
       0.951
      ],
      [
       0.76,
-      2.452,
+      2.453,
       0.951
      ],
      [
       0.81,
-      2.402,
+      2.404,
       0.951
      ],
      [
       0.86,
-      2.337,
+      2.338,
       0.951
      ],
      [
       0.91,
-      2.318,
+      2.319,
       0.951
      ],
      [
       0.96,
-      2.286,
+      2.287,
       0.951
      ]
     ]
@@ -781,19 +910,19 @@
     "title": "How Fast Are You Moving Right Now? 🌍💨 #shorts",
     "published": "2026-12-11T12:02:53+00:00",
     "duration": "PT16S",
-    "views": 1694,
-    "engagedViews": 583,
-    "estimatedMinutesWatched": 184,
+    "views": 1717,
+    "engagedViews": 587,
+    "estimatedMinutesWatched": 185,
     "averageViewDuration": 16,
-    "averageViewPercentage": 104.22,
+    "averageViewPercentage": 103.99000000000001,
     "likes": 14,
     "comments": 1,
     "shares": 0,
     "subscribersGained": 1,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 1600,
-     "YT_CHANNEL": 52,
+     "SHORTS": 1604,
+     "YT_CHANNEL": 71,
      "YT_SEARCH": 33,
      "YT_OTHER_PAGE": 4,
      "PLAYLIST": 3,
@@ -803,103 +932,103 @@
     "retention": [
      [
       0.01,
-      1.739,
-      0.701
+      1.736,
+      0.7
      ],
      [
       0.06,
-      1.629,
-      0.689
+      1.627,
+      0.688
      ],
      [
       0.11,
-      1.463,
-      0.677
+      1.462,
+      0.676
      ],
      [
       0.16,
-      1.412,
-      0.666
+      1.411,
+      0.665
      ],
      [
       0.21,
-      1.379,
-      0.656
+      1.378,
+      0.655
      ],
      [
       0.26,
-      1.352,
+      1.351,
       0.646
      ],
      [
       0.31,
-      1.245,
-      0.638
+      1.244,
+      0.637
      ],
      [
       0.36,
-      1.178,
-      0.631
-     ],
-     [
-      0.41,
-      1.103,
-      0.626
-     ],
-     [
-      0.46,
-      1.055,
-      0.622
-     ],
-     [
-      0.51,
-      1.021,
-      0.62
-     ],
-     [
-      0.56,
-      0.993,
-      0.62
-     ],
-     [
-      0.61,
-      0.952,
-      0.622
-     ],
-     [
-      0.66,
-      0.921,
-      0.625
-     ],
-     [
-      0.71,
-      0.907,
+      1.175,
       0.63
      ],
      [
+      0.41,
+      1.101,
+      0.625
+     ],
+     [
+      0.46,
+      1.051,
+      0.621
+     ],
+     [
+      0.51,
+      1.017,
+      0.619
+     ],
+     [
+      0.56,
+      0.99,
+      0.619
+     ],
+     [
+      0.61,
+      0.949,
+      0.621
+     ],
+     [
+      0.66,
+      0.918,
+      0.624
+     ],
+     [
+      0.71,
+      0.905,
+      0.628
+     ],
+     [
       0.76,
-      0.89,
-      0.635
+      0.888,
+      0.634
      ],
      [
       0.81,
-      0.866,
-      0.641
+      0.864,
+      0.64
      ],
      [
       0.86,
-      0.849,
-      0.648
+      0.847,
+      0.647
      ],
      [
       0.91,
-      0.817,
+      0.814,
       0.653
      ],
      [
       0.96,
-      0.473,
-      0.658
+      0.472,
+      0.657
      ]
     ]
    },
@@ -908,19 +1037,19 @@
     "title": "What Would You Weigh on the Sun? ⚖️☀️ #shorts",
     "published": "2026-12-10T12:02:10+00:00",
     "duration": "PT16S",
-    "views": 1090,
-    "engagedViews": 383,
-    "estimatedMinutesWatched": 120,
+    "views": 1105,
+    "engagedViews": 386,
+    "estimatedMinutesWatched": 121,
     "averageViewDuration": 16,
-    "averageViewPercentage": 101.1,
+    "averageViewPercentage": 101.79,
     "likes": 5,
     "comments": 0,
     "shares": 0,
     "subscribersGained": 1,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 1028,
-     "YT_CHANNEL": 25,
+     "SHORTS": 1029,
+     "YT_CHANNEL": 39,
      "YT_SEARCH": 25,
      "YT_OTHER_PAGE": 10,
      "SOUND_PAGE": 2,
@@ -929,103 +1058,103 @@
     "retention": [
      [
       0.01,
-      1.661,
-      0.689
+      1.668,
+      0.691
      ],
      [
       0.06,
-      1.512,
-      0.678
+      1.518,
+      0.68
      ],
      [
       0.11,
-      1.392,
-      0.665
+      1.396,
+      0.667
      ],
      [
       0.16,
-      1.339,
-      0.651
+      1.345,
+      0.654
      ],
      [
       0.21,
-      1.308,
-      0.638
+      1.313,
+      0.641
      ],
      [
       0.26,
-      1.285,
-      0.624
+      1.29,
+      0.629
      ],
      [
       0.31,
-      1.235,
-      0.612
+      1.241,
+      0.617
      ],
      [
       0.36,
-      1.133,
-      0.601
+      1.14,
+      0.606
      ],
      [
       0.41,
-      1.102,
-      0.592
+      1.109,
+      0.598
      ],
      [
       0.46,
-      1.052,
-      0.586
+      1.06,
+      0.591
      ],
      [
       0.51,
-      1,
-      0.581
+      1.008,
+      0.587
      ],
      [
       0.56,
-      0.963,
-      0.578
-     ],
-     [
-      0.61,
-      0.956,
-      0.577
-     ],
-     [
-      0.66,
-      0.932,
-      0.578
-     ],
-     [
-      0.71,
-      0.896,
-      0.58
-     ],
-     [
-      0.76,
-      0.906,
+      0.972,
       0.584
      ],
      [
-      0.81,
-      0.856,
-      0.59
+      0.61,
+      0.964,
+      0.583
      ],
      [
-      0.86,
-      0.812,
+      0.66,
+      0.94,
+      0.585
+     ],
+     [
+      0.71,
+      0.904,
+      0.587
+     ],
+     [
+      0.76,
+      0.914,
+      0.591
+     ],
+     [
+      0.81,
+      0.865,
       0.596
      ],
      [
-      0.91,
-      0.775,
+      0.86,
+      0.821,
       0.602
      ],
      [
+      0.91,
+      0.785,
+      0.608
+     ],
+     [
       0.96,
-      0.405,
-      0.607
+      0.409,
+      0.613
      ]
     ]
    },
@@ -1034,11 +1163,11 @@
     "title": "How Long to Fall Off the Tallest Cliff in the Solar System? 🧗 #shorts",
     "published": "2026-12-09T12:02:09+00:00",
     "duration": "PT16S",
-    "views": 1290,
-    "engagedViews": 441,
-    "estimatedMinutesWatched": 139,
+    "views": 1301,
+    "engagedViews": 443,
+    "estimatedMinutesWatched": 140,
     "averageViewDuration": 16,
-    "averageViewPercentage": 100.34999999999998,
+    "averageViewPercentage": 100.62,
     "likes": 6,
     "comments": 0,
     "shares": 0,
@@ -1046,111 +1175,111 @@
     "subscribersLost": 0,
     "traffic_sources": {
      "SHORTS": 1229,
+     "YT_CHANNEL": 31,
      "YT_SEARCH": 29,
-     "YT_CHANNEL": 20,
      "YT_OTHER_PAGE": 12,
      "NO_LINK_OTHER": 0
     },
     "retention": [
      [
       0.01,
-      1.581,
-      0.672
+      1.585,
+      0.673
      ],
      [
       0.06,
-      1.508,
-      0.655
+      1.51,
+      0.656
      ],
      [
       0.11,
-      1.424,
-      0.639
+      1.427,
+      0.64
      ],
      [
       0.16,
-      1.39,
-      0.625
+      1.393,
+      0.626
      ],
      [
       0.21,
-      1.34,
-      0.611
+      1.343,
+      0.613
      ],
      [
       0.26,
-      1.313,
-      0.599
+      1.316,
+      0.601
      ],
      [
       0.31,
-      1.268,
-      0.588
+      1.271,
+      0.59
      ],
      [
       0.36,
-      1.204,
-      0.578
-     ],
-     [
-      0.41,
-      1.109,
-      0.569
-     ],
-     [
-      0.46,
-      1.059,
-      0.562
-     ],
-     [
-      0.51,
-      1.011,
-      0.556
-     ],
-     [
-      0.56,
-      0.966,
-      0.553
-     ],
-     [
-      0.61,
-      0.948,
-      0.553
-     ],
-     [
-      0.66,
-      0.918,
-      0.554
-     ],
-     [
-      0.71,
-      0.902,
-      0.558
-     ],
-     [
-      0.76,
-      0.868,
-      0.564
-     ],
-     [
-      0.81,
-      0.807,
-      0.571
-     ],
-     [
-      0.86,
-      0.757,
+      1.208,
       0.58
      ],
      [
+      0.41,
+      1.111,
+      0.571
+     ],
+     [
+      0.46,
+      1.061,
+      0.565
+     ],
+     [
+      0.51,
+      1.013,
+      0.56
+     ],
+     [
+      0.56,
+      0.968,
+      0.557
+     ],
+     [
+      0.61,
+      0.95,
+      0.556
+     ],
+     [
+      0.66,
+      0.921,
+      0.558
+     ],
+     [
+      0.71,
+      0.905,
+      0.562
+     ],
+     [
+      0.76,
+      0.871,
+      0.568
+     ],
+     [
+      0.81,
+      0.81,
+      0.575
+     ],
+     [
+      0.86,
+      0.761,
+      0.584
+     ],
+     [
       0.91,
-      0.68,
-      0.588
+      0.684,
+      0.592
      ],
      [
       0.96,
-      0.385,
-      0.595
+      0.39,
+      0.599
      ]
     ]
    },
@@ -1159,78 +1288,78 @@
     "title": "What If You Jumped Into Jupiter? 🪐⬇️ #shorts",
     "published": "2026-12-08T12:02:10+00:00",
     "duration": "PT16S",
-    "views": 1504,
-    "engagedViews": 579,
-    "estimatedMinutesWatched": 249,
+    "views": 1513,
+    "engagedViews": 582,
+    "estimatedMinutesWatched": 250,
     "averageViewDuration": 22,
-    "averageViewPercentage": 141.95,
+    "averageViewPercentage": 141.8,
     "likes": 12,
     "comments": 2,
     "shares": 1,
     "subscribersGained": 0,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 1438,
+     "SHORTS": 1440,
      "YT_SEARCH": 40,
-     "YT_CHANNEL": 25,
+     "YT_CHANNEL": 32,
      "YT_OTHER_PAGE": 1,
      "NO_LINK_OTHER": 0
     },
     "retention": [
      [
       0.01,
-      2.078,
+      2.076,
       0.696
      ],
      [
       0.06,
-      1.971,
+      1.967,
       0.684
      ],
      [
       0.11,
-      1.853,
-      0.675
+      1.851,
+      0.674
      ],
      [
       0.16,
-      1.81,
-      0.669
+      1.808,
+      0.668
      ],
      [
       0.21,
-      1.779,
+      1.777,
       0.665
      ],
      [
       0.26,
-      1.756,
-      0.664
+      1.754,
+      0.663
      ],
      [
       0.31,
-      1.679,
+      1.677,
       0.663
      ],
      [
       0.36,
-      1.617,
-      0.663
+      1.615,
+      0.662
      ],
      [
       0.41,
-      1.544,
-      0.663
+      1.543,
+      0.662
      ],
      [
       0.46,
-      1.492,
+      1.491,
       0.662
      ],
      [
       0.51,
       1.442,
-      0.662
+      0.661
      ],
      [
       0.56,
@@ -1240,41 +1369,41 @@
      [
       0.61,
       1.375,
-      0.661
+      0.66
      ],
      [
       0.66,
       1.339,
-      0.66
-     ],
-     [
-      0.71,
-      1.319,
       0.659
      ],
      [
-      0.76,
-      1.29,
+      0.71,
+      1.32,
       0.658
      ],
      [
+      0.76,
+      1.289,
+      0.657
+     ],
+     [
       0.81,
-      1.24,
+      1.239,
       0.656
      ],
      [
       0.86,
-      1.212,
-      0.655
+      1.211,
+      0.654
      ],
      [
       0.91,
-      1.15,
-      0.653
+      1.146,
+      0.652
      ],
      [
       0.96,
-      0.777,
+      0.773,
       0.651
      ]
     ]
@@ -1284,123 +1413,123 @@
     "title": "What If Earth Stopped Spinning? 🌍🛑 #shorts",
     "published": "2026-12-07T12:03:19+00:00",
     "duration": "PT16S",
-    "views": 1648,
-    "engagedViews": 646,
-    "estimatedMinutesWatched": 226,
-    "averageViewDuration": 18,
-    "averageViewPercentage": 114.5,
+    "views": 1656,
+    "engagedViews": 648,
+    "estimatedMinutesWatched": 237,
+    "averageViewDuration": 19,
+    "averageViewPercentage": 120.75,
     "likes": 10,
     "comments": 1,
     "shares": 0,
     "subscribersGained": 0,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 1566,
+     "SHORTS": 1567,
      "YT_SEARCH": 49,
-     "YT_CHANNEL": 21,
+     "YT_CHANNEL": 28,
      "YT_OTHER_PAGE": 12,
      "NO_LINK_OTHER": 0
     },
     "retention": [
      [
       0.01,
-      1.803,
-      0.729
+      1.87,
+      0.731
      ],
      [
       0.06,
-      1.703,
-      0.729
+      1.77,
+      0.732
      ],
      [
       0.11,
-      1.588,
-      0.728
+      1.656,
+      0.732
      ],
      [
       0.16,
-      1.536,
-      0.724
+      1.603,
+      0.73
      ],
      [
       0.21,
-      1.483,
-      0.718
+      1.551,
+      0.727
      ],
      [
       0.26,
-      1.472,
-      0.71
+      1.539,
+      0.721
      ],
      [
       0.31,
-      1.413,
-      0.702
+      1.48,
+      0.716
      ],
      [
       0.36,
-      1.325,
-      0.694
+      1.392,
+      0.71
      ],
      [
       0.41,
-      1.265,
-      0.685
+      1.33,
+      0.704
      ],
      [
       0.46,
-      1.209,
-      0.677
+      1.275,
+      0.698
      ],
      [
       0.51,
-      1.169,
-      0.67
+      1.235,
+      0.693
      ],
      [
       0.56,
-      1.127,
-      0.663
+      1.193,
+      0.689
      ],
      [
       0.61,
-      1.105,
-      0.657
+      1.171,
+      0.685
      ],
      [
       0.66,
-      1.062,
-      0.653
+      1.128,
+      0.683
      ],
      [
       0.71,
-      1.025,
-      0.65
+      1.091,
+      0.683
      ],
      [
       0.76,
-      0.981,
-      0.649
+      1.048,
+      0.684
      ],
      [
       0.81,
-      0.943,
-      0.65
+      1.009,
+      0.686
      ],
      [
       0.86,
-      0.899,
-      0.652
+      0.966,
+      0.689
      ],
      [
       0.91,
-      0.873,
-      0.655
+      0.94,
+      0.693
      ],
      [
       0.96,
-      0.483,
-      0.658
+      0.551,
+      0.696
      ]
     ]
    },
@@ -1409,123 +1538,123 @@
     "title": "How Long Does \"Hi\" Take to Reach Voyager 1? 📡 #shorts",
     "published": "2026-12-06T12:01:33+00:00",
     "duration": "PT16S",
-    "views": 1704,
-    "engagedViews": 610,
-    "estimatedMinutesWatched": 202,
+    "views": 1714,
+    "engagedViews": 612,
+    "estimatedMinutesWatched": 204,
     "averageViewDuration": 16,
-    "averageViewPercentage": 103.18,
-    "likes": 10,
+    "averageViewPercentage": 103.86,
+    "likes": 11,
     "comments": 0,
     "shares": 0,
     "subscribersGained": 2,
     "subscribersLost": 1,
     "traffic_sources": {
-     "SHORTS": 1631,
+     "SHORTS": 1633,
      "YT_SEARCH": 56,
-     "YT_CHANNEL": 15,
+     "YT_CHANNEL": 23,
      "YT_OTHER_PAGE": 2,
      "NO_LINK_OTHER": 0
     },
     "retention": [
      [
       0.01,
-      1.654,
-      0.7
+      1.66,
+      0.701
      ],
      [
       0.06,
-      1.559,
-      0.691
+      1.565,
+      0.693
      ],
      [
       0.11,
-      1.462,
-      0.682
+      1.469,
+      0.684
      ],
      [
       0.16,
-      1.426,
-      0.672
+      1.433,
+      0.674
      ],
      [
       0.21,
-      1.384,
-      0.662
+      1.391,
+      0.665
      ],
      [
       0.26,
-      1.347,
-      0.652
+      1.355,
+      0.655
      ],
      [
       0.31,
-      1.272,
-      0.643
+      1.279,
+      0.646
      ],
      [
       0.36,
-      1.184,
-      0.634
+      1.191,
+      0.638
      ],
      [
       0.41,
-      1.149,
-      0.626
+      1.157,
+      0.631
      ],
      [
       0.46,
-      1.098,
-      0.62
+      1.106,
+      0.624
      ],
      [
       0.51,
-      1.056,
-      0.615
+      1.064,
+      0.62
      ],
      [
       0.56,
-      1.015,
-      0.611
+      1.023,
+      0.616
      ],
      [
       0.61,
-      0.998,
-      0.609
+      1.006,
+      0.614
      ],
      [
       0.66,
-      0.972,
-      0.608
+      0.98,
+      0.614
      ],
      [
       0.71,
-      0.92,
-      0.609
-     ],
-     [
-      0.76,
-      0.853,
-      0.611
-     ],
-     [
-      0.81,
-      0.81,
+      0.928,
       0.615
      ],
      [
+      0.76,
+      0.861,
+      0.617
+     ],
+     [
+      0.81,
+      0.819,
+      0.62
+     ],
+     [
       0.86,
-      0.733,
-      0.619
+      0.739,
+      0.624
      ],
      [
       0.91,
-      0.698,
-      0.623
+      0.704,
+      0.629
      ],
      [
       0.96,
-      0.434,
-      0.627
+      0.44,
+      0.633
      ]
     ]
    },
@@ -1534,7 +1663,7 @@
     "title": "What If the Moon Fell to Earth? 🌕💥 #shorts",
     "published": "2026-12-05T12:01:42+00:00",
     "duration": "PT16S",
-    "views": 1316,
+    "views": 1317,
     "engagedViews": 430,
     "estimatedMinutesWatched": 144,
     "averageViewDuration": 16,
@@ -1547,7 +1676,7 @@
     "traffic_sources": {
      "SHORTS": 1265,
      "YT_SEARCH": 34,
-     "YT_CHANNEL": 12,
+     "YT_CHANNEL": 13,
      "YT_OTHER_PAGE": 4,
      "NOTIFICATION": 1,
      "NO_LINK_OTHER": 0
@@ -1654,141 +1783,9 @@
       0.603
      ]
     ]
-   },
-   {
-    "id": "CxLwWDR9VWM",
-    "title": "How Long to WALK to the Edge of the Universe? 🚶🌌 #shorts",
-    "published": "2026-12-04T12:02:32+00:00",
-    "duration": "PT16S",
-    "views": 1719,
-    "engagedViews": 620,
-    "estimatedMinutesWatched": 223,
-    "averageViewDuration": 18,
-    "averageViewPercentage": 117.03000000000002,
-    "likes": 11,
-    "comments": 0,
-    "shares": 0,
-    "subscribersGained": 0,
-    "subscribersLost": 0,
-    "traffic_sources": {
-     "SHORTS": 1612,
-     "YT_SEARCH": 86,
-     "YT_CHANNEL": 15,
-     "YT_OTHER_PAGE": 4,
-     "SUBSCRIBER": 2,
-     "NO_LINK_OTHER": 0
-    },
-    "retention": [
-     [
-      0.01,
-      1.845,
-      0.731
-     ],
-     [
-      0.06,
-      1.761,
-      0.733
-     ],
-     [
-      0.11,
-      1.625,
-      0.732
-     ],
-     [
-      0.16,
-      1.573,
-      0.729
-     ],
-     [
-      0.21,
-      1.508,
-      0.725
-     ],
-     [
-      0.26,
-      1.471,
-      0.719
-     ],
-     [
-      0.31,
-      1.398,
-      0.712
-     ],
-     [
-      0.36,
-      1.309,
-      0.706
-     ],
-     [
-      0.41,
-      1.272,
-      0.701
-     ],
-     [
-      0.46,
-      1.22,
-      0.696
-     ],
-     [
-      0.51,
-      1.165,
-      0.693
-     ],
-     [
-      0.56,
-      1.146,
-      0.691
-     ],
-     [
-      0.61,
-      1.115,
-      0.691
-     ],
-     [
-      0.66,
-      1.081,
-      0.692
-     ],
-     [
-      0.71,
-      1.068,
-      0.693
-     ],
-     [
-      0.76,
-      1.042,
-      0.696
-     ],
-     [
-      0.81,
-      1.003,
-      0.7
-     ],
-     [
-      0.86,
-      0.974,
-      0.703
-     ],
-     [
-      0.91,
-      0.934,
-      0.707
-     ],
-     [
-      0.96,
-      0.568,
-      0.71
-     ]
-    ]
    }
   ],
   "daily": [
-   {
-    "day": "2026-11-18",
-    "views": 0,
-    "estimatedMinutesWatched": 0,
-    "subscribersGained": 0
-   },
    {
     "day": "2026-11-19",
     "views": 0,
@@ -1962,6 +1959,12 @@
     "views": 17550,
     "estimatedMinutesWatched": 1261,
     "subscribersGained": 4
+   },
+   {
+    "day": "2026-12-18",
+    "views": 27251,
+    "estimatedMinutesWatched": 1669,
+    "subscribersGained": 9
    }
   ]
  },
@@ -1994,12 +1997,12 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DhJ06D5BmqB/",
     "caption": "How many Moons to get home? 🌕🐱",
-    "views": 194,
-    "reach": 105,
+    "views": 197,
+    "reach": 107,
     "saved": 0,
     "shares": 0,
     "total_interactions": 2,
-    "ig_reels_avg_watch_time": 4778
+    "ig_reels_avg_watch_time": 4686
    },
    {
     "id": "18077973422603490",
@@ -2014,7 +2017,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 1,
-    "ig_reels_avg_watch_time": 5372
+    "ig_reels_avg_watch_time": 5342
    },
    {
     "id": "18204533068388991",
