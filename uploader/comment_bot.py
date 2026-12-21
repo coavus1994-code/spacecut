@@ -171,6 +171,44 @@ def compose(text, video_title, cid):
             return pick(["YOU GOT COSMO HOME! 🏆🌕 Now send this to a friend and bet they miss 😏", "Perfect stack! Cosmo is proud of you 🐱"], cid)
         if '?' not in t:
             return pick(["How many Moons off were you? 👀 Drop it below!", "Hint: home is just ONE frame 😼 Good luck!"], cid)
+    if 'outpause light' in vt:                               # 1 frame = 10,000 km of light = 33 ms; hit = flight time 1.27 s
+        early = re.search(r'\b(early|too soon|dark|short)\b', t)
+        late = re.search(r'\b(late|melt|melted|melts|cheese|fondue)\b', t)
+        ko = re.search(r'(\d{1,3}(?:,\d{3})+|\d+)\s*(k)?\s*(?:km|kilomet(?:er|re)s?)\b', t)
+        kf = re.search(r'(\d{1,3}(?:,\d{3})+|\d+)\s*(k)?\s*off\b', t)
+        fr = re.search(r'(\d{1,3})\s*frames?\b', t)
+        ms = re.search(r'(\d{1,4})\s*ms\b', t)
+        d = None
+        if ko or kf:
+            m = ko or kf
+            v = int(m.group(1).replace(',', '')) * (1000 if m.group(2) else 1)
+            d = 0 if v == 0 else max(1, int(round(v / 10000))) if v >= 5000 else None
+        if d is None and ms:
+            d = int(round(int(ms.group(1)) * 30 / 1000))
+        if d is None and fr and int(fr.group(1)) > 1:        # "1 frame" is usually "it's only 1 frame"
+            d = int(fr.group(1))
+        if d is not None:
+            k = f'{d * 10000:,}'
+            if d == 0:
+                return pick(["MOON LIT! 🎄🏆 You outpaused light itself. Now share this with a friend and bet they miss 😏",
+                             "0 km off · 0 ms — the whole Moon is glowing 🌕🏆"], cid)
+            if d <= 3:
+                return pick(["{k} km off — so close! 🌕 Light almost got past you", "Only {k} km off! That's {d} frame(s) of light 👀 Run it back?"],
+                            cid).format(k=k, d=d).replace('1 frame(s)', '1 frame').replace('(s)', 's')
+            if late:
+                return pick(["MELTED 🧀 {k} km too late. The Moon is cheese now. Share this with a friend who'd do worse 😏",
+                             "{k} km late... Cosmo is swimming in fondue 🐱🧀"], cid).format(k=k)
+            if early:
+                return pick(["{k} km early! 🎄 The tree is still dark. Run it back 👇", "Too early! Light still had {k} km to go 🔦"], cid).format(k=k)
+            return pick(["{k} km off 👀 Can you hit 0?", "Light says hi from {k} km away 😼 One more try!"], cid).format(k=k)
+        if re.search(r'\b(lag|laggy|phone)\b|🐢', t):
+            return pick(["No lag excuses 😏 Light doesn't wait", "Blame the phone, not the reflexes 😼📱 One more try!"], cid)
+        if re.search(r'cheese|fondue|melt|mouse|mice|🧀|🐭', t):
+            return pick(["The Moon is cheese after all 🧀 Run it back!", "Cosmo is still picking cheese off his hat 🎅🐱"], cid)
+        if re.search(r'did it|got it|lit\b|perfect|first try|1st try|🏆|🎉', t):
+            return pick(["MOON LIT! 🎄🏆 You outpaused light itself", "Perfect! Now share this with a friend and bet they miss 😏🏆"], cid)
+        if '?' not in t:
+            return pick(["How many km off were you? 👀 Drop it below!", "Hint: the Moon lights up on just ONE frame 😼 Good luck!"], cid)
     if 'saturn floats' in vt:                                # 1 frame = 1 % of Saturn's height = 33 ms; floats at 63 %
         early = re.search(r'\b(early|too soon|sink|sank|stuck)\b', t)
         late = re.search(r'\b(late|flood|flooded|overflow|fish)\b', t)
