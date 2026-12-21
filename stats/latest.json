@@ -1,109 +1,109 @@
 {
- "taken_at": "2026-12-21T09:26+09:00",
+ "taken_at": "2026-12-21T14:24+09:00",
  "youtube": [
   {
    "id": "_pf_zsFTxcU",
    "title": "How Many Moons to Get Home? 🌕 Cosmo Is Stuck #Shorts",
    "published": "2026-12-20T13:37:34+00:00",
-   "views": 14706,
-   "likes": 289
+   "views": 23876,
+   "likes": 312
   },
   {
    "id": "IPhOCLmM3sM",
    "title": "Pause at Exactly 15°C 🌍 How Far Off Were You? #Shorts",
    "published": "2026-12-19T13:32:18+00:00",
-   "views": 36201,
-   "likes": 436
+   "views": 36254,
+   "likes": 437
   },
   {
    "id": "XPROzndYBwY",
    "title": "Pause at Exactly 9 mm 🕳️ Earth Becomes a Black Hole #Shorts",
    "published": "2026-12-18T13:27:15+00:00",
-   "views": 20718,
-   "likes": 238
+   "views": 20787,
+   "likes": 239
   },
   {
    "id": "S9URExP8KCA",
    "title": "Pause at Exactly 0 m 🕳️ Save Cosmo From the Black Hole #Shorts",
    "published": "2026-12-17T13:24:28+00:00",
-   "views": 9710,
-   "likes": 107
+   "views": 9942,
+   "likes": 109
   },
   {
    "id": "I4JyjRLIvd0",
    "title": "Pause at Exactly 0.0 m 🌕 Perfect Moon Landing? #Shorts",
    "published": "2026-12-16T12:03:24+00:00",
-   "views": 21496,
+   "views": 21521,
    "likes": 285
   },
   {
    "id": "NRIOQ2IkS_s",
    "title": "Pause at Exactly 11.2 km/s 🚀 Can You Escape Earth? #Shorts",
    "published": "2026-12-14T12:02:18+00:00",
-   "views": 28419,
-   "likes": 281
+   "views": 28453,
+   "likes": 283
   },
   {
    "id": "QB83D2_vwY8",
    "title": "On Friday, April 13, 2029, This Asteroid Flies Closer Than Our Satellites ☄️ #shorts",
    "published": "2026-12-13T12:01:40+00:00",
-   "views": 1757,
+   "views": 1774,
    "likes": 9
   },
   {
    "id": "nOzzvSalhP0",
    "title": "Pause Before It Hits Earth! ☄️ Can You Stop at 0 ms? #shorts",
    "published": "2026-12-12T12:02:00+00:00",
-   "views": 29857,
-   "likes": 358
+   "views": 29865,
+   "likes": 357
   },
   {
    "id": "4cRZj_HCeh4",
    "title": "How Fast Are You Moving Right Now? 🌍💨 #shorts",
    "published": "2026-12-11T12:02:53+00:00",
-   "views": 1744,
+   "views": 1748,
    "likes": 14
   },
   {
    "id": "ioZ1CT3Fpd8",
    "title": "What Would You Weigh on the Sun? ⚖️☀️ #shorts",
    "published": "2026-12-10T12:02:10+00:00",
-   "views": 1127,
+   "views": 1132,
    "likes": 5
   },
   {
    "id": "fXoXOZo087A",
    "title": "How Long to Fall Off the Tallest Cliff in the Solar System? 🧗 #shorts",
    "published": "2026-12-09T12:02:09+00:00",
-   "views": 1325,
+   "views": 1333,
    "likes": 6
   },
   {
    "id": "jw6S6cYdAtU",
    "title": "What If You Jumped Into Jupiter? 🪐⬇️ #shorts",
    "published": "2026-12-08T12:02:10+00:00",
-   "views": 1528,
+   "views": 1533,
    "likes": 12
   },
   {
    "id": "knHFK-cbXGw",
    "title": "What If Earth Stopped Spinning? 🌍🛑 #shorts",
    "published": "2026-12-07T12:03:19+00:00",
-   "views": 1667,
+   "views": 1672,
    "likes": 10
   },
   {
    "id": "ZSP7qhX5Cm0",
    "title": "How Long Does \"Hi\" Take to Reach Voyager 1? 📡 #shorts",
    "published": "2026-12-06T12:01:33+00:00",
-   "views": 1720,
+   "views": 1723,
    "likes": 11
   },
   {
    "id": "mfjSOCweadY",
    "title": "What If the Moon Fell to Earth? 🌕💥 #shorts",
    "published": "2026-12-05T12:01:42+00:00",
-   "views": 1320,
+   "views": 1323,
    "likes": 12
   }
  ],
@@ -112,8 +112,8 @@
   "channel": {
    "id": "UCfTcsgpm_wo-op9tyklblYA",
    "title": "The Space Cut",
-   "viewCount": 167771,
-   "subscriberCount": 74,
+   "viewCount": 185377,
+   "subscriberCount": 77,
    "videoCount": 26
   },
   "videos": [
@@ -277,115 +277,114 @@
     "subscribersGained": 3,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 7569,
-     "YT_SEARCH": 117,
-     "YT_OTHER_PAGE": 103,
-     "YT_CHANNEL": 76,
+     "SHORTS": 7526,
+     "YT_SEARCH": 121,
+     "YT_OTHER_PAGE": 95,
+     "YT_CHANNEL": 60,
      "PLAYLIST": 7,
      "EXT_URL": 2,
-     "SUBSCRIBER": 1,
      "NO_LINK_OTHER": 0,
      "RELATED_VIDEO": 0
     },
     "retention": [
      [
       0.01,
-      3.344,
+      3.325,
       0.834
      ],
      [
       0.06,
-      3.968,
+      3.95,
       0.878
      ],
      [
       0.11,
-      3.95,
+      3.933,
       0.913
      ],
      [
       0.16,
-      3.939,
+      3.921,
       0.935
      ],
      [
       0.21,
-      3.914,
+      3.896,
       0.946
      ],
      [
       0.26,
-      3.896,
+      3.878,
       0.95
      ],
      [
       0.31,
-      3.914,
+      3.896,
       0.952
      ],
      [
       0.36,
-      3.944,
+      3.925,
       0.952
      ],
      [
       0.41,
-      3.947,
+      3.929,
       0.952
      ],
      [
       0.46,
-      3.549,
-      0.952
-     ],
-     [
-      0.51,
       3.53,
       0.952
      ],
      [
+      0.51,
+      3.51,
+      0.952
+     ],
+     [
       0.56,
-      3.646,
+      3.626,
       0.952
      ],
      [
       0.61,
-      3.556,
+      3.537,
       0.952
      ],
      [
       0.66,
-      3.403,
+      3.384,
       0.952
      ],
      [
       0.71,
-      3.302,
+      3.283,
       0.952
      ],
      [
       0.76,
-      3.224,
+      3.205,
       0.952
      ],
      [
       0.81,
-      3.145,
+      3.126,
       0.952
      ],
      [
       0.86,
-      3.094,
+      3.075,
       0.952
      ],
      [
       0.91,
-      3.053,
+      3.034,
       0.952
      ],
      [
       0.96,
-      3.028,
+      3.009,
       0.952
      ]
     ]
@@ -406,14 +405,14 @@
     "subscribersGained": 7,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 20080,
-     "YT_SEARCH": 620,
-     "YT_OTHER_PAGE": 192,
-     "YT_CHANNEL": 78,
+     "SHORTS": 20003,
+     "YT_SEARCH": 658,
+     "YT_OTHER_PAGE": 183,
+     "YT_CHANNEL": 74,
      "PLAYLIST": 18,
      "SOUND_PAGE": 12,
      "SUBSCRIBER": 7,
-     "NO_LINK_OTHER": 2,
+     "NO_LINK_OTHER": 1,
      "EXT_URL": 1
     },
     "retention": [
@@ -444,7 +443,7 @@
      ],
      [
       0.26,
-      2.996,
+      2.995,
       0.95
      ],
      [
@@ -479,7 +478,7 @@
      ],
      [
       0.61,
-      2.669,
+      2.67,
       0.952
      ],
      [
@@ -499,7 +498,7 @@
      ],
      [
       0.81,
-      2.343,
+      2.344,
       0.952
      ],
      [
@@ -535,10 +534,10 @@
     "subscribersGained": 10,
     "subscribersLost": 2,
     "traffic_sources": {
-     "SHORTS": 26914,
+     "SHORTS": 26898,
      "YT_SEARCH": 783,
-     "YT_OTHER_PAGE": 420,
-     "YT_CHANNEL": 121,
+     "YT_OTHER_PAGE": 422,
+     "YT_CHANNEL": 120,
      "PLAYLIST": 15,
      "NOTIFICATION": 14,
      "EXT_URL": 4,
@@ -1972,7 +1971,7 @@
   "account": {
    "id": "17841471851486149",
    "followers_count": 1,
-   "media_count": 26,
+   "media_count": 27,
    "username": "thespacecut"
   },
   "token": {
@@ -1990,6 +1989,21 @@
   },
   "media": [
    {
+    "id": "18245282344316220",
+    "timestamp": "2026-12-21T00:30:51+0000",
+    "like_count": 1,
+    "comments_count": 1,
+    "media_product_type": "REELS",
+    "permalink": "https://www.instagram.com/reel/DhMMdrHSsf4/",
+    "caption": "Bet your friend can't stop Earth at Jupiter size 👀🪐",
+    "views": 189,
+    "reach": 113,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 2,
+    "ig_reels_avg_watch_time": 6878
+   },
+   {
     "id": "17923874280495688",
     "timestamp": "2026-12-20T02:26:34+0000",
     "like_count": 1,
@@ -2002,7 +2016,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 2,
-    "ig_reels_avg_watch_time": 4686
+    "ig_reels_avg_watch_time": 4661
    },
    {
     "id": "18077973422603490",
@@ -2017,7 +2031,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 1,
-    "ig_reels_avg_watch_time": 5342
+    "ig_reels_avg_watch_time": 5314
    },
    {
     "id": "18204533068388991",
@@ -2348,21 +2362,6 @@
     "shares": 0,
     "total_interactions": 4,
     "ig_reels_avg_watch_time": 7644
-   },
-   {
-    "id": "18029047625930935",
-    "timestamp": "2026-11-26T11:01:01+0000",
-    "like_count": 4,
-    "comments_count": 0,
-    "media_product_type": "REELS",
-    "permalink": "https://www.instagram.com/reel/DgM8susimRg/",
-    "caption": "Think Earth is big? 🌍",
-    "views": 139,
-    "reach": 113,
-    "saved": 0,
-    "shares": 1,
-    "total_interactions": 5,
-    "ig_reels_avg_watch_time": 7487
    }
   ]
  }
