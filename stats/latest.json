@@ -1,143 +1,23 @@
 {
- "taken_at": "2026-12-22T09:31+09:00",
- "youtube": [
-  {
-   "id": "kZA8b0mzsMY",
-   "title": "Pause When Earth = Jupiter 🪐 Cosmo Is Pumping Earth Up #Shorts",
-   "published": "2026-12-21T13:42:51+00:00",
-   "views": 8838,
-   "likes": 207
-  },
-  {
-   "id": "_pf_zsFTxcU",
-   "title": "How Many Moons to Get Home? 🌕 Cosmo Is Stuck #Shorts",
-   "published": "2026-12-20T13:37:34+00:00",
-   "views": 24715,
-   "likes": 320
-  },
-  {
-   "id": "IPhOCLmM3sM",
-   "title": "Pause at Exactly 15°C 🌍 How Far Off Were You? #Shorts",
-   "published": "2026-12-19T13:32:18+00:00",
-   "views": 36313,
-   "likes": 438
-  },
-  {
-   "id": "XPROzndYBwY",
-   "title": "Pause at Exactly 9 mm 🕳️ Earth Becomes a Black Hole #Shorts",
-   "published": "2026-12-18T13:27:15+00:00",
-   "views": 20816,
-   "likes": 239
-  },
-  {
-   "id": "S9URExP8KCA",
-   "title": "Pause at Exactly 0 m 🕳️ Save Cosmo From the Black Hole #Shorts",
-   "published": "2026-12-17T13:24:28+00:00",
-   "views": 10030,
-   "likes": 109
-  },
-  {
-   "id": "I4JyjRLIvd0",
-   "title": "Pause at Exactly 0.0 m 🌕 Perfect Moon Landing? #Shorts",
-   "published": "2026-12-16T12:03:24+00:00",
-   "views": 21530,
-   "likes": 285
-  },
-  {
-   "id": "NRIOQ2IkS_s",
-   "title": "Pause at Exactly 11.2 km/s 🚀 Can You Escape Earth? #Shorts",
-   "published": "2026-12-14T12:02:18+00:00",
-   "views": 28478,
-   "likes": 284
-  },
-  {
-   "id": "QB83D2_vwY8",
-   "title": "On Friday, April 13, 2029, This Asteroid Flies Closer Than Our Satellites ☄️ #shorts",
-   "published": "2026-12-13T12:01:40+00:00",
-   "views": 1773,
-   "likes": 9
-  },
-  {
-   "id": "nOzzvSalhP0",
-   "title": "Pause Before It Hits Earth! ☄️ Can You Stop at 0 ms? #shorts",
-   "published": "2026-12-12T12:02:00+00:00",
-   "views": 29868,
-   "likes": 357
-  },
-  {
-   "id": "4cRZj_HCeh4",
-   "title": "How Fast Are You Moving Right Now? 🌍💨 #shorts",
-   "published": "2026-12-11T12:02:53+00:00",
-   "views": 1749,
-   "likes": 14
-  },
-  {
-   "id": "ioZ1CT3Fpd8",
-   "title": "What Would You Weigh on the Sun? ⚖️☀️ #shorts",
-   "published": "2026-12-10T12:02:10+00:00",
-   "views": 1132,
-   "likes": 5
-  },
-  {
-   "id": "fXoXOZo087A",
-   "title": "How Long to Fall Off the Tallest Cliff in the Solar System? 🧗 #shorts",
-   "published": "2026-12-09T12:02:09+00:00",
-   "views": 1333,
-   "likes": 6
-  },
-  {
-   "id": "jw6S6cYdAtU",
-   "title": "What If You Jumped Into Jupiter? 🪐⬇️ #shorts",
-   "published": "2026-12-08T12:02:10+00:00",
-   "views": 1533,
-   "likes": 12
-  },
-  {
-   "id": "knHFK-cbXGw",
-   "title": "What If Earth Stopped Spinning? 🌍🛑 #shorts",
-   "published": "2026-12-07T12:03:19+00:00",
-   "views": 1672,
-   "likes": 10
-  },
-  {
-   "id": "ZSP7qhX5Cm0",
-   "title": "How Long Does \"Hi\" Take to Reach Voyager 1? 📡 #shorts",
-   "published": "2026-12-06T12:01:33+00:00",
-   "views": 1723,
-   "likes": 11
-  }
- ],
+ "taken_at": "2026-12-22T15:36+09:00",
+ "youtube": {
+  "error": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCfTcsgpm_wo-op9tyklblYA"
+ },
  "youtube_analytics": {
   "end_date": "2026-12-22",
   "channel": {
    "id": "UCfTcsgpm_wo-op9tyklblYA",
    "title": "The Space Cut",
-   "viewCount": 198298,
-   "subscriberCount": 89,
+   "viewCount": 204752,
+   "subscriberCount": 97,
    "videoCount": 27
   },
   "videos": [
    {
-    "id": "kZA8b0mzsMY",
-    "title": "Pause When Earth = Jupiter 🪐 Cosmo Is Pumping Earth Up #Shorts",
-    "published": "2026-12-21T13:42:51+00:00",
-    "duration": "PT4S",
-    "traffic_sources": {},
-    "retention": []
-   },
-   {
-    "id": "_pf_zsFTxcU",
-    "title": "How Many Moons to Get Home? 🌕 Cosmo Is Stuck #Shorts",
-    "published": "2026-12-20T13:37:34+00:00",
-    "duration": "PT4S",
-    "traffic_sources": {},
-    "retention": []
-   },
-   {
     "id": "IPhOCLmM3sM",
-    "title": "Pause at Exactly 15°C 🌍 How Far Off Were You? #Shorts",
-    "published": "2026-12-19T13:32:18+00:00",
-    "duration": "PT4S",
+    "title": null,
+    "published": null,
+    "duration": null,
     "views": 31675,
     "engagedViews": 7419,
     "estimatedMinutesWatched": 2113,
@@ -262,651 +142,10 @@
     ]
    },
    {
-    "id": "XPROzndYBwY",
-    "title": "Pause at Exactly 9 mm 🕳️ Earth Becomes a Black Hole #Shorts",
-    "published": "2026-12-18T13:27:15+00:00",
-    "duration": "PT4S",
-    "views": 20841,
-    "engagedViews": 5443,
-    "estimatedMinutesWatched": 1268,
-    "averageViewDuration": 11,
-    "averageViewPercentage": 292.98,
-    "likes": 237,
-    "comments": 30,
-    "shares": 1,
-    "subscribersGained": 6,
-    "subscribersLost": 0,
-    "traffic_sources": {
-     "SHORTS": 19958,
-     "YT_SEARCH": 566,
-     "YT_OTHER_PAGE": 183,
-     "YT_CHANNEL": 120,
-     "SOUND_PAGE": 6,
-     "SUBSCRIBER": 4,
-     "PLAYLIST": 4,
-     "NO_LINK_OTHER": 0
-    },
-    "retention": [
-     [
-      0.01,
-      2.82,
-      0.834
-     ],
-     [
-      0.06,
-      3.512,
-      0.878
-     ],
-     [
-      0.11,
-      3.484,
-      0.913
-     ],
-     [
-      0.16,
-      3.456,
-      0.935
-     ],
-     [
-      0.21,
-      3.452,
-      0.946
-     ],
-     [
-      0.26,
-      3.23,
-      0.951
-     ],
-     [
-      0.31,
-      3.202,
-      0.952
-     ],
-     [
-      0.36,
-      3.207,
-      0.952
-     ],
-     [
-      0.41,
-      3.23,
-      0.952
-     ],
-     [
-      0.46,
-      3.264,
-      0.952
-     ],
-     [
-      0.51,
-      3.2,
-      0.952
-     ],
-     [
-      0.56,
-      3.046,
-      0.952
-     ],
-     [
-      0.61,
-      2.915,
-      0.952
-     ],
-     [
-      0.66,
-      2.838,
-      0.952
-     ],
-     [
-      0.71,
-      2.766,
-      0.952
-     ],
-     [
-      0.76,
-      2.69,
-      0.952
-     ],
-     [
-      0.81,
-      2.633,
-      0.952
-     ],
-     [
-      0.86,
-      2.583,
-      0.952
-     ],
-     [
-      0.91,
-      2.532,
-      0.952
-     ],
-     [
-      0.96,
-      2.497,
-      0.952
-     ]
-    ]
-   },
-   {
-    "id": "S9URExP8KCA",
-    "title": "Pause at Exactly 0 m 🕳️ Save Cosmo From the Black Hole #Shorts",
-    "published": "2026-12-17T13:24:28+00:00",
-    "duration": "PT5S",
-    "views": 9285,
-    "engagedViews": 2484,
-    "estimatedMinutesWatched": 707,
-    "averageViewDuration": 14,
-    "averageViewPercentage": 291.03,
-    "likes": 89,
-    "comments": 18,
-    "shares": 0,
-    "subscribersGained": 3,
-    "subscribersLost": 0,
-    "traffic_sources": {
-     "SHORTS": 8886,
-     "YT_SEARCH": 141,
-     "YT_CHANNEL": 137,
-     "YT_OTHER_PAGE": 106,
-     "PLAYLIST": 13,
-     "EXT_URL": 2,
-     "NO_LINK_OTHER": 0,
-     "RELATED_VIDEO": 0
-    },
-    "retention": [
-     [
-      0.01,
-      3.166,
-      0.834
-     ],
-     [
-      0.06,
-      3.805,
-      0.878
-     ],
-     [
-      0.11,
-      3.789,
-      0.913
-     ],
-     [
-      0.16,
-      3.776,
-      0.935
-     ],
-     [
-      0.21,
-      3.753,
-      0.946
-     ],
-     [
-      0.26,
-      3.735,
-      0.95
-     ],
-     [
-      0.31,
-      3.752,
-      0.952
-     ],
-     [
-      0.36,
-      3.781,
-      0.952
-     ],
-     [
-      0.41,
-      3.783,
-      0.952
-     ],
-     [
-      0.46,
-      3.364,
-      0.952
-     ],
-     [
-      0.51,
-      3.341,
-      0.952
-     ],
-     [
-      0.56,
-      3.47,
-      0.952
-     ],
-     [
-      0.61,
-      3.386,
-      0.952
-     ],
-     [
-      0.66,
-      3.234,
-      0.952
-     ],
-     [
-      0.71,
-      3.134,
-      0.952
-     ],
-     [
-      0.76,
-      3.057,
-      0.952
-     ],
-     [
-      0.81,
-      2.981,
-      0.952
-     ],
-     [
-      0.86,
-      2.93,
-      0.952
-     ],
-     [
-      0.91,
-      2.886,
-      0.952
-     ],
-     [
-      0.96,
-      2.861,
-      0.952
-     ]
-    ]
-   },
-   {
-    "id": "I4JyjRLIvd0",
-    "title": "Pause at Exactly 0.0 m 🌕 Perfect Moon Landing? #Shorts",
-    "published": "2026-12-16T12:03:24+00:00",
-    "duration": "PT5S",
-    "views": 21451,
-    "engagedViews": 5698,
-    "estimatedMinutesWatched": 1419,
-    "averageViewDuration": 11,
-    "averageViewPercentage": 233.1,
-    "likes": 281,
-    "comments": 52,
-    "shares": 2,
-    "subscribersGained": 7,
-    "subscribersLost": 0,
-    "traffic_sources": {
-     "SHORTS": 20390,
-     "YT_SEARCH": 681,
-     "YT_OTHER_PAGE": 190,
-     "YT_CHANNEL": 145,
-     "PLAYLIST": 24,
-     "SOUND_PAGE": 12,
-     "SUBSCRIBER": 7,
-     "NO_LINK_OTHER": 1,
-     "EXT_URL": 1
-    },
-    "retention": [
-     [
-      0.01,
-      2.466,
-      0.834
-     ],
-     [
-      0.06,
-      3.146,
-      0.878
-     ],
-     [
-      0.11,
-      3.126,
-      0.913
-     ],
-     [
-      0.16,
-      3.109,
-      0.935
-     ],
-     [
-      0.21,
-      3.092,
-      0.946
-     ],
-     [
-      0.26,
-      3.002,
-      0.95
-     ],
-     [
-      0.31,
-      3.004,
-      0.952
-     ],
-     [
-      0.36,
-      3.012,
-      0.952
-     ],
-     [
-      0.41,
-      3.021,
-      0.952
-     ],
-     [
-      0.46,
-      2.911,
-      0.952
-     ],
-     [
-      0.51,
-      2.629,
-      0.952
-     ],
-     [
-      0.56,
-      2.669,
-      0.952
-     ],
-     [
-      0.61,
-      2.679,
-      0.952
-     ],
-     [
-      0.66,
-      2.606,
-      0.952
-     ],
-     [
-      0.71,
-      2.501,
-      0.952
-     ],
-     [
-      0.76,
-      2.44,
-      0.952
-     ],
-     [
-      0.81,
-      2.349,
-      0.952
-     ],
-     [
-      0.86,
-      2.3,
-      0.952
-     ],
-     [
-      0.91,
-      2.214,
-      0.952
-     ],
-     [
-      0.96,
-      2.179,
-      0.952
-     ]
-    ]
-   },
-   {
-    "id": "NRIOQ2IkS_s",
-    "title": "Pause at Exactly 11.2 km/s 🚀 Can You Escape Earth? #Shorts",
-    "published": "2026-12-14T12:02:18+00:00",
-    "duration": "PT4S",
-    "views": 28380,
-    "engagedViews": 6664,
-    "estimatedMinutesWatched": 1640,
-    "averageViewDuration": 12,
-    "averageViewPercentage": 314.65,
-    "likes": 281,
-    "comments": 78,
-    "shares": 4,
-    "subscribersGained": 10,
-    "subscribersLost": 2,
-    "traffic_sources": {
-     "SHORTS": 26917,
-     "YT_SEARCH": 796,
-     "YT_OTHER_PAGE": 432,
-     "YT_CHANNEL": 191,
-     "NOTIFICATION": 19,
-     "PLAYLIST": 15,
-     "EXT_URL": 4,
-     "SUBSCRIBER": 3,
-     "NO_LINK_OTHER": 2,
-     "SOUND_PAGE": 1
-    },
-    "retention": [
-     [
-      0.01,
-      3.091,
-      0.834
-     ],
-     [
-      0.06,
-      4.183,
-      0.878
-     ],
-     [
-      0.11,
-      4.164,
-      0.913
-     ],
-     [
-      0.16,
-      4.148,
-      0.936
-     ],
-     [
-      0.21,
-      4.13,
-      0.946
-     ],
-     [
-      0.26,
-      4.011,
-      0.951
-     ],
-     [
-      0.31,
-      3.641,
-      0.952
-     ],
-     [
-      0.36,
-      3.578,
-      0.952
-     ],
-     [
-      0.41,
-      3.574,
-      0.952
-     ],
-     [
-      0.46,
-      3.591,
-      0.952
-     ],
-     [
-      0.51,
-      3.693,
-      0.952
-     ],
-     [
-      0.56,
-      3.653,
-      0.952
-     ],
-     [
-      0.61,
-      3.467,
-      0.952
-     ],
-     [
-      0.66,
-      3.426,
-      0.952
-     ],
-     [
-      0.71,
-      3.385,
-      0.952
-     ],
-     [
-      0.76,
-      3.339,
-      0.952
-     ],
-     [
-      0.81,
-      3.305,
-      0.952
-     ],
-     [
-      0.86,
-      3.262,
-      0.952
-     ],
-     [
-      0.91,
-      3.212,
-      0.952
-     ],
-     [
-      0.96,
-      3.183,
-      0.952
-     ]
-    ]
-   },
-   {
-    "id": "QB83D2_vwY8",
-    "title": "On Friday, April 13, 2029, This Asteroid Flies Closer Than Our Satellites ☄️ #shorts",
-    "published": "2026-12-13T12:01:40+00:00",
-    "duration": "PT12S",
-    "views": 1752,
-    "engagedViews": 735,
-    "estimatedMinutesWatched": 153,
-    "averageViewDuration": 10,
-    "averageViewPercentage": 86.3,
-    "likes": 9,
-    "comments": 0,
-    "shares": 0,
-    "subscribersGained": 1,
-    "subscribersLost": 0,
-    "traffic_sources": {
-     "SHORTS": 1348,
-     "YT_SEARCH": 295,
-     "YT_CHANNEL": 96,
-     "YT_OTHER_PAGE": 11,
-     "PLAYLIST": 2,
-     "NO_LINK_OTHER": 0
-    },
-    "retention": [
-     [
-      0.01,
-      1.402,
-      0.608
-     ],
-     [
-      0.06,
-      1.38,
-      0.576
-     ],
-     [
-      0.11,
-      1.335,
-      0.546
-     ],
-     [
-      0.16,
-      1.303,
-      0.523
-     ],
-     [
-      0.21,
-      1.261,
-      0.505
-     ],
-     [
-      0.26,
-      1.231,
-      0.491
-     ],
-     [
-      0.31,
-      1.18,
-      0.479
-     ],
-     [
-      0.36,
-      1.13,
-      0.468
-     ],
-     [
-      0.41,
-      1.048,
-      0.46
-     ],
-     [
-      0.46,
-      0.986,
-      0.454
-     ],
-     [
-      0.51,
-      0.936,
-      0.45
-     ],
-     [
-      0.56,
-      0.865,
-      0.449
-     ],
-     [
-      0.61,
-      0.812,
-      0.45
-     ],
-     [
-      0.66,
-      0.73,
-      0.453
-     ],
-     [
-      0.71,
-      0.647,
-      0.459
-     ],
-     [
-      0.76,
-      0.577,
-      0.467
-     ],
-     [
-      0.81,
-      0.531,
-      0.477
-     ],
-     [
-      0.86,
-      0.489,
-      0.489
-     ],
-     [
-      0.91,
-      0.402,
-      0.502
-     ],
-     [
-      0.96,
-      0.276,
-      0.513
-     ]
-    ]
-   },
-   {
     "id": "nOzzvSalhP0",
-    "title": "Pause Before It Hits Earth! ☄️ Can You Stop at 0 ms? #shorts",
-    "published": "2026-12-12T12:02:00+00:00",
-    "duration": "PT6S",
+    "title": null,
+    "published": null,
+    "duration": null,
     "views": 29862,
     "engagedViews": 7569,
     "estimatedMinutesWatched": 2263,
@@ -918,11 +157,11 @@
     "subscribersGained": 18,
     "subscribersLost": 2,
     "traffic_sources": {
-     "SHORTS": 28094,
+     "SHORTS": 28086,
      "YT_SEARCH": 1351,
      "YT_OTHER_PAGE": 211,
-     "YT_CHANNEL": 147,
-     "PLAYLIST": 24,
+     "YT_CHANNEL": 146,
+     "PLAYLIST": 23,
      "NOTIFICATION": 12,
      "SUBSCRIBER": 11,
      "EXT_URL": 9,
@@ -937,7 +176,7 @@
      ],
      [
       0.06,
-      3.22,
+      3.221,
       0.877
      ],
      [
@@ -947,17 +186,17 @@
      ],
      [
       0.16,
-      3.194,
+      3.195,
       0.934
      ],
      [
       0.21,
-      3,
+      3.0,
       0.945
      ],
      [
       0.26,
-      2.944,
+      2.945,
       0.949
      ],
      [
@@ -1007,7 +246,7 @@
      ],
      [
       0.76,
-      2.454,
+      2.455,
       0.951
      ],
      [
@@ -1017,7 +256,7 @@
      ],
      [
       0.86,
-      2.339,
+      2.34,
       0.951
      ],
      [
@@ -1033,10 +272,906 @@
     ]
    },
    {
+    "id": "NRIOQ2IkS_s",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 28380,
+    "engagedViews": 6664,
+    "estimatedMinutesWatched": 1640,
+    "averageViewDuration": 12,
+    "averageViewPercentage": 314.65,
+    "likes": 281,
+    "comments": 78,
+    "shares": 4,
+    "subscribersGained": 10,
+    "subscribersLost": 2,
+    "traffic_sources": {
+     "SHORTS": 26911,
+     "YT_SEARCH": 796,
+     "YT_OTHER_PAGE": 432,
+     "YT_CHANNEL": 188,
+     "NOTIFICATION": 19,
+     "PLAYLIST": 15,
+     "EXT_URL": 4,
+     "SUBSCRIBER": 3,
+     "NO_LINK_OTHER": 2,
+     "SOUND_PAGE": 1
+    },
+    "retention": [
+     [
+      0.01,
+      3.092,
+      0.834
+     ],
+     [
+      0.06,
+      4.184,
+      0.878
+     ],
+     [
+      0.11,
+      4.165,
+      0.913
+     ],
+     [
+      0.16,
+      4.149,
+      0.936
+     ],
+     [
+      0.21,
+      4.13,
+      0.946
+     ],
+     [
+      0.26,
+      4.012,
+      0.951
+     ],
+     [
+      0.31,
+      3.641,
+      0.952
+     ],
+     [
+      0.36,
+      3.579,
+      0.952
+     ],
+     [
+      0.41,
+      3.575,
+      0.952
+     ],
+     [
+      0.46,
+      3.592,
+      0.952
+     ],
+     [
+      0.51,
+      3.693,
+      0.952
+     ],
+     [
+      0.56,
+      3.654,
+      0.952
+     ],
+     [
+      0.61,
+      3.468,
+      0.952
+     ],
+     [
+      0.66,
+      3.427,
+      0.952
+     ],
+     [
+      0.71,
+      3.385,
+      0.952
+     ],
+     [
+      0.76,
+      3.34,
+      0.952
+     ],
+     [
+      0.81,
+      3.305,
+      0.952
+     ],
+     [
+      0.86,
+      3.263,
+      0.952
+     ],
+     [
+      0.91,
+      3.213,
+      0.952
+     ],
+     [
+      0.96,
+      3.183,
+      0.952
+     ]
+    ]
+   },
+   {
+    "id": "I4JyjRLIvd0",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 21451,
+    "engagedViews": 5698,
+    "estimatedMinutesWatched": 1419,
+    "averageViewDuration": 11,
+    "averageViewPercentage": 233.1,
+    "likes": 281,
+    "comments": 52,
+    "shares": 2,
+    "subscribersGained": 7,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 20341,
+     "YT_SEARCH": 696,
+     "YT_OTHER_PAGE": 182,
+     "YT_CHANNEL": 144,
+     "PLAYLIST": 24,
+     "SOUND_PAGE": 12,
+     "SUBSCRIBER": 7,
+     "NO_LINK_OTHER": 1,
+     "EXT_URL": 1
+    },
+    "retention": [
+     [
+      0.01,
+      2.467,
+      0.834
+     ],
+     [
+      0.06,
+      3.148,
+      0.878
+     ],
+     [
+      0.11,
+      3.127,
+      0.913
+     ],
+     [
+      0.16,
+      3.111,
+      0.935
+     ],
+     [
+      0.21,
+      3.094,
+      0.946
+     ],
+     [
+      0.26,
+      3.004,
+      0.95
+     ],
+     [
+      0.31,
+      3.006,
+      0.952
+     ],
+     [
+      0.36,
+      3.013,
+      0.952
+     ],
+     [
+      0.41,
+      3.022,
+      0.952
+     ],
+     [
+      0.46,
+      2.912,
+      0.952
+     ],
+     [
+      0.51,
+      2.629,
+      0.952
+     ],
+     [
+      0.56,
+      2.67,
+      0.952
+     ],
+     [
+      0.61,
+      2.68,
+      0.952
+     ],
+     [
+      0.66,
+      2.607,
+      0.952
+     ],
+     [
+      0.71,
+      2.502,
+      0.952
+     ],
+     [
+      0.76,
+      2.442,
+      0.952
+     ],
+     [
+      0.81,
+      2.351,
+      0.952
+     ],
+     [
+      0.86,
+      2.302,
+      0.952
+     ],
+     [
+      0.91,
+      2.216,
+      0.952
+     ],
+     [
+      0.96,
+      2.181,
+      0.952
+     ]
+    ]
+   },
+   {
+    "id": "XPROzndYBwY",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 20841,
+    "engagedViews": 5443,
+    "estimatedMinutesWatched": 1268,
+    "averageViewDuration": 11,
+    "averageViewPercentage": 292.98,
+    "likes": 237,
+    "comments": 30,
+    "shares": 1,
+    "subscribersGained": 6,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 19774,
+     "YT_SEARCH": 582,
+     "YT_OTHER_PAGE": 184,
+     "YT_CHANNEL": 106,
+     "SOUND_PAGE": 6,
+     "SUBSCRIBER": 4,
+     "PLAYLIST": 4,
+     "NO_LINK_OTHER": 0
+    },
+    "retention": [
+     [
+      0.01,
+      2.813,
+      0.834
+     ],
+     [
+      0.06,
+      3.507,
+      0.878
+     ],
+     [
+      0.11,
+      3.479,
+      0.913
+     ],
+     [
+      0.16,
+      3.452,
+      0.935
+     ],
+     [
+      0.21,
+      3.448,
+      0.946
+     ],
+     [
+      0.26,
+      3.226,
+      0.951
+     ],
+     [
+      0.31,
+      3.198,
+      0.952
+     ],
+     [
+      0.36,
+      3.203,
+      0.952
+     ],
+     [
+      0.41,
+      3.226,
+      0.952
+     ],
+     [
+      0.46,
+      3.26,
+      0.952
+     ],
+     [
+      0.51,
+      3.196,
+      0.952
+     ],
+     [
+      0.56,
+      3.041,
+      0.952
+     ],
+     [
+      0.61,
+      2.91,
+      0.952
+     ],
+     [
+      0.66,
+      2.833,
+      0.952
+     ],
+     [
+      0.71,
+      2.761,
+      0.952
+     ],
+     [
+      0.76,
+      2.685,
+      0.952
+     ],
+     [
+      0.81,
+      2.628,
+      0.952
+     ],
+     [
+      0.86,
+      2.577,
+      0.952
+     ],
+     [
+      0.91,
+      2.527,
+      0.952
+     ],
+     [
+      0.96,
+      2.491,
+      0.952
+     ]
+    ]
+   },
+   {
+    "id": "S9URExP8KCA",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 9285,
+    "engagedViews": 2484,
+    "estimatedMinutesWatched": 707,
+    "averageViewDuration": 14,
+    "averageViewPercentage": 291.03,
+    "likes": 89,
+    "comments": 18,
+    "shares": 0,
+    "subscribersGained": 3,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 8859,
+     "YT_CHANNEL": 143,
+     "YT_SEARCH": 141,
+     "YT_OTHER_PAGE": 105,
+     "PLAYLIST": 13,
+     "EXT_URL": 2,
+     "NO_LINK_OTHER": 0,
+     "RELATED_VIDEO": 0
+    },
+    "retention": [
+     [
+      0.01,
+      3.165,
+      0.834
+     ],
+     [
+      0.06,
+      3.804,
+      0.878
+     ],
+     [
+      0.11,
+      3.788,
+      0.913
+     ],
+     [
+      0.16,
+      3.775,
+      0.935
+     ],
+     [
+      0.21,
+      3.752,
+      0.946
+     ],
+     [
+      0.26,
+      3.734,
+      0.95
+     ],
+     [
+      0.31,
+      3.751,
+      0.952
+     ],
+     [
+      0.36,
+      3.78,
+      0.952
+     ],
+     [
+      0.41,
+      3.781,
+      0.952
+     ],
+     [
+      0.46,
+      3.361,
+      0.952
+     ],
+     [
+      0.51,
+      3.338,
+      0.952
+     ],
+     [
+      0.56,
+      3.467,
+      0.952
+     ],
+     [
+      0.61,
+      3.385,
+      0.952
+     ],
+     [
+      0.66,
+      3.233,
+      0.952
+     ],
+     [
+      0.71,
+      3.133,
+      0.952
+     ],
+     [
+      0.76,
+      3.056,
+      0.952
+     ],
+     [
+      0.81,
+      2.981,
+      0.952
+     ],
+     [
+      0.86,
+      2.929,
+      0.952
+     ],
+     [
+      0.91,
+      2.885,
+      0.952
+     ],
+     [
+      0.96,
+      2.86,
+      0.952
+     ]
+    ]
+   },
+   {
+    "id": "8AWauZLsGeI",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 3936,
+    "engagedViews": 1669,
+    "estimatedMinutesWatched": 841,
+    "averageViewDuration": 22,
+    "averageViewPercentage": 130.59,
+    "likes": 25,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 2,
+    "subscribersLost": 1,
+    "traffic_sources": {
+     "SHORTS": 3765,
+     "YT_SEARCH": 123,
+     "YT_CHANNEL": 26,
+     "YT_OTHER_PAGE": 15,
+     "PLAYLIST": 3,
+     "NO_LINK_OTHER": 1,
+     "SUBSCRIBER": 1,
+     "RELATED_VIDEO": 0
+    },
+    "retention": [
+     [
+      0.01,
+      1.997,
+      0.716
+     ],
+     [
+      0.06,
+      1.919,
+      0.712
+     ],
+     [
+      0.11,
+      1.788,
+      0.709
+     ],
+     [
+      0.16,
+      1.668,
+      0.706
+     ],
+     [
+      0.21,
+      1.607,
+      0.703
+     ],
+     [
+      0.26,
+      1.556,
+      0.7
+     ],
+     [
+      0.31,
+      1.49,
+      0.697
+     ],
+     [
+      0.36,
+      1.441,
+      0.694
+     ],
+     [
+      0.41,
+      1.405,
+      0.691
+     ],
+     [
+      0.46,
+      1.362,
+      0.689
+     ],
+     [
+      0.51,
+      1.327,
+      0.688
+     ],
+     [
+      0.56,
+      1.297,
+      0.688
+     ],
+     [
+      0.61,
+      1.279,
+      0.689
+     ],
+     [
+      0.66,
+      1.266,
+      0.69
+     ],
+     [
+      0.71,
+      1.21,
+      0.691
+     ],
+     [
+      0.76,
+      1.153,
+      0.691
+     ],
+     [
+      0.81,
+      1.121,
+      0.691
+     ],
+     [
+      0.86,
+      1.081,
+      0.689
+     ],
+     [
+      0.91,
+      1.043,
+      0.688
+     ],
+     [
+      0.96,
+      0.708,
+      0.686
+     ]
+    ]
+   },
+   {
+    "id": "8NDT8h81w-Q",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 1912,
+    "engagedViews": 736,
+    "estimatedMinutesWatched": 291,
+    "averageViewDuration": 18,
+    "averageViewPercentage": 118.46,
+    "likes": 15,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 1818,
+     "YT_SEARCH": 61,
+     "YT_CHANNEL": 15,
+     "YT_OTHER_PAGE": 14,
+     "SUBSCRIBER": 2,
+     "PLAYLIST": 1,
+     "NO_LINK_OTHER": 0
+    },
+    "retention": [
+     [
+      0.01,
+      1.717,
+      0.784
+     ],
+     [
+      0.06,
+      1.649,
+      0.806
+     ],
+     [
+      0.11,
+      1.546,
+      0.823
+     ],
+     [
+      0.16,
+      1.484,
+      0.83
+     ],
+     [
+      0.21,
+      1.445,
+      0.831
+     ],
+     [
+      0.26,
+      1.419,
+      0.828
+     ],
+     [
+      0.31,
+      1.357,
+      0.823
+     ],
+     [
+      0.36,
+      1.294,
+      0.819
+     ],
+     [
+      0.41,
+      1.267,
+      0.815
+     ],
+     [
+      0.46,
+      1.22,
+      0.813
+     ],
+     [
+      0.51,
+      1.185,
+      0.811
+     ],
+     [
+      0.56,
+      1.165,
+      0.811
+     ],
+     [
+      0.61,
+      1.141,
+      0.811
+     ],
+     [
+      0.66,
+      1.112,
+      0.812
+     ],
+     [
+      0.71,
+      1.091,
+      0.814
+     ],
+     [
+      0.76,
+      1.035,
+      0.817
+     ],
+     [
+      0.81,
+      0.984,
+      0.822
+     ],
+     [
+      0.86,
+      0.931,
+      0.827
+     ],
+     [
+      0.91,
+      0.858,
+      0.833
+     ],
+     [
+      0.96,
+      0.804,
+      0.838
+     ]
+    ]
+   },
+   {
+    "id": "QB83D2_vwY8",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 1752,
+    "engagedViews": 735,
+    "estimatedMinutesWatched": 153,
+    "averageViewDuration": 10,
+    "averageViewPercentage": 86.3,
+    "likes": 9,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 1,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 1346,
+     "YT_SEARCH": 295,
+     "YT_CHANNEL": 94,
+     "YT_OTHER_PAGE": 11,
+     "PLAYLIST": 2,
+     "NO_LINK_OTHER": 0
+    },
+    "retention": [
+     [
+      0.01,
+      1.401,
+      0.607
+     ],
+     [
+      0.06,
+      1.379,
+      0.575
+     ],
+     [
+      0.11,
+      1.335,
+      0.546
+     ],
+     [
+      0.16,
+      1.304,
+      0.522
+     ],
+     [
+      0.21,
+      1.261,
+      0.504
+     ],
+     [
+      0.26,
+      1.231,
+      0.49
+     ],
+     [
+      0.31,
+      1.181,
+      0.478
+     ],
+     [
+      0.36,
+      1.13,
+      0.468
+     ],
+     [
+      0.41,
+      1.048,
+      0.459
+     ],
+     [
+      0.46,
+      0.986,
+      0.453
+     ],
+     [
+      0.51,
+      0.936,
+      0.45
+     ],
+     [
+      0.56,
+      0.865,
+      0.449
+     ],
+     [
+      0.61,
+      0.811,
+      0.45
+     ],
+     [
+      0.66,
+      0.729,
+      0.453
+     ],
+     [
+      0.71,
+      0.647,
+      0.459
+     ],
+     [
+      0.76,
+      0.576,
+      0.467
+     ],
+     [
+      0.81,
+      0.531,
+      0.477
+     ],
+     [
+      0.86,
+      0.488,
+      0.489
+     ],
+     [
+      0.91,
+      0.401,
+      0.502
+     ],
+     [
+      0.96,
+      0.275,
+      0.513
+     ]
+    ]
+   },
+   {
     "id": "4cRZj_HCeh4",
-    "title": "How Fast Are You Moving Right Now? 🌍💨 #shorts",
-    "published": "2026-12-11T12:02:53+00:00",
-    "duration": "PT16S",
+    "title": null,
+    "published": null,
+    "duration": null,
     "views": 1749,
     "engagedViews": 589,
     "estimatedMinutesWatched": 185,
@@ -1048,7 +1183,7 @@
     "subscribersGained": 1,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 1606,
+     "SHORTS": 1603,
      "YT_CHANNEL": 100,
      "YT_SEARCH": 33,
      "YT_OTHER_PAGE": 5,
@@ -1160,386 +1295,261 @@
     ]
    },
    {
-    "id": "ioZ1CT3Fpd8",
-    "title": "What Would You Weigh on the Sun? ⚖️☀️ #shorts",
-    "published": "2026-12-10T12:02:10+00:00",
-    "duration": "PT16S",
-    "views": 1122,
-    "engagedViews": 390,
-    "estimatedMinutesWatched": 122,
-    "averageViewDuration": 16,
-    "averageViewPercentage": 101.75,
-    "likes": 5,
+    "id": "CxLwWDR9VWM",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 1726,
+    "engagedViews": 621,
+    "estimatedMinutesWatched": 223,
+    "averageViewDuration": 18,
+    "averageViewPercentage": 117.14,
+    "likes": 11,
     "comments": 0,
     "shares": 0,
-    "subscribersGained": 1,
+    "subscribersGained": 0,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 1031,
-     "YT_CHANNEL": 53,
-     "YT_SEARCH": 25,
-     "YT_OTHER_PAGE": 11,
-     "SOUND_PAGE": 2,
+     "SHORTS": 1614,
+     "YT_SEARCH": 86,
+     "YT_CHANNEL": 18,
+     "YT_OTHER_PAGE": 4,
+     "SUBSCRIBER": 2,
      "NO_LINK_OTHER": 0
     },
     "retention": [
      [
       0.01,
-      1.672,
+      1.845,
+      0.731
+     ],
+     [
+      0.06,
+      1.761,
+      0.733
+     ],
+     [
+      0.11,
+      1.625,
+      0.732
+     ],
+     [
+      0.16,
+      1.573,
+      0.729
+     ],
+     [
+      0.21,
+      1.508,
+      0.725
+     ],
+     [
+      0.26,
+      1.471,
+      0.719
+     ],
+     [
+      0.31,
+      1.398,
+      0.712
+     ],
+     [
+      0.36,
+      1.309,
+      0.706
+     ],
+     [
+      0.41,
+      1.272,
+      0.701
+     ],
+     [
+      0.46,
+      1.22,
+      0.696
+     ],
+     [
+      0.51,
+      1.165,
+      0.693
+     ],
+     [
+      0.56,
+      1.146,
+      0.691
+     ],
+     [
+      0.61,
+      1.115,
+      0.691
+     ],
+     [
+      0.66,
+      1.081,
       0.692
      ],
      [
-      0.06,
-      1.521,
-      0.681
-     ],
-     [
-      0.11,
-      1.4,
-      0.668
-     ],
-     [
-      0.16,
-      1.346,
-      0.655
-     ],
-     [
-      0.21,
-      1.313,
-      0.642
-     ],
-     [
-      0.26,
-      1.287,
-      0.629
-     ],
-     [
-      0.31,
-      1.238,
-      0.617
-     ],
-     [
-      0.36,
-      1.138,
-      0.606
-     ],
-     [
-      0.41,
-      1.108,
-      0.597
-     ],
-     [
-      0.46,
-      1.059,
-      0.591
-     ],
-     [
-      0.51,
-      1.005,
-      0.586
-     ],
-     [
-      0.56,
-      0.969,
-      0.583
-     ],
-     [
-      0.61,
-      0.962,
-      0.583
-     ],
-     [
-      0.66,
-      0.938,
-      0.584
-     ],
-     [
       0.71,
-      0.903,
-      0.587
+      1.068,
+      0.693
      ],
      [
       0.76,
-      0.913,
-      0.591
+      1.042,
+      0.696
      ],
      [
       0.81,
-      0.864,
-      0.596
+      1.003,
+      0.7
      ],
      [
       0.86,
-      0.826,
-      0.603
+      0.974,
+      0.703
      ],
      [
       0.91,
-      0.792,
-      0.609
+      0.934,
+      0.707
      ],
      [
       0.96,
-      0.41,
-      0.614
+      0.568,
+      0.71
      ]
     ]
    },
    {
-    "id": "fXoXOZo087A",
-    "title": "How Long to Fall Off the Tallest Cliff in the Solar System? 🧗 #shorts",
-    "published": "2026-12-09T12:02:09+00:00",
-    "duration": "PT16S",
-    "views": 1312,
-    "engagedViews": 444,
-    "estimatedMinutesWatched": 141,
+    "id": "ZSP7qhX5Cm0",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 1717,
+    "engagedViews": 612,
+    "estimatedMinutesWatched": 204,
     "averageViewDuration": 16,
-    "averageViewPercentage": 100.9,
-    "likes": 6,
+    "averageViewPercentage": 103.86,
+    "likes": 11,
     "comments": 0,
     "shares": 0,
-    "subscribersGained": 0,
-    "subscribersLost": 0,
+    "subscribersGained": 2,
+    "subscribersLost": 1,
     "traffic_sources": {
-     "SHORTS": 1233,
-     "YT_CHANNEL": 37,
-     "YT_SEARCH": 29,
-     "YT_OTHER_PAGE": 13,
+     "SHORTS": 1633,
+     "YT_SEARCH": 56,
+     "YT_CHANNEL": 25,
+     "YT_OTHER_PAGE": 2,
      "NO_LINK_OTHER": 0
     },
     "retention": [
      [
       0.01,
-      1.588,
-      0.674
+      1.66,
+      0.701
      ],
      [
       0.06,
-      1.513,
-      0.658
+      1.565,
+      0.693
      ],
      [
       0.11,
-      1.43,
-      0.642
+      1.469,
+      0.684
      ],
      [
       0.16,
-      1.396,
-      0.628
+      1.433,
+      0.674
      ],
      [
       0.21,
-      1.347,
+      1.391,
+      0.665
+     ],
+     [
+      0.26,
+      1.355,
+      0.655
+     ],
+     [
+      0.31,
+      1.279,
+      0.646
+     ],
+     [
+      0.36,
+      1.191,
+      0.638
+     ],
+     [
+      0.41,
+      1.157,
+      0.631
+     ],
+     [
+      0.46,
+      1.106,
+      0.624
+     ],
+     [
+      0.51,
+      1.064,
+      0.62
+     ],
+     [
+      0.56,
+      1.023,
+      0.616
+     ],
+     [
+      0.61,
+      1.006,
+      0.614
+     ],
+     [
+      0.66,
+      0.98,
+      0.614
+     ],
+     [
+      0.71,
+      0.928,
       0.615
      ],
      [
-      0.26,
-      1.32,
-      0.604
-     ],
-     [
-      0.31,
-      1.275,
-      0.593
-     ],
-     [
-      0.36,
-      1.212,
-      0.583
-     ],
-     [
-      0.41,
-      1.115,
-      0.574
-     ],
-     [
-      0.46,
-      1.065,
-      0.567
-     ],
-     [
-      0.51,
-      1.018,
-      0.562
-     ],
-     [
-      0.56,
-      0.971,
-      0.559
-     ],
-     [
-      0.61,
-      0.953,
-      0.559
-     ],
-     [
-      0.66,
-      0.923,
-      0.56
-     ],
-     [
-      0.71,
-      0.905,
-      0.564
-     ],
-     [
       0.76,
-      0.874,
-      0.57
+      0.861,
+      0.617
      ],
      [
       0.81,
-      0.813,
-      0.577
+      0.819,
+      0.62
      ],
      [
       0.86,
-      0.763,
-      0.586
+      0.739,
+      0.624
      ],
      [
       0.91,
-      0.687,
-      0.594
+      0.704,
+      0.629
      ],
      [
       0.96,
-      0.394,
-      0.602
-     ]
-    ]
-   },
-   {
-    "id": "jw6S6cYdAtU",
-    "title": "What If You Jumped Into Jupiter? 🪐⬇️ #shorts",
-    "published": "2026-12-08T12:02:10+00:00",
-    "duration": "PT16S",
-    "views": 1519,
-    "engagedViews": 583,
-    "estimatedMinutesWatched": 250,
-    "averageViewDuration": 22,
-    "averageViewPercentage": 141.64,
-    "likes": 12,
-    "comments": 2,
-    "shares": 1,
-    "subscribersGained": 0,
-    "subscribersLost": 0,
-    "traffic_sources": {
-     "SHORTS": 1442,
-     "YT_SEARCH": 40,
-     "YT_CHANNEL": 36,
-     "YT_OTHER_PAGE": 1,
-     "NO_LINK_OTHER": 0
-    },
-    "retention": [
-     [
-      0.01,
-      2.074,
-      0.695
-     ],
-     [
-      0.06,
-      1.966,
-      0.683
-     ],
-     [
-      0.11,
-      1.849,
-      0.674
-     ],
-     [
-      0.16,
-      1.806,
-      0.668
-     ],
-     [
-      0.21,
-      1.775,
-      0.664
-     ],
-     [
-      0.26,
-      1.753,
-      0.663
-     ],
-     [
-      0.31,
-      1.676,
-      0.662
-     ],
-     [
-      0.36,
-      1.614,
-      0.662
-     ],
-     [
-      0.41,
-      1.542,
-      0.662
-     ],
-     [
-      0.46,
-      1.491,
-      0.661
-     ],
-     [
-      0.51,
-      1.439,
-      0.661
-     ],
-     [
-      0.56,
-      1.413,
-      0.66
-     ],
-     [
-      0.61,
-      1.372,
-      0.66
-     ],
-     [
-      0.66,
-      1.336,
-      0.659
-     ],
-     [
-      0.71,
-      1.317,
-      0.658
-     ],
-     [
-      0.76,
-      1.286,
-      0.657
-     ],
-     [
-      0.81,
-      1.237,
-      0.655
-     ],
-     [
-      0.86,
-      1.209,
-      0.654
-     ],
-     [
-      0.91,
-      1.144,
-      0.652
-     ],
-     [
-      0.96,
-      0.772,
-      0.65
+      0.44,
+      0.633
      ]
     ]
    },
    {
     "id": "knHFK-cbXGw",
-    "title": "What If Earth Stopped Spinning? 🌍🛑 #shorts",
-    "published": "2026-12-07T12:03:19+00:00",
-    "duration": "PT16S",
+    "title": null,
+    "published": null,
+    "duration": null,
     "views": 1661,
     "engagedViews": 649,
     "estimatedMinutesWatched": 237,
@@ -1661,127 +1671,1517 @@
     ]
    },
    {
-    "id": "ZSP7qhX5Cm0",
-    "title": "How Long Does \"Hi\" Take to Reach Voyager 1? 📡 #shorts",
-    "published": "2026-12-06T12:01:33+00:00",
-    "duration": "PT16S",
-    "views": 1717,
-    "engagedViews": 612,
-    "estimatedMinutesWatched": 204,
-    "averageViewDuration": 16,
-    "averageViewPercentage": 103.86,
-    "likes": 11,
-    "comments": 0,
-    "shares": 0,
-    "subscribersGained": 2,
-    "subscribersLost": 1,
+    "id": "jw6S6cYdAtU",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 1519,
+    "engagedViews": 583,
+    "estimatedMinutesWatched": 250,
+    "averageViewDuration": 22,
+    "averageViewPercentage": 141.64,
+    "likes": 12,
+    "comments": 2,
+    "shares": 1,
+    "subscribersGained": 0,
+    "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 1633,
-     "YT_SEARCH": 56,
-     "YT_CHANNEL": 26,
-     "YT_OTHER_PAGE": 2,
+     "SHORTS": 1442,
+     "YT_SEARCH": 40,
+     "YT_CHANNEL": 35,
+     "YT_OTHER_PAGE": 1,
      "NO_LINK_OTHER": 0
     },
     "retention": [
      [
       0.01,
-      1.66,
-      0.701
+      2.074,
+      0.695
      ],
      [
       0.06,
-      1.565,
-      0.693
+      1.966,
+      0.683
      ],
      [
       0.11,
-      1.469,
-      0.684
-     ],
-     [
-      0.16,
-      1.433,
+      1.849,
       0.674
      ],
      [
+      0.16,
+      1.806,
+      0.668
+     ],
+     [
       0.21,
-      1.391,
-      0.665
+      1.775,
+      0.664
      ],
      [
       0.26,
-      1.355,
-      0.655
+      1.753,
+      0.663
      ],
      [
       0.31,
-      1.279,
-      0.646
+      1.676,
+      0.662
      ],
      [
       0.36,
-      1.191,
-      0.638
+      1.614,
+      0.662
      ],
      [
       0.41,
-      1.157,
-      0.631
+      1.542,
+      0.662
      ],
      [
       0.46,
-      1.106,
-      0.624
+      1.491,
+      0.661
      ],
      [
       0.51,
-      1.064,
-      0.62
+      1.439,
+      0.661
      ],
      [
       0.56,
-      1.023,
-      0.616
+      1.413,
+      0.66
      ],
      [
       0.61,
-      1.006,
-      0.614
+      1.372,
+      0.66
      ],
      [
       0.66,
-      0.98,
-      0.614
+      1.336,
+      0.659
      ],
      [
       0.71,
-      0.928,
-      0.615
+      1.317,
+      0.658
      ],
      [
       0.76,
-      0.861,
-      0.617
+      1.286,
+      0.657
      ],
      [
       0.81,
-      0.819,
-      0.62
+      1.237,
+      0.655
      ],
      [
       0.86,
-      0.739,
-      0.624
+      1.209,
+      0.654
      ],
      [
       0.91,
-      0.704,
-      0.629
+      1.144,
+      0.652
      ],
      [
       0.96,
-      0.44,
-      0.633
+      0.772,
+      0.65
+     ]
+    ]
+   },
+   {
+    "id": "fgpqwrQa4e4",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 1484,
+    "engagedViews": 586,
+    "estimatedMinutesWatched": 191,
+    "averageViewDuration": 16,
+    "averageViewPercentage": 108.80000000000001,
+    "likes": 17,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 2,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 1416,
+     "YT_SEARCH": 33,
+     "YT_CHANNEL": 16,
+     "PLAYLIST": 10,
+     "SUBSCRIBER": 5,
+     "YT_OTHER_PAGE": 3,
+     "NO_LINK_OTHER": 0
+    },
+    "retention": [
+     [
+      0.01,
+      1.692,
+      0.773
+     ],
+     [
+      0.06,
+      1.646,
+      0.791
+     ],
+     [
+      0.11,
+      1.539,
+      0.803
+     ],
+     [
+      0.16,
+      1.485,
+      0.807
+     ],
+     [
+      0.21,
+      1.407,
+      0.804
+     ],
+     [
+      0.26,
+      1.358,
+      0.798
+     ],
+     [
+      0.31,
+      1.296,
+      0.79
+     ],
+     [
+      0.36,
+      1.206,
+      0.782
+     ],
+     [
+      0.41,
+      1.144,
+      0.775
+     ],
+     [
+      0.46,
+      1.079,
+      0.769
+     ],
+     [
+      0.51,
+      1.038,
+      0.764
+     ],
+     [
+      0.56,
+      1.005,
+      0.762
+     ],
+     [
+      0.61,
+      0.957,
+      0.762
+     ],
+     [
+      0.66,
+      0.921,
+      0.765
+     ],
+     [
+      0.71,
+      0.894,
+      0.77
+     ],
+     [
+      0.76,
+      0.866,
+      0.779
+     ],
+     [
+      0.81,
+      0.851,
+      0.789
+     ],
+     [
+      0.86,
+      0.827,
+      0.801
+     ],
+     [
+      0.91,
+      0.774,
+      0.813
+     ],
+     [
+      0.96,
+      0.748,
+      0.824
+     ]
+    ]
+   },
+   {
+    "id": "XFkMA0uZIIU",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 1384,
+    "engagedViews": 451,
+    "estimatedMinutesWatched": 128,
+    "averageViewDuration": 14,
+    "averageViewPercentage": 90.48,
+    "likes": 14,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 1,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 1339,
+     "YT_CHANNEL": 19,
+     "YT_SEARCH": 15,
+     "YT_OTHER_PAGE": 6,
+     "NO_LINK_OTHER": 3,
+     "PLAYLIST": 1
+    },
+    "retention": [
+     [
+      0.01,
+      1.503,
+      0.676
+     ],
+     [
+      0.06,
+      1.441,
+      0.665
+     ],
+     [
+      0.11,
+      1.348,
+      0.653
+     ],
+     [
+      0.16,
+      1.304,
+      0.64
+     ],
+     [
+      0.21,
+      1.275,
+      0.626
+     ],
+     [
+      0.26,
+      1.253,
+      0.613
+     ],
+     [
+      0.31,
+      1.208,
+      0.6
+     ],
+     [
+      0.36,
+      1.144,
+      0.589
+     ],
+     [
+      0.41,
+      1.049,
+      0.578
+     ],
+     [
+      0.46,
+      0.996,
+      0.57
+     ],
+     [
+      0.51,
+      0.913,
+      0.563
+     ],
+     [
+      0.56,
+      0.829,
+      0.558
+     ],
+     [
+      0.61,
+      0.789,
+      0.556
+     ],
+     [
+      0.66,
+      0.725,
+      0.557
+     ],
+     [
+      0.71,
+      0.67,
+      0.56
+     ],
+     [
+      0.76,
+      0.636,
+      0.567
+     ],
+     [
+      0.81,
+      0.614,
+      0.577
+     ],
+     [
+      0.86,
+      0.592,
+      0.59
+     ],
+     [
+      0.91,
+      0.559,
+      0.604
+     ],
+     [
+      0.96,
+      0.481,
+      0.616
+     ]
+    ]
+   },
+   {
+    "id": "mfjSOCweadY",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 1319,
+    "engagedViews": 430,
+    "estimatedMinutesWatched": 144,
+    "averageViewDuration": 16,
+    "averageViewPercentage": 102.38000000000001,
+    "likes": 12,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 1,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 1265,
+     "YT_SEARCH": 34,
+     "YT_CHANNEL": 14,
+     "YT_OTHER_PAGE": 4,
+     "NOTIFICATION": 1,
+     "NO_LINK_OTHER": 0
+    },
+    "retention": [
+     [
+      0.01,
+      1.639,
+      0.695
+     ],
+     [
+      0.06,
+      1.553,
+      0.686
+     ],
+     [
+      0.11,
+      1.421,
+      0.674
+     ],
+     [
+      0.16,
+      1.358,
+      0.66
+     ],
+     [
+      0.21,
+      1.305,
+      0.645
+     ],
+     [
+      0.26,
+      1.263,
+      0.629
+     ],
+     [
+      0.31,
+      1.191,
+      0.614
+     ],
+     [
+      0.36,
+      1.137,
+      0.601
+     ],
+     [
+      0.41,
+      1.107,
+      0.589
+     ],
+     [
+      0.46,
+      1.088,
+      0.58
+     ],
+     [
+      0.51,
+      1.065,
+      0.574
+     ],
+     [
+      0.56,
+      1.046,
+      0.57
+     ],
+     [
+      0.61,
+      1.026,
+      0.568
+     ],
+     [
+      0.66,
+      1.007,
+      0.567
+     ],
+     [
+      0.71,
+      0.984,
+      0.569
+     ],
+     [
+      0.76,
+      0.933,
+      0.573
+     ],
+     [
+      0.81,
+      0.833,
+      0.579
+     ],
+     [
+      0.86,
+      0.77,
+      0.587
+     ],
+     [
+      0.91,
+      0.709,
+      0.595
+     ],
+     [
+      0.96,
+      0.437,
+      0.603
+     ]
+    ]
+   },
+   {
+    "id": "fXoXOZo087A",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 1312,
+    "engagedViews": 444,
+    "estimatedMinutesWatched": 141,
+    "averageViewDuration": 16,
+    "averageViewPercentage": 100.9,
+    "likes": 6,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 1233,
+     "YT_CHANNEL": 36,
+     "YT_SEARCH": 29,
+     "YT_OTHER_PAGE": 13,
+     "NO_LINK_OTHER": 0
+    },
+    "retention": [
+     [
+      0.01,
+      1.588,
+      0.674
+     ],
+     [
+      0.06,
+      1.513,
+      0.658
+     ],
+     [
+      0.11,
+      1.43,
+      0.642
+     ],
+     [
+      0.16,
+      1.396,
+      0.628
+     ],
+     [
+      0.21,
+      1.347,
+      0.615
+     ],
+     [
+      0.26,
+      1.32,
+      0.604
+     ],
+     [
+      0.31,
+      1.275,
+      0.593
+     ],
+     [
+      0.36,
+      1.212,
+      0.583
+     ],
+     [
+      0.41,
+      1.115,
+      0.574
+     ],
+     [
+      0.46,
+      1.065,
+      0.567
+     ],
+     [
+      0.51,
+      1.018,
+      0.562
+     ],
+     [
+      0.56,
+      0.971,
+      0.559
+     ],
+     [
+      0.61,
+      0.953,
+      0.559
+     ],
+     [
+      0.66,
+      0.923,
+      0.56
+     ],
+     [
+      0.71,
+      0.905,
+      0.564
+     ],
+     [
+      0.76,
+      0.874,
+      0.57
+     ],
+     [
+      0.81,
+      0.813,
+      0.577
+     ],
+     [
+      0.86,
+      0.763,
+      0.586
+     ],
+     [
+      0.91,
+      0.687,
+      0.594
+     ],
+     [
+      0.96,
+      0.394,
+      0.602
+     ]
+    ]
+   },
+   {
+    "id": "s0VuBw6n2uk",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 1243,
+    "engagedViews": 547,
+    "estimatedMinutesWatched": 187,
+    "averageViewDuration": 18,
+    "averageViewPercentage": 84.31,
+    "likes": 11,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 2,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 1176,
+     "YT_SEARCH": 40,
+     "YT_CHANNEL": 17,
+     "YT_OTHER_PAGE": 4,
+     "EXT_URL": 2,
+     "NO_LINK_OTHER": 1,
+     "PLAYLIST": 1
+    },
+    "retention": [
+     [
+      0.01,
+      1.421,
+      0.638
+     ],
+     [
+      0.06,
+      1.298,
+      0.577
+     ],
+     [
+      0.11,
+      1.212,
+      0.533
+     ],
+     [
+      0.16,
+      1.183,
+      0.503
+     ],
+     [
+      0.21,
+      1.121,
+      0.482
+     ],
+     [
+      0.26,
+      1.031,
+      0.471
+     ],
+     [
+      0.31,
+      0.969,
+      0.468
+     ],
+     [
+      0.36,
+      0.907,
+      0.475
+     ],
+     [
+      0.41,
+      0.875,
+      0.493
+     ],
+     [
+      0.46,
+      0.843,
+      0.521
+     ],
+     [
+      0.51,
+      0.802,
+      0.555
+     ],
+     [
+      0.56,
+      0.756,
+      0.588
+     ],
+     [
+      0.61,
+      0.72,
+      0.615
+     ],
+     [
+      0.66,
+      0.709,
+      0.636
+     ],
+     [
+      0.71,
+      0.674,
+      0.654
+     ],
+     [
+      0.76,
+      0.639,
+      0.67
+     ],
+     [
+      0.81,
+      0.626,
+      0.687
+     ],
+     [
+      0.86,
+      0.615,
+      0.708
+     ],
+     [
+      0.91,
+      0.573,
+      0.737
+     ],
+     [
+      0.96,
+      0.515,
+      0.771
+     ]
+    ]
+   },
+   {
+    "id": "OO5dW_3yuQ4",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 1153,
+    "engagedViews": 371,
+    "estimatedMinutesWatched": 126,
+    "averageViewDuration": 17,
+    "averageViewPercentage": 108.7,
+    "likes": 10,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 0,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 1085,
+     "YT_SEARCH": 33,
+     "YT_CHANNEL": 18,
+     "YT_OTHER_PAGE": 9,
+     "NOTIFICATION": 3,
+     "NO_LINK_OTHER": 2
+    },
+    "retention": [
+     [
+      0.01,
+      1.596,
+      0.746
+     ],
+     [
+      0.06,
+      1.545,
+      0.759
+     ],
+     [
+      0.11,
+      1.434,
+      0.766
+     ],
+     [
+      0.16,
+      1.387,
+      0.766
+     ],
+     [
+      0.21,
+      1.36,
+      0.761
+     ],
+     [
+      0.26,
+      1.317,
+      0.753
+     ],
+     [
+      0.31,
+      1.263,
+      0.744
+     ],
+     [
+      0.36,
+      1.203,
+      0.736
+     ],
+     [
+      0.41,
+      1.152,
+      0.729
+     ],
+     [
+      0.46,
+      1.108,
+      0.723
+     ],
+     [
+      0.51,
+      1.095,
+      0.719
+     ],
+     [
+      0.56,
+      1.079,
+      0.716
+     ],
+     [
+      0.61,
+      1.076,
+      0.714
+     ],
+     [
+      0.66,
+      1.046,
+      0.713
+     ],
+     [
+      0.71,
+      1,
+      0.714
+     ],
+     [
+      0.76,
+      0.968,
+      0.717
+     ],
+     [
+      0.81,
+      0.881,
+      0.722
+     ],
+     [
+      0.86,
+      0.783,
+      0.728
+     ],
+     [
+      0.91,
+      0.686,
+      0.736
+     ],
+     [
+      0.96,
+      0.645,
+      0.743
+     ]
+    ]
+   },
+   {
+    "id": "ioZ1CT3Fpd8",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 1122,
+    "engagedViews": 390,
+    "estimatedMinutesWatched": 122,
+    "averageViewDuration": 16,
+    "averageViewPercentage": 101.75,
+    "likes": 5,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 1,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 1030,
+     "YT_CHANNEL": 52,
+     "YT_SEARCH": 25,
+     "YT_OTHER_PAGE": 11,
+     "SOUND_PAGE": 2,
+     "NO_LINK_OTHER": 0
+    },
+    "retention": [
+     [
+      0.01,
+      1.672,
+      0.692
+     ],
+     [
+      0.06,
+      1.521,
+      0.681
+     ],
+     [
+      0.11,
+      1.4,
+      0.668
+     ],
+     [
+      0.16,
+      1.346,
+      0.655
+     ],
+     [
+      0.21,
+      1.313,
+      0.642
+     ],
+     [
+      0.26,
+      1.287,
+      0.629
+     ],
+     [
+      0.31,
+      1.238,
+      0.617
+     ],
+     [
+      0.36,
+      1.138,
+      0.606
+     ],
+     [
+      0.41,
+      1.108,
+      0.597
+     ],
+     [
+      0.46,
+      1.059,
+      0.591
+     ],
+     [
+      0.51,
+      1.005,
+      0.586
+     ],
+     [
+      0.56,
+      0.969,
+      0.583
+     ],
+     [
+      0.61,
+      0.962,
+      0.583
+     ],
+     [
+      0.66,
+      0.938,
+      0.584
+     ],
+     [
+      0.71,
+      0.903,
+      0.587
+     ],
+     [
+      0.76,
+      0.913,
+      0.591
+     ],
+     [
+      0.81,
+      0.864,
+      0.596
+     ],
+     [
+      0.86,
+      0.826,
+      0.603
+     ],
+     [
+      0.91,
+      0.792,
+      0.609
+     ],
+     [
+      0.96,
+      0.41,
+      0.614
+     ]
+    ]
+   },
+   {
+    "id": "4qd3Bao6kdg",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 528,
+    "engagedViews": 137,
+    "estimatedMinutesWatched": 48,
+    "averageViewDuration": 17,
+    "averageViewPercentage": 87.31,
+    "likes": 8,
+    "comments": 1,
+    "shares": 1,
+    "subscribersGained": 1,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 463,
+     "YT_SEARCH": 29,
+     "YT_CHANNEL": 27,
+     "YT_OTHER_PAGE": 4,
+     "NO_LINK_OTHER": 1,
+     "SUBSCRIBER": 1,
+     "EXT_URL": 1
+    },
+    "retention": [
+     [
+      0.01,
+      1.427,
+      0.635
+     ],
+     [
+      0.06,
+      1.375,
+      0.575
+     ],
+     [
+      0.11,
+      1.331,
+      0.544
+     ],
+     [
+      0.16,
+      1.302,
+      0.533
+     ],
+     [
+      0.21,
+      1.294,
+      0.528
+     ],
+     [
+      0.26,
+      1.162,
+      0.526
+     ],
+     [
+      0.31,
+      1.052,
+      0.525
+     ],
+     [
+      0.36,
+      0.971,
+      0.529
+     ],
+     [
+      0.41,
+      0.956,
+      0.54
+     ],
+     [
+      0.46,
+      0.86,
+      0.561
+     ],
+     [
+      0.51,
+      0.809,
+      0.593
+     ],
+     [
+      0.56,
+      0.772,
+      0.629
+     ],
+     [
+      0.61,
+      0.75,
+      0.663
+     ],
+     [
+      0.66,
+      0.735,
+      0.691
+     ],
+     [
+      0.71,
+      0.721,
+      0.712
+     ],
+     [
+      0.76,
+      0.684,
+      0.729
+     ],
+     [
+      0.81,
+      0.647,
+      0.744
+     ],
+     [
+      0.86,
+      0.61,
+      0.763
+     ],
+     [
+      0.91,
+      0.551,
+      0.788
+     ],
+     [
+      0.96,
+      0.507,
+      0.814
+     ]
+    ]
+   },
+   {
+    "id": "PRqwWXTHMHA",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 454,
+    "engagedViews": 142,
+    "estimatedMinutesWatched": 36,
+    "averageViewDuration": 12,
+    "averageViewPercentage": 89.87,
+    "likes": 7,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 426,
+     "YT_CHANNEL": 15,
+     "YT_SEARCH": 11,
+     "PLAYLIST": 1,
+     "NO_LINK_OTHER": 0
+    },
+    "retention": [
+     [
+      0.01,
+      1.454,
+      0.669
+     ],
+     [
+      0.06,
+      1.376,
+      0.661
+     ],
+     [
+      0.11,
+      1.277,
+      0.648
+     ],
+     [
+      0.16,
+      1.234,
+      0.631
+     ],
+     [
+      0.21,
+      1.199,
+      0.613
+     ],
+     [
+      0.26,
+      1.156,
+      0.595
+     ],
+     [
+      0.31,
+      1.135,
+      0.579
+     ],
+     [
+      0.36,
+      1.05,
+      0.565
+     ],
+     [
+      0.41,
+      0.979,
+      0.554
+     ],
+     [
+      0.46,
+      0.915,
+      0.547
+     ],
+     [
+      0.51,
+      0.879,
+      0.542
+     ],
+     [
+      0.56,
+      0.816,
+      0.54
+     ],
+     [
+      0.61,
+      0.808,
+      0.542
+     ],
+     [
+      0.66,
+      0.794,
+      0.546
+     ],
+     [
+      0.71,
+      0.716,
+      0.555
+     ],
+     [
+      0.76,
+      0.652,
+      0.567
+     ],
+     [
+      0.81,
+      0.617,
+      0.584
+     ],
+     [
+      0.86,
+      0.589,
+      0.603
+     ],
+     [
+      0.91,
+      0.56,
+      0.623
+     ],
+     [
+      0.96,
+      0.532,
+      0.641
+     ]
+    ]
+   },
+   {
+    "id": "UsSbPy1HKRM",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 444,
+    "engagedViews": 126,
+    "estimatedMinutesWatched": 43,
+    "averageViewDuration": 17,
+    "averageViewPercentage": 109.4,
+    "likes": 5,
+    "comments": 1,
+    "shares": 0,
+    "subscribersGained": 0,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 407,
+     "YT_CHANNEL": 18,
+     "YT_SEARCH": 12,
+     "NO_LINK_OTHER": 1,
+     "YT_OTHER_PAGE": 1,
+     "PLAYLIST": 1,
+     "NOTIFICATION": 1
+    },
+    "retention": [
+     [
+      0.01,
+      1.616,
+      0.696
+     ],
+     [
+      0.06,
+      1.56,
+      0.686
+     ],
+     [
+      0.11,
+      1.496,
+      0.677
+     ],
+     [
+      0.16,
+      1.464,
+      0.67
+     ],
+     [
+      0.21,
+      1.44,
+      0.666
+     ],
+     [
+      0.26,
+      1.416,
+      0.662
+     ],
+     [
+      0.31,
+      1.376,
+      0.66
+     ],
+     [
+      0.36,
+      1.304,
+      0.659
+     ],
+     [
+      0.41,
+      1.248,
+      0.658
+     ],
+     [
+      0.46,
+      1.192,
+      0.659
+     ],
+     [
+      0.51,
+      1.128,
+      0.66
+     ],
+     [
+      0.56,
+      1.064,
+      0.662
+     ],
+     [
+      0.61,
+      0.984,
+      0.665
+     ],
+     [
+      0.66,
+      0.928,
+      0.668
+     ],
+     [
+      0.71,
+      0.88,
+      0.673
+     ],
+     [
+      0.76,
+      0.832,
+      0.677
+     ],
+     [
+      0.81,
+      0.784,
+      0.682
+     ],
+     [
+      0.86,
+      0.744,
+      0.685
+     ],
+     [
+      0.91,
+      0.712,
+      0.687
+     ],
+     [
+      0.96,
+      0.672,
+      0.688
+     ]
+    ]
+   },
+   {
+    "id": "12srVzsUfqs",
+    "title": null,
+    "published": null,
+    "duration": null,
+    "views": 107,
+    "engagedViews": 50,
+    "estimatedMinutesWatched": 16,
+    "averageViewDuration": 17,
+    "averageViewPercentage": 79.24,
+    "likes": 4,
+    "comments": 1,
+    "shares": 1,
+    "subscribersGained": 1,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "YT_SEARCH": 59,
+     "YT_CHANNEL": 23,
+     "SHORTS": 17,
+     "NO_LINK_OTHER": 2,
+     "SUBSCRIBER": 1,
+     "YT_OTHER_PAGE": 1,
+     "NOTIFICATION": 1,
+     "SOUND_PAGE": 1
+    },
+    "retention": [
+     [
+      0.01,
+      1.375,
+      0.608
+     ],
+     [
+      0.06,
+      1.25,
+      0.53
+     ],
+     [
+      0.11,
+      1.208,
+      0.488
+     ],
+     [
+      0.16,
+      1.188,
+      0.471
+     ],
+     [
+      0.21,
+      1.125,
+      0.462
+     ],
+     [
+      0.26,
+      1.021,
+      0.456
+     ],
+     [
+      0.31,
+      0.979,
+      0.456
+     ],
+     [
+      0.36,
+      0.896,
+      0.46
+     ],
+     [
+      0.41,
+      0.854,
+      0.468
+     ],
+     [
+      0.46,
+      0.833,
+      0.481
+     ],
+     [
+      0.51,
+      0.729,
+      0.502
+     ],
+     [
+      0.56,
+      0.688,
+      0.533
+     ],
+     [
+      0.61,
+      0.708,
+      0.575
+     ],
+     [
+      0.66,
+      0.625,
+      0.621
+     ],
+     [
+      0.71,
+      0.604,
+      0.661
+     ],
+     [
+      0.76,
+      0.542,
+      0.694
+     ],
+     [
+      0.81,
+      0.521,
+      0.721
+     ],
+     [
+      0.86,
+      0.479,
+      0.746
+     ],
+     [
+      0.91,
+      0.438,
+      0.767
+     ],
+     [
+      0.96,
+      0.438,
+      0.782
      ]
     ]
    }
@@ -1998,12 +3398,12 @@
     "media_product_type": "REELS",
     "permalink": "https://www.instagram.com/reel/DhOxNVWJzu9/",
     "caption": "Bet your friend can't make Saturn float 👀🪐",
-    "views": 0,
-    "reach": 0,
+    "views": 143,
+    "reach": 114,
     "saved": 0,
     "shares": 0,
     "total_interactions": 1,
-    "ig_reels_avg_watch_time": 0
+    "ig_reels_avg_watch_time": 3591
    },
    {
     "id": "18245282344316220",
