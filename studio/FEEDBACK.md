@@ -31,3 +31,5 @@
   · Muse D3 검토 때 인스타 버전도 첨부해서 "3초 건너뛰기" 관점으로 따로 채점받는다
   · Drive 로 넘길 때 manifest 에 "ig_scene": "<scene>_ig", "ig_frames": <프레임 수> 를 추가한다(게시 작업이 두 개를 따로 렌더함)
 - [2026-12-19] pause_pump(12/21 Earth = Jupiter): 공유 문구에 'send' 대신 'share'를 쓰라는 지시 → 화면 배너 'SHARE THIS WITH A FRIEND / WHO'D OVERINFLATE EARTH', 성공 카드 'SHARE THIS WITH A FRIEND · BET THEY MISS', 인스타 상단 줄 'SHARE THIS WITH A FRIEND WHO CAN'T', 캡션·설명 'Share this with a friend who'd …', 댓글 봇 답글 'Now share this with a friend'로 교체(글자 폭은 fit_size로 맞춤)
+- [2026-12-22] pause_tilt(12/24 Earth Tilts 23°): 위쪽 기울기 비교 줄이 Cosmo를 가림 → 비교 줄을 y340~470으로 줄여 올리고, 달·Cosmo를 아래(y≈850)로 내림. 성공 프레임 점프 높이도 비교 줄 아래로 제한
+- [2026-12-22] pause_tilt: 주제가 한눈에 안 읽힘. '소행성이 기울기를 바꿈'과 '윈치로 당김'이 확실히 보여야 함 → 라운드 시작 0~0.3초에 소행성이 지구를 들이받는 충돌(점선 진입 경로·섬광·분화구·크게 튕겨 나가는 소행성·BONK! 팝·쿵 소리, 인스타판도 0프레임부터), 23° 목표선에 'NORMAL 23°' 라벨, 달 위에 큰 윈치(다리·드럼·감기는 밧줄·Cosmo가 돌리는 빨간 손잡이 크랭크) + 밧줄 위에 윈치 쪽으로 흘러가는 당김 화살표, 부제가 'AN ASTEROID KNOCKED EARTH OVER!' → 'COSMO WINCHES IT BACK TO 23°'로 바뀜. 규칙: 원인(사건)과 캐릭터의 행동(장치)은 텍스트 없이 그림만으로도 첫 1초 안에 읽혀야 한다

@@ -171,6 +171,47 @@ def compose(text, video_title, cid):
             return pick(["YOU GOT COSMO HOME! 🏆🌕 Now send this to a friend and bet they miss 😏", "Perfect stack! Cosmo is proud of you 🐱"], cid)
         if '?' not in t:
             return pick(["How many Moons off were you? 👀 Drop it below!", "Hint: home is just ONE frame 😼 Good luck!"], cid)
+    if 'earth tilts 23' in vt:                              # 1 frame = 1° of tilt = 33 ms; perfect = 23°
+        early = re.search(r'\b(early|too soon|still tilted|knocked)\b', t)
+        late = re.search(r'\b(late|melt|melted|summer|wrong way|flipped)\b', t)
+        do = re.search(r'(\d{1,3})\s*(?:°|º|deg(?:rees?)?)?\s*(?:off|early|late)\b', t)
+        ms = re.search(r'(\d{1,4})\s*ms\b', t)
+        dr = re.search(r'(\d{1,3})\s*(?:°|º|deg(?:rees?)?)', t)
+        d = None
+        if do:
+            d = int(do.group(1))
+        elif ms:
+            d = int(round(int(ms.group(1)) * 30 / 1000))
+        elif dr:                                             # they typed the tilt on the display ("26°")
+            v = int(dr.group(1))
+            if 24 <= v <= 75 and not late:
+                d = v - 23; early = True
+            elif v <= 23:
+                d = 23 - v; late = late or v < 23
+        if d is not None:
+            if d == 0:
+                return pick(["WINTER SAVED! 🎄🏆 Perfect 23°. Now share this with a friend and bet they miss 😏",
+                             "0° off · 0 ms — the snowman thanks you ⛄🏆"], cid)
+            if d == 1:
+                return pick(["1° off — SO close! ❄️ One click of the winch from a perfect Christmas", "Only 1° off (33 ms) 😱 Run it back?"], cid)
+            if late and d >= 6:
+                return pick(["{d}° too far... Christmas melted 🫠 Share this with a friend who'd do worse 😏",
+                             "{d}° late — summer Christmas! The snowman is a puddle now ⛄💧"], cid).format(d=d)
+            if early and d >= 6:
+                return pick(["{d}° early — Earth is still knocked over 🌍 Keep winching 👇", "{d}° off! Cosmo needs a few more clicks 🐱"], cid).format(d=d)
+            if late:
+                return pick(["{d}° late — the snow is starting to drip 💧 Run it back?", "{d}° off, winter is wobbling 🎄 One more try!"], cid).format(d=d)
+            if early:
+                return pick(["{d}° early — Christmas is wobbling 🎄 Lock it a little later!", "{d}° early! So close to WINTER SAVED ❄️"], cid).format(d=d)
+            return pick(["{d}° off — so close to WINTER SAVED ❄️ Run it back?", "{d}° off 👀 Can you hit 0?"], cid).format(d=d)
+        if re.search(r'\b(lag|laggy|phone)\b|🐢', t):
+            return pick(["The lag cranked one click too many 😂", "Blame the phone, not the reflexes 😼📱 One more try!"], cid)
+        if re.search(r'snowman|puddle|melt|summer|⛄|🫠', t):
+            return pick(["RIP snowman ⛄💧 Run it back and save him!", "Summer Christmas is not okay 🫠 Try again!"], cid)
+        if re.search(r'did it|got it|saved|perfect|first try|1st try|🏆|🎉', t):
+            return pick(["WINTER SAVED! 🎄🏆 Cosmo is proud of you 🐱", "Perfect tilt! Now share this with a friend and bet they miss 😏🏆"], cid)
+        if '?' not in t:
+            return pick(["How many degrees off were you? 👀 Drop it below!", "Hint: 23° is just ONE frame 😼 Good luck!"], cid)
     if 'outpause light' in vt:                               # 1 frame = 10,000 km of light = 33 ms; hit = flight time 1.27 s
         early = re.search(r'\b(early|too soon|dark|short)\b', t)
         late = re.search(r'\b(late|melt|melted|melts|cheese|fondue)\b', t)
