@@ -171,6 +171,52 @@ def compose(text, video_title, cid):
             return pick(["YOU GOT COSMO HOME! 🏆🌕 Now send this to a friend and bet they miss 😏", "Perfect stack! Cosmo is proud of you 🐱"], cid)
         if '?' not in t:
             return pick(["How many Moons off were you? 👀 Drop it below!", "Hint: home is just ONE frame 😼 Good luck!"], cid)
+    if 'snowball = moon' in vt or 'snowball=moon' in vt:   # 1 frame = 25 km of snowball radius = 33 ms; perfect = 1,737 km
+        early = re.search(r'\b(early|too soon|small|tiny)\b', t)
+        late = re.search(r'\b(late|too big|huge|moon gone|swallow(?:ed)?|ate)\b', t)
+        do = re.search(r'(\d{1,3})\s*(?:frames?\s*)?off\b', t)
+        ms = re.search(r'(\d{1,4})\s*ms\b', t)
+        km = re.search(r'(\d{1,2},\d{3}|\d{2,5})\s*km\b', t)
+        d = None
+        if do:
+            d = int(do.group(1))
+        elif ms:
+            d = int(round(int(ms.group(1)) * 30 / 1000))
+        elif km:
+            v = int(km.group(1).replace(',', ''))
+            if v >= 437 and (v - 437) % 25 == 0 and not re.search(r'km\s*off', t):   # they typed the radius on the display
+                d = abs(v - 1737) // 25
+                if v < 1737:
+                    early = early or True
+                elif v > 1737:
+                    late = late or True
+            elif v % 25 == 0:
+                d = v // 25
+        if d is not None:
+            k = f'{d * 25:,}'
+            if d == 0:
+                return pick(["MOON-SIZED! ⛄🏆 Perfect 1,737 km. Now share this with a friend and bet they miss 😏",
+                             "0 off · 0 ms — the snowman thanks you ⛄🏆"], cid)
+            if d <= 3 and late:
+                return pick(["{d} off ({k} km) — so close! 🌕 Just a bit bigger than the Moon", "Only {d} off, slightly too big 👀 Run it back?"], cid).format(d=d, k=k)
+            if d <= 3 and early:
+                return pick(["{d} off ({k} km) — so close! ❄️ Almost Moon-sized", "Only {d} off, one more roll 👀 Run it back?"], cid).format(d=d, k=k)
+            if d <= 3:
+                return pick(["{d} off — SO close to MOON-SIZED ❄️ Run it back?", "Only {d} off ({k} km) 😱 One more try?"], cid).format(d=d, k=k)
+            if late:
+                return pick(["MOON GONE! 🫠 {d} off. Share this with a friend who'd do worse 😏",
+                             "{d} off — the snowball ate the Moon 🌕💨 Cosmo is still spinning 🐱"], cid).format(d=d)
+            if early:
+                return pick(["{d} off — still just a snowball ⛄ Keep rolling!", "{d} off early! Cosmo needs a few more pushes 🐱"], cid).format(d=d)
+            return pick(["{d} off ({k} km) 👀 Can you hit 0?", "{d} off — so close to MOON-SIZED ❄️ Run it back?"], cid).format(d=d, k=k)
+        if re.search(r'\b(lag|laggy|phone)\b|🐢', t):
+            return pick(["The lag rolled one frame too many 😂", "Blame the phone, not the reflexes 😼📱 One more try!"], cid)
+        if re.search(r'wheee|spinning|dizzy|poor cosmo', t):
+            return pick(["Cosmo is still spinning 😵‍💫 Save him: hit 0 off!", "WHEEE 🐱❄️ Run it back and stop it at the Moon!"], cid)
+        if re.search(r'did it|got it|perfect|first try|1st try|🏆|🎉', t):
+            return pick(["MOON-SIZED! ⛄🏆 Cosmo is proud of you 🐱", "Perfect snowball! Now share this with a friend and bet they miss 😏🏆"], cid)
+        if '?' not in t:
+            return pick(["How many off were you? 👀 Drop it below!", "Hint: Moon-sized is just ONE frame 😼 Good luck!"], cid)
     if 'earth tilts 23' in vt:                              # 1 frame = 1° of tilt = 33 ms; perfect = 23°
         early = re.search(r'\b(early|too soon|still tilted|knocked)\b', t)
         late = re.search(r'\b(late|melt|melted|summer|wrong way|flipped)\b', t)
