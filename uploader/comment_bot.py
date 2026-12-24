@@ -111,6 +111,17 @@ SKIP = re.compile(r'(https?://|www\.|t\.me/|whatsapp|telegram|sub4sub|check my c
 def compose(text, video_title, cid):
     t = text.lower().replace('milliseconds', 'ms').replace('millisecond', 'ms')
     vt = video_title.lower()
+    if 'slicing the earth' in vt:
+        q = t.replace(',', '')
+        for k, r in ((r'\b1 ?m\b|\b1000000\b|million', ["1,000,000! You came for the dust 😼🔪", "The hourglass moment ⏳🌍 Cosmo approves"]),
+                     (r'\b10 ?k\b|\b10000\b', ["10K! That floating core though 🔥", "10,000 is the pretty one 😳 Good taste"]),
+                     (r'\b1 ?k\b|\b1000\b|thousand', ["1,000! Peak crunch 🔪🌍", "Cube gang 🧊 Cosmo respects it"]),
+                     (r'\b100\b', ["100! Chunky is a valid choice 😼", "Lava chunks 🔥 Solid pick"]),
+                     (r'\b10\b', ["10! Those slices landed so clean 🍉", "Planet sushi 🍣🌍 Excellent choice"]),
+                     (r'\b1\b|\bone cut\b', ["One clean cut. A classic 🔪", "Patience! 1 cut is all style 😼"]),
+                     (r'black ?hole', ["That's what one cut too many gets you 🕳️😅", "Gravity said enough 🕳️"])):
+            if len(q) < 60 and re.search(k, q):
+                return pick(r, cid)
     if "what's inside earth" in vt:
         for k, r in (('inner core', ["All the way down! 🔥 5,400°C, bring sunscreen 😼", "Inner core?! Cosmo respects that 🏆"]),
                      ('outer core', ["Swimming in liquid iron, bold choice 🌊🔥", "Outer core! One layer from the bottom 😳"]),

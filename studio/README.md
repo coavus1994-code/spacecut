@@ -43,6 +43,7 @@ python studio/make.py moonfall                      # 최종: 오디오 + 영상
 | `scenes/walk.py` | walk2의 기반(타임라인·도로·천체). 단독 사용하지 않음 |
 | `scenes/walk2_audio.py` | walk2 전용 사운드 |
 | `earth_v4/` | What's Inside Earth? (12/27). 자체 C 레이마처(er.c) 360×640 → 3배 확대 3D 픽셀아트. `prep.py`로 텍스처 준비, `build.sh`로 전체 렌더, `ig.py`가 인스타 9.5초판 |
+| `slice_earth/` | 1 Cut vs 1,000,000 Cuts (12/28 YT·IG 동일 37.4초). Blender Cycles 3D. `beats.py` 가속 칼질 박자 → `simr2.py`(10컷 물리) → `scene.py`+`anim.py`+`anim2.py` 연출 → `pcsup.py`/`pcworker.py`로 PC GPU 렌더(멈추면 자동 재시작) → `tl.py`+`comp2.py` 자막·보정, `audio2.py` 소리, `build2.sh` 조립. 텍스처·조각 데이터는 저장소에 없음 |
 
 ## 새 영상 만들기
 
