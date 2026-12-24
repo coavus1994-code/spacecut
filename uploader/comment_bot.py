@@ -111,6 +111,13 @@ SKIP = re.compile(r'(https?://|www\.|t\.me/|whatsapp|telegram|sub4sub|check my c
 def compose(text, video_title, cid):
     t = text.lower().replace('milliseconds', 'ms').replace('millisecond', 'ms')
     vt = video_title.lower()
+    if "what's inside earth" in vt:
+        for k, r in (('inner core', ["All the way down! 🔥 5,400°C, bring sunscreen 😼", "Inner core?! Cosmo respects that 🏆"]),
+                     ('outer core', ["Swimming in liquid iron, bold choice 🌊🔥", "Outer core! One layer from the bottom 😳"]),
+                     ('mantle', ["Mantle! Solid rock that flows, you'd sink slowly 🫠", "2,900 km of hot rock. See you in a while 😅"]),
+                     ('crust', ["Crust is already deeper than anyone ever drilled 👀", "Smart. Cosmo would've stayed home too 🐱"])):
+            if k in t:
+                return pick(r, cid)
     if 'black hole' in vt and '0 m' in vt:
         if re.search(r'\b(lag|laggy|phone|🐢)', t):
             return pick(["The lag crossed the event horizon 😏", "Houston, we have a lag problem 📱"], cid)

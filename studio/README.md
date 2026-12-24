@@ -41,6 +41,7 @@ python studio/make.py moonfall                      # 최종: 오디오 + 영상
 | `scenes/walk2.py` | How long to WALK to the edge of the universe? (12/4 YT). 미니맵, 세대 교대, 카메라 줌 포함 |
 | `scenes/walk.py` | walk2의 기반(타임라인·도로·천체). 단독 사용하지 않음 |
 | `scenes/walk2_audio.py` | walk2 전용 사운드 |
+| `earth_v4/` | What's Inside Earth? (12/27). 자체 C 레이마처(er.c) 360×640 → 3배 확대 3D 픽셀아트. `prep.py`로 텍스처 준비, `build.sh`로 전체 렌더, `ig.py`가 인스타 9.5초판 |
 
 ## 새 영상 만들기
 
