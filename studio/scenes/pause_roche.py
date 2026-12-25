@@ -1,4 +1,4 @@
-"""Pause challenge #14 — Pause Before the Moon Breaks (Roche limit, 12/26).
+"""Pause challenge #14 — Pause Before the Moon Breaks (Roche limit, 12/29).
 Cosmo stands on Earth and reels the Moon in with a fishing rod: the Earth-Moon centre distance drops 1,000 km per frame
 (70,000 km -> ...). A gold dashed circle around Earth marks the fluid Roche limit (about 18,000 km from Earth's centre).
 The ONE frame where the distance is 18,000 km is frame 52 (1.73 s). Pause = Cosmo stops reeling. That frame: gold/violet

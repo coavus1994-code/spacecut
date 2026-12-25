@@ -111,6 +111,16 @@ SKIP = re.compile(r'(https?://|www\.|t\.me/|whatsapp|telegram|sub4sub|check my c
 def compose(text, video_title, cid):
     t = text.lower().replace('milliseconds', 'ms').replace('millisecond', 'ms')
     vt = video_title.lower()
+    if 'alive and dead' in vt and re.search(r"\bmy\b.{0,20}\b(cat|kitty|kitten|pet|dog)\b.*\b(dead|died|passed|gone)\b|\b(rip|miss) my\b", t):
+        return "So sorry to hear that 🤍 Thank you for sharing."
+    if 'alive and dead' in vt and len(t) < 40 and not re.search(r"\bmy\b|\bi\b.*\bdead\b.*\binside\b", t):
+        al, de = re.search(r'\balive\b', t), re.search(r'\bdead\b|\bghost\b', t)
+        if al and de or re.search(r'\bboth\b', t):
+            return pick(["BOTH?! You opened two boxes 📦📦😼", "Schrödinger would be proud 🐱👻"], cid)
+        if al:
+            return pick(["ALIVE! Cosmo owes you one 😼🎉", "ALIVE! Cosmo says thanks for looking 🐱📦"], cid)
+        if de:
+            return pick(["DEAD! Ghost Cosmo says boo 👻 Open it again?", "DEAD! At least the halo looks good on him 👻😼"], cid)
     if 'slicing the earth' in vt:
         q = t.replace(',', '')
         for k, r in ((r'\b1 ?m\b|\b1000000\b|million', ["1,000,000! You came for the dust 😼🔪", "The hourglass moment ⏳🌍 Cosmo approves"]),
