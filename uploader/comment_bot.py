@@ -121,6 +121,24 @@ def compose(text, video_title, cid):
             return pick(["ALIVE! Cosmo owes you one 😼🎉", "ALIVE! Cosmo says thanks for looking 🐱📦"], cid)
         if de:
             return pick(["DEAD! Ghost Cosmo says boo 👻 Open it again?", "DEAD! At least the halo looks good on him 👻😼"], cid)
+    if 'tuna thief' in vt:                                    # 3 / 2 / 1 winning frames: EASY / HARD / IMPOSSIBLE
+        if re.search(r'\b(lag|laggy|phone)\b|🐢', t):
+            return pick(["The alien blames lag too 👽📱 Run it back!", "Lag stole the tuna 😂 One more swing"], cid)
+        miss = re.search(r"\b(can'?t|cannot|couldn'?t|didn'?t|never|not|miss(ed)?|too late|too (fast|hard)|lost|fail(ed)?|no way)\b|😭", t)
+        if len(t) < 90 and '?' not in t:
+            if miss:
+                return pick(["TOO LATE 😭 The tuna is gone. Swing again!", "He got away with it 👽🥫 Cosmo wants a rematch"], cid)
+            if re.search(r'\bimpossible\b|\ball (3|three|of them)\b', t):
+                return pick(["IMPOSSIBLE?! That's ONE frame 🏆 The tuna is safe with you", "You hit IMPOSSIBLE 🔨 Cosmo is handing you the hammer 😼"], cid)
+            if re.search(r'\bhard\b', t):
+                return pick(["HARD! Only two frames wide 🔨 Now go for IMPOSSIBLE", "HARD is done. IMPOSSIBLE is one single frame 👀"], cid)
+            if re.search(r'\beasy\b', t):
+                return pick(["EASY down, two to go 🔨😼", "One bonk! HARD is next 👀"], cid)
+            if re.search(r'\bbonk|got (him|it)|did it|🎉|🏆|🔨', t):
+                return pick(["BONK! 🔨 Which level was it?", "Tuna saved 🥫🏆 Can you get him on IMPOSSIBLE?"], cid)
+            return pick(["Cosmo is still guarding that tuna 🥫😼 Which level can you hit?", "Bonk him for Cosmo 🔨 EASY, HARD or IMPOSSIBLE?"], cid)
+    if 'becomes 32,768' in vt and len(t) < 90 and '?' not in t:
+        return pick(["He waited 32,768 planets to say that 🦍", "Now you have to show a friend. No context 😏", "15 doublings for THIS 😂🌍"], cid)
     if 'slicing the earth' in vt:
         q = t.replace(',', '')
         for k, r in ((r'\b1 ?m\b|\b1000000\b|million', ["1,000,000! You came for the dust 😼🔪", "The hourglass moment ⏳🌍 Cosmo approves"]),
