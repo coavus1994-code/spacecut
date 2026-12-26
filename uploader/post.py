@@ -10,7 +10,8 @@ meta.json:
   "yt_title": "... #shorts",
   "yt_description": "...",
   "ig_time": "09:30",     # KST, optional (09:30 KST = US-East evening)
-  "yt_time": "21:00"      # KST, optional
+  "yt_time": "06:00"      # KST, optional. A time before 12:00 means the NEXT morning
+                          # (queue day 27 + "06:00" = 28th 06:00 KST, US afternoon of the 27th)
 }
 
 Env (GitHub Secrets): IG_TOKEN, BUFFER_KEY.  Optional: BUFFER_YT_CHANNEL.
@@ -97,16 +98,11 @@ def gql(query, variables=None):
     return j['data']
 
 
+SPACECUT_YT = '6b0cfd9a8541f09ecbf00821'   # The Space Cut in Buffer. Pinned: the account may hold other YouTube channels too
+
+
 def youtube_channel():
-    if os.environ.get('BUFFER_YT_CHANNEL'):
-        return os.environ['BUFFER_YT_CHANNEL']
-    orgs = gql('{ account { organizations { id name } } }')['account']['organizations']
-    for o in orgs:
-        chs = gql('query($o: OrganizationId!){ channels(input:{organizationId:$o}){ id name service } }', {'o': o['id']})['channels']
-        for c in chs:
-            if c['service'].lower() == 'youtube':
-                return c['id']
-    raise RuntimeError('No YouTube channel connected in Buffer')
+    return os.environ.get('BUFFER_YT_CHANNEL') or SPACECUT_YT
 
 
 CREATE = '''mutation($input: CreatePostInput!) {
@@ -186,6 +182,13 @@ def kst_at(day, hhmm):
     return dt.datetime.combine(day, dt.time(h, m), KST)
 
 
+def yt_due(day, hhmm):
+    """YouTube time of a queue day. Morning times belong to the next calendar day, so the
+    runs of queue day D (which start at 08:50 KST) can always schedule them ahead."""
+    t = kst_at(day, hhmm)
+    return t + dt.timedelta(days=1) if t.hour < 12 else t
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--date')
@@ -212,7 +215,7 @@ def main():
 
     if a.only != 'ig' and 'yt' not in done:
         url = f'https://raw.githubusercontent.com/{REPO}/{BRANCH}/queue/{day.isoformat()}/{yt_file}'
-        due = kst_at(day, meta.get('yt_time', '21:00')).astimezone(dt.timezone.utc)
+        due = yt_due(day, meta.get('yt_time', '06:00')).astimezone(dt.timezone.utc)
         try:
             prev = last_yt_time(day)
         except Exception as e:
