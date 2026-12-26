@@ -1,0 +1,42 @@
+{
+ "taken_at": "2026-12-26T20:24+09:00",
+ "youtube": [],
+ "posts": {
+  "01-rattlesnake": {
+   "yt": {
+    "id": "6b2f81a73b7750b7eae9a399",
+    "status": "scheduled",
+    "dueAt": "2026-12-26T21:00:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null
+   },
+   "ig": {
+    "id": "6b2f81a79150bd720a9b17b2",
+    "status": "scheduled",
+    "dueAt": "2026-12-26T21:00:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null
+   }
+  },
+  "02-snapping-turtle": {
+   "yt": {
+    "id": "6b2fa1ae20526577bbc0d5a4",
+    "status": "scheduled",
+    "dueAt": "2026-12-28T21:00:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null
+   },
+   "ig": {
+    "id": "6b2fa1ae20526577bbc0d5a5",
+    "status": "scheduled",
+    "dueAt": "2026-12-28T21:00:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null
+   }
+  }
+ }
+}
