@@ -16,7 +16,7 @@ def fields(t):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('slug'); ap.add_argument('--dry', action='store_true'); ap.add_argument('--only', choices=['yt', 'ig']); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('slug'); ap.add_argument('--dry', action='store_true'); ap.add_argument('--only', choices=['yt', 'ig']); ap.add_argument('--move', action='store_true', help='move posts that are already scheduled to the times in meta.json'); a = ap.parse_args()
     d = os.path.join(ROOT, 'howitbites', a.slug)
     if a.dry:
         for i in (YT, IG):
@@ -33,12 +33,17 @@ def main():
     url = f'https://raw.githubusercontent.com/{REPO}/{BRANCH}/howitbites/{a.slug}/{m["video"]}'
     for k, ch, text, meta in (('yt', YT, m['yt_description'], {'youtube': {'title': m['yt_title'][:100], 'categoryId': '28', 'privacy': 'public'}}),
                               ('ig', IG, m['ig_caption'], {'instagram': {'type': 'reel', 'shouldShareToFeed': True}})):
-        if k in done or (a.only and a.only != k): continue
+        if (k in done) != a.move or (a.only and a.only != k): continue
         due = dt.datetime.fromisoformat(m[k + '_at']).astimezone(dt.timezone.utc)
         if due < dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5): sys.exit(f'{k}: time has passed, nothing scheduled')
-        r = gql(CREATE, {'input': {'channelId': ch, 'text': text, 'schedulingType': 'automatic', 'mode': 'customScheduled', 'dueAt': due.strftime('%Y-%m-%dT%H:%M:%S.000Z'), 'metadata': meta, 'assets': [{'video': {'url': url}}]}})['createPost']
+        if a.move:
+            q = gql('query($id: PostId!){ post(input:{id:$id}){ status dueAt } }', {'id': done[k]})['post']
+            if q['status'] != 'scheduled': log(k, 'not scheduled any more, left alone', q); continue
+            if dt.datetime.fromisoformat(q['dueAt'].replace('Z', '+00:00')) == due: log(k, 'already at', q['dueAt']); continue
+        base = {'id': done[k]} if a.move else {'channelId': ch}
+        r = gql(CREATE.replace('CreatePostInput', 'EditPostInput').replace('createPost', 'editPost') if a.move else CREATE, {'input': {**base, 'text': text, 'schedulingType': 'automatic', 'mode': 'customScheduled', 'dueAt': due.strftime('%Y-%m-%dT%H:%M:%S.000Z'), 'metadata': meta, 'assets': [{'video': {'url': url}}]}})['editPost' if a.move else 'createPost']
         if 'message' in r: sys.exit(f'{k}: {r["message"]}')
-        log(k, r['post']); done[k] = r['post']['id']; json.dump(done, open(p, 'w'), indent=1)
+        log(k, r['post'], gql('query($id: PostId!){ post(input:{id:$id}){ status dueAt text assets { __typename } metadata { __typename ... on InstagramPostMetadata { type shouldShareToFeed } } } }', {'id': r['post']['id']})['post'] if a.move else ''); done[k] = r['post']['id']; json.dump(done, open(p, 'w'), indent=1)
 
 
 main()

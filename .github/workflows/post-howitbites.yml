@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       slug: { description: 'folder in howitbites/', required: true }
-      dry: { description: 'true = check only', required: false, default: 'true' }
+      dry: { description: 'true = check only, false = schedule, move = move to the times in meta.json', required: false, default: 'true' }
 permissions:
   contents: write
 concurrency: post-howitbites
@@ -22,7 +22,7 @@ jobs:
           SLUG: ${{ inputs.slug }}
           DRY: ${{ inputs.dry }}
         run: |
-          if [ "$DRY" = "false" ]; then python uploader/post_hib.py "$SLUG"; else python uploader/post_hib.py "$SLUG" --dry; fi
+          if [ "$DRY" = "false" ]; then python uploader/post_hib.py "$SLUG"; elif [ "$DRY" = "move" ]; then python uploader/post_hib.py "$SLUG" --move; else python uploader/post_hib.py "$SLUG" --dry; fi
       - if: always()
         run: |
           git config user.name spacecut-bot
