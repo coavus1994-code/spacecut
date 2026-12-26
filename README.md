@@ -2,7 +2,7 @@
 
 `queue/<YYYY-MM-DD>/video.mp4` + `meta.json` → posted daily by GitHub Actions:
 - 09:30 KST Instagram Reel (US-East evening) (official Instagram API)
-- 06:00 KST the next morning: YouTube Short (via Buffer API)
+- 06:00 KST the next morning: YouTube Short (YouTube's own schedule, uploaded the evening before; Buffer is the fallback after 19:00 KST)
 
 Secrets: `IG_TOKEN`, `BUFFER_KEY`. Manual run: Actions → daily-post → Run workflow.
 

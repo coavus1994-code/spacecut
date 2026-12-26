@@ -213,7 +213,14 @@ def main():
         except Exception as e:
             errors.append(f'Buffer check: {e}'); log(errors[-1])
 
-    if a.only != 'ig' and 'yt' not in done:
+    # YouTube goes out through YouTube's own schedule (exact time every day): a Claude task uploads the file at
+    # about 17:12 KST on the queue day and writes {"yt": "youtube:<id>"} here. Buffer (free plan: 1 Short per rolling
+    # 24 h, so its time drifts) is only the fallback, from 19:00 KST on.
+    hold = kst_at(day, '19:00') - dt.datetime.now(KST)
+    wait_direct = yt_due(day, meta.get('yt_time', '06:00')).date() > day and hold > dt.timedelta(0) and not a.dry
+    if a.only != 'ig' and 'yt' not in done and wait_direct:
+        log('YT: left to the direct YouTube schedule; Buffer fallback opens at 19:00 KST')
+    elif a.only != 'ig' and 'yt' not in done:
         url = f'https://raw.githubusercontent.com/{REPO}/{BRANCH}/queue/{day.isoformat()}/{yt_file}'
         due = yt_due(day, meta.get('yt_time', '06:00')).astimezone(dt.timezone.utc)
         try:
