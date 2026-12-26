@@ -1,0 +1,31 @@
+name: post-howitbites
+on:
+  workflow_dispatch:
+    inputs:
+      slug: { description: 'folder in howitbites/', required: true }
+      dry: { description: 'true = check only', required: false, default: 'true' }
+permissions:
+  contents: write
+concurrency: post-howitbites
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install requests
+      - env:
+          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          SLUG: ${{ inputs.slug }}
+          DRY: ${{ inputs.dry }}
+        run: |
+          if [ "$DRY" = "false" ]; then python uploader/post_hib.py "$SLUG"; else python uploader/post_hib.py "$SLUG" --dry; fi
+      - if: always()
+        run: |
+          git config user.name spacecut-bot
+          git config user.email bot@users.noreply.github.com
+          git add howitbites/*/done.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "howitbites scheduled" && git pull --rebase -q && git push)
