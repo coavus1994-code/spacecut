@@ -154,7 +154,7 @@ def last_yt_time(day):
         if not os.path.exists(p):
             continue
         pid = str(json.load(open(p)).get('yt', ''))
-        if len(pid) < 10:
+        if len(pid) < 10 or pid.startswith('youtube:'):   # scheduled on YouTube itself, not through Buffer
             continue
         try:
             po = gql(q, {'id': pid})['post']
