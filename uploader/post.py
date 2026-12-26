@@ -9,9 +9,8 @@ meta.json:
   "thumb_offset_ms": 900,
   "yt_title": "... #shorts",
   "yt_description": "...",
-  "ig_time": "09:30",     # KST, optional (09:30 KST = US-East evening)
-  "yt_time": "06:00"      # KST, optional. A time before 12:00 means the NEXT morning
-                          # (queue day 27 + "06:00" = 28th 06:00 KST, US afternoon of the 27th)
+  "ig_time": "06:00",     # KST, optional. Both platforms go out together on the queue day
+  "yt_time": "06:00"      # KST, optional (06:00 KST = 4 pm US-East the day before)
 }
 
 Env (GitHub Secrets): IG_TOKEN, BUFFER_KEY.  Optional: BUFFER_YT_CHANNEL.
@@ -183,10 +182,7 @@ def kst_at(day, hhmm):
 
 
 def yt_due(day, hhmm):
-    """YouTube time of a queue day. Morning times belong to the next calendar day, so the
-    runs of queue day D (which start at 08:50 KST) can always schedule them ahead."""
-    t = kst_at(day, hhmm)
-    return t + dt.timedelta(days=1) if t.hour < 12 else t
+    return kst_at(day, hhmm)
 
 
 def main():
@@ -196,7 +192,11 @@ def main():
     ap.add_argument('--dry', action='store_true')
     ap.add_argument('--now', action='store_true', help='do not wait for ig_time')
     a = ap.parse_args()
-    day = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(KST).date()
+    now = dt.datetime.now(KST)
+    day = dt.date.fromisoformat(a.date) if a.date else now.date()
+    if not a.date and now.hour >= 19 and a.only != 'ig' and not a.dry:
+        import subprocess
+        subprocess.run([sys.executable, os.path.abspath(__file__), '--date', (day + dt.timedelta(days=1)).isoformat(), '--only', 'yt'])
     d = os.path.join(ROOT, 'queue', day.isoformat())
     mpath = os.path.join(d, 'meta.json')
     if not os.path.exists(mpath):
@@ -214,12 +214,11 @@ def main():
             errors.append(f'Buffer check: {e}'); log(errors[-1])
 
     # YouTube goes out through YouTube's own schedule (exact time every day): a Claude task uploads the file at
-    # about 17:12 KST on the queue day and writes {"yt": "youtube:<id>"} here. Buffer (free plan: 1 Short per rolling
-    # 24 h, so its time drifts) is only the fallback, from 19:00 KST on.
-    hold = kst_at(day, '19:00') - dt.datetime.now(KST)
-    wait_direct = yt_due(day, meta.get('yt_time', '06:00')).date() > day and hold > dt.timedelta(0) and not a.dry
-    if a.only != 'ig' and 'yt' not in done and wait_direct:
-        log('YT: left to the direct YouTube schedule; Buffer fallback opens at 19:00 KST')
+    # about 17:17 KST the day before and writes {"yt": "youtube:<id>"} here. Buffer (free plan: 1 Short per rolling
+    # 24 h, so its time drifts) is only the fallback, from 19:00 KST the day before on.
+    hold = kst_at(day - dt.timedelta(days=1), '19:00') - dt.datetime.now(KST)
+    if a.only != 'ig' and 'yt' not in done and hold > dt.timedelta(0) and not a.dry:
+        log('YT: left to the direct YouTube schedule; the Buffer fallback opens at 19:00 KST the day before')
     elif a.only != 'ig' and 'yt' not in done:
         url = f'https://raw.githubusercontent.com/{REPO}/{BRANCH}/queue/{day.isoformat()}/{yt_file}'
         due = yt_due(day, meta.get('yt_time', '06:00')).astimezone(dt.timezone.utc)
@@ -241,7 +240,7 @@ def main():
             errors.append(f'YT: {e}'); log(errors[-1])
 
     if a.only != 'yt' and 'ig' not in done:
-        target = kst_at(day, meta.get('ig_time', '09:30'))
+        target = kst_at(day, meta.get('ig_time', '06:00'))
         wait = (target - dt.datetime.now(KST)).total_seconds()
         if wait > MAX_IG_WAIT_MIN * 60 and not a.now and not a.dry:
             # GitHub cron can fire many hours late/early relative to IG time;

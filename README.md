@@ -1,8 +1,8 @@
 # The Space Cut — auto-poster
 
 `queue/<YYYY-MM-DD>/video.mp4` + `meta.json` → posted daily by GitHub Actions:
-- 09:30 KST Instagram Reel (US-East evening) (official Instagram API)
-- 06:00 KST the next morning: YouTube Short (YouTube's own schedule, uploaded the evening before; Buffer is the fallback after 19:00 KST)
+- 06:00 KST on the queue day: Instagram Reel (official Instagram API) and YouTube Short together (4 pm US-East)
+- YouTube uses its own schedule: the file is uploaded about 17:17 KST the day before. Buffer is the fallback after 19:00 KST
 
 Secrets: `IG_TOKEN`, `BUFFER_KEY`. Manual run: Actions → daily-post → Run workflow.
 

@@ -2,18 +2,16 @@ name: daily-post
 
 on:
   schedule:
-    # GitHub cron is often late or skipped, so fire several times; done.json makes
-    # repeat runs no-ops. Runs before a platform's time wait for it (IG default 09:30 KST
-    # = US-East evening; older queue days may still say 20:00).
-    - cron: '50 23 * * *'   # 08:50 KST (waits for 09:30 IG)
-    - cron: '20 0 * * *'    # 09:20 KST
-    - cron: '45 0 * * *'    # 09:45 KST (posts IG immediately if still missing)
-    - cron: '30 1 * * *'    # 10:30 KST
-    - cron: '20 10 * * *'   # 19:20 KST
-    - cron: '45 10 * * *'   # 19:45 KST
-    - cron: '10 11 * * *'   # 20:10 KST (posts IG immediately if still missing)
+    # Both platforms: 06:00 KST. The Claude cloud task dispatches this workflow at about 05:40 KST with wait=true;
+    # these GitHub crons (often late or skipped) are the safety net. done.json makes repeat runs no-ops.
+    - cron: '20 19 * * *'   # 04:20 KST (waits for 06:00)
+    - cron: '20 20 * * *'   # 05:20 KST (waits for 06:00)
+    - cron: '10 21 * * *'   # 06:10 KST (posts immediately if still missing)
+    - cron: '0 22 * * *'    # 07:00 KST
+    - cron: '30 23 * * *'   # 08:30 KST
+    - cron: '45 0 * * *'    # 09:45 KST
+    - cron: '45 10 * * *'   # 19:45 KST (Buffer fallback for tomorrow's YouTube)
     - cron: '40 11 * * *'   # 20:40 KST
-    - cron: '30 12 * * *'   # 21:30 KST
     - cron: '30 13 * * *'   # 22:30 KST
   workflow_dispatch:
     inputs:
@@ -25,6 +23,10 @@ on:
         required: false
       dry:
         description: 'Dry run (true/false)'
+        required: false
+        default: 'false'
+      wait:
+        description: 'true = wait for ig_time instead of posting now'
         required: false
         default: 'false'
 
@@ -55,7 +57,7 @@ jobs:
           [ -n "${{ inputs.date }}" ] && ARGS="$ARGS --date ${{ inputs.date }}"
           [ -n "${{ inputs.only }}" ] && ARGS="$ARGS --only ${{ inputs.only }}"
           [ "${{ inputs.dry }}" = "true" ] && ARGS="$ARGS --dry"
-          [ "${{ github.event_name }}" = "workflow_dispatch" ] && ARGS="$ARGS --now"
+          [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.wait }}" != "true" ] && ARGS="$ARGS --now"
           python uploader/post.py $ARGS
       - name: Record result
         if: always()

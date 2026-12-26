@@ -24,6 +24,10 @@ def main():
         for t in ('CreatePostInput', 'PostInputMetaData', 'InstagramPostMetadataInput', 'YoutubePostMetadataInput', 'PostType', 'AssetInput', 'VideoAssetInput'):
             try: log(t, fields(t))
             except Exception as e: log(t, 'introspection failed', str(e)[:160])
+        log('mutations', gql('{ __schema { mutationType { fields { name args { name type { name ofType { name } } } } } } }')['__schema']['mutationType']['fields'])
+        for t in ('EditPostInput', 'DeletePostInput', 'UpdatePostInput'):
+            try: log(t, fields(t))
+            except Exception as e: log(t, str(e)[:120])
         return
     m = json.load(open(os.path.join(d, 'meta.json'), encoding='utf-8')); p = os.path.join(d, 'done.json'); done = json.load(open(p)) if os.path.exists(p) else {}
     url = f'https://raw.githubusercontent.com/{REPO}/{BRANCH}/howitbites/{a.slug}/{m["video"]}'
