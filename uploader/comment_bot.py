@@ -137,6 +137,34 @@ def compose(text, video_title, cid):
             if re.search(r'\bbonk|got (him|it)|did it|🎉|🏆|🔨', t):
                 return pick(["BONK! 🔨 Which level was it?", "Tuna saved 🥫🏆 Can you get him on IMPOSSIBLE?"], cid)
             return pick(["Cosmo is still guarding that tuna 🥫😼 Which level can you hit?", "Bonk him for Cosmo 🔨 EASY, HARD or IMPOSSIBLE?"], cid)
+    if '100% cat' in vt and re.search(r"\bmy\b.{0,20}\b(cat|kitty|kitten|pet)\b.*\b(dead|died|passed|gone|sick)\b|\b(rip|miss) my\b", t):
+        return "So sorry to hear that 🤍 Thank you for sharing."
+    if '100% cat' in vt and len(t) < 90:                      # scores: "6% off, 100 ms early" / "39% too much cat"
+        q = t.replace(',', ''); num = re.search(r'(\d{1,5})\s*%', q); n = int(num.group(1)) if num else None
+        late = re.search(r'\b(late|too much|over|spill(ed)?|overflow(ed)?)\b', q); early = re.search(r'\b(early|too little|not enough)\b', q); off = re.search(r'\boff\b', q)
+        if re.search(r'\b(lag|laggy|phone)\b|🐢', q):
+            return pick(["The lag drank some of the cat 😂 Pour again!", "Laggy pour 📱🐱 One more glass"], cid)
+        if n is None and re.search(r'\bliquid\b', q):
+            return pick(["A study on that really won an Ig Nobel Prize 🏆🐱", "Science checked. Cats fit the container 🐱🥛"], cid)
+        if (n == 100 or n == 0 and off or re.search(r'purr.?fect|\b0 ?ms\b', q)) and not (late or early):
+            return pick(["PURR-FECT 🏆 Not a drop of cat wasted", "100% cat! Which level was it? 👀"], cid)
+        if n is not None and (late or not early and not off and n > 100):
+            x = n - 100 if n > 100 and not re.search(r'too much|off|over', q) else n
+            return pick(["{x}% too much cat 😹 Get a mop!", "{x}% over! There's cat all over the counter 🐱💦"], cid).format(x=f'{x:,}')
+        if n is not None and n < 100:
+            d = n if early or off else 100 - n
+            if d <= 10:
+                return pick(["Only {d}% off! So close to full cat 😼", "{d}% off?! One more drop 🐱💧"], cid).format(d=d)
+            return pick(["{d}% of the cat is still in the tap 🚰🐱", "{d}% off! Cosmo needs a refill 😹"], cid).format(d=d)
+        if '?' not in t:
+            if re.search(r"\b(can'?t|cannot|couldn'?t|never|miss(ed)?|too (fast|hard)|fail(ed)?|no way)\b|😭", q):
+                return pick(["Spilled it 😹 Pour again!", "The tiny glass gets everyone 😭🐱"], cid)
+            if re.search(r'\bimpossible\b|\ball (3|three|of them)\b', q):
+                return pick(["IMPOSSIBLE?! That's ONE frame 🏆 Certified cat bartender", "One frame, zero spills 😼🏆"], cid)
+            if re.search(r'\bhard\b', q):
+                return pick(["HARD! The beaker didn't survive though 🧪😹", "HARD done. Now the tiny glass 👀"], cid)
+            if re.search(r'\beasy\b', q):
+                return pick(["EASY! One full helmet of cat 🐱", "Helmet filled 😼 The beaker is next"], cid)
     if 'becomes 32,768' in vt and len(t) < 90 and '?' not in t:
         return pick(["He waited 32,768 planets to say that 🦍", "Now you have to show a friend. No context 😏", "15 doublings for THIS 😂🌍"], cid)
     if 'slicing the earth' in vt:

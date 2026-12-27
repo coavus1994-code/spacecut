@@ -1,0 +1,1 @@
+{"code": ["gpu.py", "kit.py", "cosmo2.py", "t_head.py", "props.py", "acting.py", "t_moon.py", "shots.py", "liquid.py", "liquid2.py"], "call": "cat_job", "args": {"frames": [[0, 270]], "pct": 100, "spp": 30, "out": "hf", "erot": 335}}

@@ -45,6 +45,7 @@ python studio/make.py moonfall                      # 최종: 오디오 + 영상
 | `earth_v4/` | What's Inside Earth? (12/27). 자체 C 레이마처(er.c) 360×640 → 3배 확대 3D 픽셀아트. `prep.py`로 텍스처 준비, `build.sh`로 전체 렌더, `ig.py`가 인스타 9.5초판 |
 | `slice_earth/` | 1 Cut vs 1,000,000 Cuts (12/28 YT·IG 동일 37.4초). Blender Cycles 3D. `beats.py` 가속 칼질 박자 → `simr2.py`(10컷 물리) → `scene.py`+`anim.py`+`anim2.py` 연출 → `pcsup.py`/`pcworker.py`로 PC GPU 렌더(멈추면 자동 재시작) → `tl.py`+`comp2.py` 자막·보정, `audio2.py` 소리, `build2.sh` 조립. 텍스처·조각 데이터는 저장소에 없음 |
 | `schrodinger_cat/` | This Cat Is Alive AND Dead (12/26 YT·IG 동일 36초). Blender Cycles 3D 코스모(털·유리 헬멧·유령 버전). `sdf.py`·`cosmo_geo.py`·`body_geo.py`·`tex.py`로 모델 준비 → `outside.py`·`inside.py`·`shots.py`를 PC GPU 렌더 대기열(`sup.py`/`render.py`)로 → `film.py` 자막·유령·블러 합성 → `score.py`·`sfx.py`·`mix.py` 소리. `flash.py`는 번쩍임 점검. 모델·텍스처 데이터는 저장소에 없음 |
+| `liquid_cat/` | Pause at Exactly 100% Cat (12/31 유튜브 전용 9.0초, 270프레임). 정지 챌린지를 Blender Cycles 3D로. 헬멧·비커·작은 컵 세 단계(100% 구간 4/2/1프레임). `liquid.py`(그릇·액체 고양이·수도꼭지·배경) + `liquid2.py`(단계·연기·유리 파편·`cat_job`) → PC GPU 270장 → `lcomp.py`(글자·금색 성공 화면) + `lsnd.py`(소리) |
 
 ## 새 영상 만들기
 

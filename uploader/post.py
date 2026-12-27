@@ -239,7 +239,9 @@ def main():
         except Exception as e:
             errors.append(f'YT: {e}'); log(errors[-1])
 
-    if a.only != 'yt' and 'ig' not in done:
+    if a.only != 'yt' and 'ig' not in done and not os.path.exists(video):
+        log('IG: no Instagram video queued for', day, '(YouTube-only day), skipping')
+    elif a.only != 'yt' and 'ig' not in done:
         target = kst_at(day, meta.get('ig_time', '06:00'))
         wait = (target - dt.datetime.now(KST)).total_seconds()
         if wait > MAX_IG_WAIT_MIN * 60 and not a.now and not a.dry:
