@@ -1,46 +1,53 @@
 {
- "taken_at": "2026-12-27T14:33+09:00",
+ "taken_at": "2026-12-28T06:03+09:00",
  "youtube": [
+  {
+   "id": "NNiptypqh40",
+   "title": "1 Cut vs 1,000,000 Cuts: Slicing the Earth 🌍🔪 #Shorts",
+   "published": "2026-12-27T21:00:22+00:00",
+   "views": 2,
+   "likes": 0
+  },
   {
    "id": "iNJLqc_wucY",
    "title": "What's Inside Earth? 🌍 Cosmo Drills to the Core #Shorts",
    "published": "2026-12-26T21:00:24+00:00",
-   "views": 783,
+   "views": 819,
    "likes": 2
   },
   {
    "id": "I-wfwMkRHBU",
    "title": "This Cat Is Alive AND Dead 🐱📦 #Shorts",
    "published": "2026-12-26T14:14:28+00:00",
-   "views": 955,
-   "likes": 6
+   "views": 1037,
+   "likes": 5
   },
   {
    "id": "6mhTiljmgyY",
    "title": "Pause When Snowball = Moon 🎄 Cosmo Rolls a Moon #Shorts",
    "published": "2026-12-25T14:09:11+00:00",
-   "views": 3250,
-   "likes": 33
+   "views": 4083,
+   "likes": 46
   },
   {
    "id": "KFrDI_Ndxg0",
    "title": "Pause When Earth Tilts 23° 🎄 Save Christmas #Shorts",
    "published": "2026-12-24T13:58:33+00:00",
-   "views": 10809,
-   "likes": 119
+   "views": 10905,
+   "likes": 121
   },
   {
    "id": "WnSP06ZKPY8",
    "title": "Can You Outpause Light? 🎄 Cosmo Lights Up the Moon #Shorts",
    "published": "2026-12-23T13:53:18+00:00",
-   "views": 13703,
-   "likes": 166
+   "views": 13877,
+   "likes": 172
   },
   {
    "id": "68xOe94khsU",
    "title": "Pause When Saturn Floats 🪐 Cosmo Runs Saturn a Bath #Shorts",
    "published": "2026-12-22T13:47:58+00:00",
-   "views": 21271,
+   "views": 21289,
    "likes": 240
   },
   {
@@ -61,14 +68,14 @@
    "id": "IPhOCLmM3sM",
    "title": "Pause at Exactly 15°C 🌍 How Far Off Were You? #Shorts",
    "published": "2026-12-19T13:32:18+00:00",
-   "views": 36443,
+   "views": 36446,
    "likes": 438
   },
   {
    "id": "XPROzndYBwY",
    "title": "Pause at Exactly 9 mm 🕳️ Earth Becomes a Black Hole #Shorts",
    "published": "2026-12-18T13:27:15+00:00",
-   "views": 21047,
+   "views": 21053,
    "likes": 239
   },
   {
@@ -82,14 +89,14 @@
    "id": "I4JyjRLIvd0",
    "title": "Pause at Exactly 0.0 m 🌕 Perfect Moon Landing? #Shorts",
    "published": "2026-12-16T12:03:24+00:00",
-   "views": 21713,
+   "views": 21714,
    "likes": 287
   },
   {
    "id": "NRIOQ2IkS_s",
    "title": "Pause at Exactly 11.2 km/s 🚀 Can You Escape Earth? #Shorts",
    "published": "2026-12-14T12:02:18+00:00",
-   "views": 28632,
+   "views": 28633,
    "likes": 285
   },
   {
@@ -98,25 +105,26 @@
    "published": "2026-12-13T12:01:40+00:00",
    "views": 1839,
    "likes": 9
-  },
-  {
-   "id": "nOzzvSalhP0",
-   "title": "Pause Before It Hits Earth! ☄️ Can You Stop at 0 ms? #shorts",
-   "published": "2026-12-12T12:02:00+00:00",
-   "views": 29995,
-   "likes": 357
   }
  ],
  "youtube_analytics": {
-  "end_date": "2026-12-27",
+  "end_date": "2026-12-28",
   "channel": {
    "id": "UCfTcsgpm_wo-op9tyklblYA",
    "title": "The Space Cut",
-   "viewCount": 280299,
-   "subscriberCount": 137,
-   "videoCount": 33
+   "viewCount": 281636,
+   "subscriberCount": 138,
+   "videoCount": 34
   },
   "videos": [
+   {
+    "id": "NNiptypqh40",
+    "title": "1 Cut vs 1,000,000 Cuts: Slicing the Earth 🌍🔪 #Shorts",
+    "published": "2026-12-27T21:00:22+00:00",
+    "duration": "PT38S",
+    "traffic_sources": {},
+    "retention": []
+   },
    {
     "id": "iNJLqc_wucY",
     "title": "What's Inside Earth? 🌍 Cosmo Drills to the Core #Shorts",
@@ -138,132 +146,249 @@
     "title": "Pause When Snowball = Moon 🎄 Cosmo Rolls a Moon #Shorts",
     "published": "2026-12-25T14:09:11+00:00",
     "duration": "PT4S",
-    "traffic_sources": {},
-    "retention": []
+    "views": 1873,
+    "engagedViews": 425,
+    "estimatedMinutesWatched": 108,
+    "averageViewDuration": 12,
+    "averageViewPercentage": 306.02,
+    "likes": 15,
+    "comments": 3,
+    "shares": 1,
+    "subscribersGained": 3,
+    "subscribersLost": 0,
+    "traffic_sources": {
+     "SHORTS": 1822,
+     "YT_SEARCH": 34,
+     "YT_OTHER_PAGE": 9,
+     "YT_CHANNEL": 8,
+     "NO_LINK_OTHER": 0
+    },
+    "retention": [
+     [
+      0.01,
+      2.913,
+      0.834
+     ],
+     [
+      0.06,
+      3.993,
+      0.878
+     ],
+     [
+      0.11,
+      3.965,
+      0.913
+     ],
+     [
+      0.16,
+      3.92,
+      0.935
+     ],
+     [
+      0.21,
+      3.908,
+      0.946
+     ],
+     [
+      0.26,
+      3.849,
+      0.95
+     ],
+     [
+      0.31,
+      3.687,
+      0.952
+     ],
+     [
+      0.36,
+      3.725,
+      0.952
+     ],
+     [
+      0.41,
+      3.746,
+      0.952
+     ],
+     [
+      0.46,
+      3.739,
+      0.952
+     ],
+     [
+      0.51,
+      3.471,
+      0.952
+     ],
+     [
+      0.56,
+      3.231,
+      0.952
+     ],
+     [
+      0.61,
+      3.167,
+      0.952
+     ],
+     [
+      0.66,
+      3.094,
+      0.952
+     ],
+     [
+      0.71,
+      3.068,
+      0.952
+     ],
+     [
+      0.76,
+      3.005,
+      0.952
+     ],
+     [
+      0.81,
+      2.976,
+      0.952
+     ],
+     [
+      0.86,
+      2.927,
+      0.952
+     ],
+     [
+      0.91,
+      2.854,
+      0.952
+     ],
+     [
+      0.96,
+      2.838,
+      0.952
+     ]
+    ]
    },
    {
     "id": "KFrDI_Ndxg0",
     "title": "Pause When Earth Tilts 23° 🎄 Save Christmas #Shorts",
     "published": "2026-12-24T13:58:33+00:00",
     "duration": "PT4S",
-    "views": 5470,
-    "engagedViews": 1249,
-    "estimatedMinutesWatched": 290,
+    "views": 9834,
+    "engagedViews": 2215,
+    "estimatedMinutesWatched": 528,
     "averageViewDuration": 11,
-    "averageViewPercentage": 281.51,
-    "likes": 66,
-    "comments": 10,
-    "shares": 1,
-    "subscribersGained": 6,
-    "subscribersLost": 3,
+    "averageViewPercentage": 289.43,
+    "likes": 111,
+    "comments": 17,
+    "shares": 2,
+    "subscribersGained": 8,
+    "subscribersLost": 4,
     "traffic_sources": {
-     "SHORTS": 5268,
-     "YT_SEARCH": 150,
-     "YT_OTHER_PAGE": 39,
-     "YT_CHANNEL": 11,
-     "PLAYLIST": 1,
-     "SOUND_PAGE": 1,
-     "NO_LINK_OTHER": 0
+     "SHORTS": 9431,
+     "YT_SEARCH": 306,
+     "YT_OTHER_PAGE": 64,
+     "YT_CHANNEL": 27,
+     "PLAYLIST": 4,
+     "NO_LINK_OTHER": 1,
+     "SOUND_PAGE": 1
     },
     "retention": [
      [
       0.01,
-      3.182,
+      3.157,
       0.834
      ],
      [
       0.06,
-      3.745,
+      3.839,
       0.878
      ],
      [
       0.11,
-      3.714,
+      3.814,
       0.913
      ],
      [
       0.16,
-      3.685,
+      3.788,
       0.935
      ],
      [
       0.21,
-      3.683,
+      3.795,
       0.946
      ],
      [
       0.26,
-      3.584,
+      3.683,
       0.95
      ],
      [
       0.31,
-      3.363,
+      3.423,
       0.952
      ],
      [
       0.36,
-      3.408,
+      3.463,
       0.952
      ],
      [
       0.41,
-      3.456,
+      3.504,
       0.952
      ],
      [
       0.46,
-      3.548,
+      3.589,
       0.952
      ],
      [
       0.51,
-      3.283,
+      3.341,
       0.952
      ],
      [
       0.56,
-      3.023,
+      3.089,
       0.952
      ],
      [
       0.61,
-      2.905,
+      2.986,
       0.952
      ],
      [
       0.66,
-      2.845,
+      2.932,
       0.952
      ],
      [
       0.71,
-      2.797,
+      2.885,
       0.952
      ],
      [
       0.76,
-      2.749,
+      2.837,
       0.952
      ],
      [
       0.81,
-      2.705,
+      2.792,
       0.952
      ],
      [
       0.86,
-      2.676,
+      2.759,
       0.952
      ],
      [
       0.91,
-      2.621,
+      2.697,
       0.952
      ],
      [
       0.96,
-      2.592,
+      2.67,
       0.952
      ]
     ]
@@ -273,125 +398,125 @@
     "title": "Can You Outpause Light? 🎄 Cosmo Lights Up the Moon #Shorts",
     "published": "2026-12-23T13:53:18+00:00",
     "duration": "PT4S",
-    "views": 11935,
-    "engagedViews": 2829,
-    "estimatedMinutesWatched": 661,
+    "views": 13052,
+    "engagedViews": 3075,
+    "estimatedMinutesWatched": 718,
     "averageViewDuration": 11,
-    "averageViewPercentage": 282.56,
-    "likes": 140,
-    "comments": 20,
+    "averageViewPercentage": 280.89,
+    "likes": 152,
+    "comments": 22,
     "shares": 3,
-    "subscribersGained": 8,
+    "subscribersGained": 9,
     "subscribersLost": 1,
     "traffic_sources": {
-     "SHORTS": 11352,
-     "YT_SEARCH": 363,
-     "YT_OTHER_PAGE": 116,
-     "YT_CHANNEL": 37,
+     "SHORTS": 12370,
+     "YT_SEARCH": 415,
+     "YT_OTHER_PAGE": 139,
+     "YT_CHANNEL": 60,
      "SUBSCRIBER": 4,
      "NO_LINK_OTHER": 3,
      "EXT_URL": 3,
-     "PLAYLIST": 2
+     "PLAYLIST": 3
     },
     "retention": [
      [
       0.01,
-      2.758,
+      2.754,
       0.834
      ],
      [
       0.06,
-      3.722,
+      3.699,
       0.878
      ],
      [
       0.11,
-      3.694,
+      3.672,
       0.913
      ],
      [
       0.16,
-      3.657,
+      3.638,
       0.935
      ],
      [
       0.21,
-      3.63,
+      3.612,
       0.946
      ],
      [
       0.26,
-      3.511,
+      3.494,
       0.951
      ],
      [
       0.31,
-      3.201,
+      3.188,
       0.952
      ],
      [
       0.36,
-      3.217,
+      3.202,
       0.952
      ],
      [
       0.41,
-      3.242,
+      3.224,
       0.952
      ],
      [
       0.46,
-      3.347,
+      3.325,
       0.952
      ],
      [
       0.51,
-      3.236,
+      3.212,
       0.952
      ],
      [
       0.56,
-      3.092,
+      3.067,
       0.952
      ],
      [
       0.61,
-      3.022,
+      2.999,
       0.952
      ],
      [
       0.66,
-      2.97,
+      2.947,
       0.952
      ],
      [
       0.71,
-      2.924,
+      2.901,
       0.952
      ],
      [
       0.76,
-      2.875,
+      2.85,
       0.952
      ],
      [
       0.81,
-      2.816,
+      2.792,
       0.952
      ],
      [
       0.86,
-      2.768,
+      2.745,
       0.952
      ],
      [
       0.91,
-      2.711,
+      2.688,
       0.952
      ],
      [
       0.96,
-      2.682,
+      2.66,
       0.952
      ]
     ]
@@ -401,30 +526,30 @@
     "title": "Pause When Saturn Floats 🪐 Cosmo Runs Saturn a Bath #Shorts",
     "published": "2026-12-22T13:47:58+00:00",
     "duration": "PT4S",
-    "views": 21315,
-    "engagedViews": 5132,
-    "estimatedMinutesWatched": 1202,
+    "views": 21366,
+    "engagedViews": 5142,
+    "estimatedMinutesWatched": 1205,
     "averageViewDuration": 11,
-    "averageViewPercentage": 278.52,
-    "likes": 239,
+    "averageViewPercentage": 278.53,
+    "likes": 240,
     "comments": 30,
     "shares": 4,
     "subscribersGained": 23,
     "subscribersLost": 4,
     "traffic_sources": {
-     "SHORTS": 20109,
-     "YT_SEARCH": 902,
+     "SHORTS": 20139,
+     "YT_SEARCH": 913,
      "YT_OTHER_PAGE": 89,
-     "YT_CHANNEL": 50,
+     "YT_CHANNEL": 59,
      "EXT_URL": 17,
-     "PLAYLIST": 12,
+     "PLAYLIST": 13,
      "SUBSCRIBER": 3,
      "NO_LINK_OTHER": 1
     },
     "retention": [
      [
       0.01,
-      2.752,
+      2.753,
       0.834
      ],
      [
@@ -514,7 +639,7 @@
      ],
      [
       0.91,
-      2.666,
+      2.667,
       0.952
      ],
      [
@@ -529,25 +654,25 @@
     "title": "Pause When Earth = Jupiter 🪐 Cosmo Is Pumping Earth Up #Shorts",
     "published": "2026-12-21T13:42:51+00:00",
     "duration": "PT4S",
-    "views": 30984,
-    "engagedViews": 7476,
-    "estimatedMinutesWatched": 1729,
+    "views": 31025,
+    "engagedViews": 7486,
+    "estimatedMinutesWatched": 1731,
     "averageViewDuration": 11,
-    "averageViewPercentage": 284.17,
-    "likes": 435,
+    "averageViewPercentage": 284.11,
+    "likes": 436,
     "comments": 38,
     "shares": 12,
     "subscribersGained": 24,
     "subscribersLost": 1,
     "traffic_sources": {
-     "SHORTS": 29186,
-     "YT_SEARCH": 1413,
+     "SHORTS": 29208,
+     "YT_SEARCH": 1417,
      "YT_OTHER_PAGE": 179,
-     "YT_CHANNEL": 134,
+     "YT_CHANNEL": 144,
      "SUBSCRIBER": 18,
      "EXT_URL": 18,
      "PLAYLIST": 18,
-     "NOTIFICATION": 4,
+     "NOTIFICATION": 9,
      "NO_LINK_OTHER": 3,
      "HASHTAGS": 3,
      "SOUND_PAGE": 1
@@ -560,17 +685,17 @@
      ],
      [
       0.06,
-      3.754,
+      3.753,
       0.878
      ],
      [
       0.11,
-      3.736,
+      3.735,
       0.913
      ],
      [
       0.16,
-      3.699,
+      3.698,
       0.935
      ],
      [
@@ -580,12 +705,12 @@
      ],
      [
       0.26,
-      3.58,
+      3.579,
       0.951
      ],
      [
       0.31,
-      3.238,
+      3.237,
       0.952
      ],
      [
@@ -595,12 +720,12 @@
      ],
      [
       0.41,
-      3.28,
+      3.279,
       0.952
      ],
      [
       0.46,
-      3.362,
+      3.361,
       0.952
      ],
      [
@@ -610,7 +735,7 @@
      ],
      [
       0.56,
-      3.068,
+      3.067,
       0.952
      ],
      [
@@ -625,17 +750,17 @@
      ],
      [
       0.71,
-      2.898,
+      2.897,
       0.952
      ],
      [
       0.76,
-      2.844,
+      2.843,
       0.952
      ],
      [
       0.81,
-      2.796,
+      2.795,
       0.952
      ],
      [
@@ -660,20 +785,20 @@
     "title": "How Many Moons to Get Home? 🌕 Cosmo Is Stuck #Shorts",
     "published": "2026-12-20T13:37:34+00:00",
     "duration": "PT4S",
-    "views": 24965,
-    "engagedViews": 6299,
-    "estimatedMinutesWatched": 1592,
+    "views": 24976,
+    "engagedViews": 6302,
+    "estimatedMinutesWatched": 1593,
     "averageViewDuration": 12,
-    "averageViewPercentage": 315.24,
-    "likes": 321,
+    "averageViewPercentage": 315.27,
+    "likes": 322,
     "comments": 30,
     "shares": 3,
     "subscribersGained": 15,
     "subscribersLost": 4,
     "traffic_sources": {
-     "SHORTS": 23701,
+     "SHORTS": 23705,
      "YT_SEARCH": 833,
-     "YT_CHANNEL": 207,
+     "YT_CHANNEL": 214,
      "YT_OTHER_PAGE": 188,
      "PLAYLIST": 22,
      "SUBSCRIBER": 8,
@@ -683,17 +808,17 @@
     "retention": [
      [
       0.01,
-      2.844,
+      2.846,
       0.834
      ],
      [
       0.06,
-      3.788,
+      3.789,
       0.878
      ],
      [
       0.11,
-      3.757,
+      3.758,
       0.913
      ],
      [
@@ -703,17 +828,17 @@
      ],
      [
       0.21,
-      3.716,
+      3.717,
       0.946
      ],
      [
       0.26,
-      3.45,
+      3.451,
       0.95
      ],
      [
       0.31,
-      3.424,
+      3.425,
       0.952
      ],
      [
@@ -723,17 +848,17 @@
      ],
      [
       0.41,
-      3.459,
+      3.46,
       0.952
      ],
      [
       0.46,
-      3.499,
+      3.5,
       0.952
      ],
      [
       0.51,
-      3.415,
+      3.416,
       0.952
      ],
      [
@@ -748,17 +873,17 @@
      ],
      [
       0.66,
-      3.027,
+      3.026,
       0.952
      ],
      [
       0.71,
-      2.963,
+      2.962,
       0.952
      ],
      [
       0.76,
-      2.899,
+      2.898,
       0.952
      ],
      [
@@ -773,7 +898,7 @@
      ],
      [
       0.91,
-      2.789,
+      2.788,
       0.952
      ],
      [
@@ -788,31 +913,31 @@
     "title": "Pause at Exactly 15°C 🌍 How Far Off Were You? #Shorts",
     "published": "2026-12-19T13:32:18+00:00",
     "duration": "PT4S",
-    "views": 36418,
-    "engagedViews": 8712,
-    "estimatedMinutesWatched": 2366,
+    "views": 36438,
+    "engagedViews": 8718,
+    "estimatedMinutesWatched": 2367,
     "averageViewDuration": 13,
-    "averageViewPercentage": 331.46,
+    "averageViewPercentage": 331.4,
     "likes": 438,
     "comments": 32,
     "shares": 3,
     "subscribersGained": 20,
     "subscribersLost": 4,
     "traffic_sources": {
-     "SHORTS": 34561,
+     "SHORTS": 34570,
      "YT_SEARCH": 1133,
      "YT_OTHER_PAGE": 358,
-     "YT_CHANNEL": 305,
+     "YT_CHANNEL": 309,
      "PLAYLIST": 22,
      "SUBSCRIBER": 21,
+     "NOTIFICATION": 10,
      "EXT_URL": 9,
-     "NO_LINK_OTHER": 6,
-     "NOTIFICATION": 3
+     "NO_LINK_OTHER": 6
     },
     "retention": [
      [
       0.01,
-      3.266,
+      3.265,
       0.834
      ],
      [
@@ -827,42 +952,42 @@
      ],
      [
       0.16,
-      3.882,
+      3.881,
       0.935
      ],
      [
       0.21,
-      3.886,
+      3.885,
       0.946
      ],
      [
       0.26,
-      3.663,
+      3.662,
       0.95
      ],
      [
       0.31,
-      3.65,
+      3.649,
       0.952
      ],
      [
       0.36,
-      3.675,
+      3.674,
       0.952
      ],
      [
       0.41,
-      3.711,
+      3.71,
       0.952
      ],
      [
       0.46,
-      3.771,
+      3.77,
       0.952
      ],
      [
       0.51,
-      3.687,
+      3.686,
       0.952
      ],
      [
@@ -872,7 +997,7 @@
      ],
      [
       0.61,
-      3.265,
+      3.264,
       0.952
      ],
      [
@@ -882,7 +1007,7 @@
      ],
      [
       0.71,
-      3.103,
+      3.102,
       0.952
      ],
      [
@@ -897,12 +1022,12 @@
      ],
      [
       0.86,
-      2.93,
+      2.929,
       0.952
      ],
      [
       0.91,
-      2.878,
+      2.877,
       0.952
      ],
      [
@@ -917,20 +1042,20 @@
     "title": "Pause at Exactly 9 mm 🕳️ Earth Becomes a Black Hole #Shorts",
     "published": "2026-12-18T13:27:15+00:00",
     "duration": "PT4S",
-    "views": 21026,
-    "engagedViews": 5506,
+    "views": 21039,
+    "engagedViews": 5510,
     "estimatedMinutesWatched": 1323,
     "averageViewDuration": 12,
-    "averageViewPercentage": 304.38,
+    "averageViewPercentage": 304.41,
     "likes": 239,
     "comments": 31,
     "shares": 1,
     "subscribersGained": 6,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 19873,
+     "SHORTS": 19878,
      "YT_SEARCH": 628,
-     "YT_CHANNEL": 308,
+     "YT_CHANNEL": 316,
      "YT_OTHER_PAGE": 195,
      "SOUND_PAGE": 10,
      "SUBSCRIBER": 6,
@@ -1026,12 +1151,12 @@
      ],
      [
       0.86,
-      2.7,
+      2.701,
       0.952
      ],
      [
       0.91,
-      2.65,
+      2.651,
       0.952
      ],
      [
@@ -1046,19 +1171,19 @@
     "title": "Pause at Exactly 0 m 🕳️ Save Cosmo From the Black Hole #Shorts",
     "published": "2026-12-17T13:24:28+00:00",
     "duration": "PT5S",
-    "views": 10169,
-    "engagedViews": 2715,
-    "estimatedMinutesWatched": 760,
+    "views": 10183,
+    "engagedViews": 2718,
+    "estimatedMinutesWatched": 761,
     "averageViewDuration": 14,
-    "averageViewPercentage": 285.14,
+    "averageViewPercentage": 285.28,
     "likes": 110,
     "comments": 21,
     "shares": 0,
-    "subscribersGained": 4,
-    "subscribersLost": 0,
+    "subscribersGained": 5,
+    "subscribersLost": 1,
     "traffic_sources": {
-     "SHORTS": 9569,
-     "YT_CHANNEL": 308,
+     "SHORTS": 9577,
+     "YT_CHANNEL": 314,
      "YT_SEARCH": 162,
      "YT_OTHER_PAGE": 112,
      "PLAYLIST": 16,
@@ -1069,52 +1194,52 @@
     "retention": [
      [
       0.01,
-      3.08,
+      3.081,
       0.834
      ],
      [
       0.06,
-      3.743,
+      3.744,
       0.878
      ],
      [
       0.11,
-      3.726,
+      3.727,
       0.913
      ],
      [
       0.16,
-      3.713,
+      3.714,
       0.935
      ],
      [
       0.21,
-      3.686,
+      3.688,
       0.946
      ],
      [
       0.26,
-      3.667,
+      3.669,
       0.95
      ],
      [
       0.31,
-      3.683,
+      3.685,
       0.952
      ],
      [
       0.36,
-      3.712,
+      3.713,
       0.952
      ],
      [
       0.41,
-      3.711,
+      3.712,
       0.952
      ],
      [
       0.46,
-      3.264,
+      3.265,
       0.952
      ],
      [
@@ -1134,37 +1259,37 @@
      ],
      [
       0.66,
-      3.159,
+      3.161,
       0.952
      ],
      [
       0.71,
-      3.062,
+      3.064,
       0.952
      ],
      [
       0.76,
-      2.986,
+      2.988,
       0.952
      ],
      [
       0.81,
-      2.904,
+      2.906,
       0.952
      ],
      [
       0.86,
-      2.854,
+      2.856,
       0.952
      ],
      [
       0.91,
-      2.809,
+      2.811,
       0.952
      ],
      [
       0.96,
-      2.787,
+      2.788,
       0.952
      ]
     ]
@@ -1174,22 +1299,22 @@
     "title": "Pause at Exactly 0.0 m 🌕 Perfect Moon Landing? #Shorts",
     "published": "2026-12-16T12:03:24+00:00",
     "duration": "PT5S",
-    "views": 21692,
-    "engagedViews": 5762,
+    "views": 21700,
+    "engagedViews": 5763,
     "estimatedMinutesWatched": 1434,
     "averageViewDuration": 11,
-    "averageViewPercentage": 233.04,
+    "averageViewPercentage": 233.02999999999997,
     "likes": 287,
     "comments": 53,
     "shares": 2,
     "subscribersGained": 7,
     "subscribersLost": 0,
     "traffic_sources": {
-     "SHORTS": 20452,
+     "SHORTS": 20456,
      "YT_SEARCH": 709,
-     "YT_CHANNEL": 291,
+     "YT_CHANNEL": 294,
      "YT_OTHER_PAGE": 189,
-     "PLAYLIST": 29,
+     "PLAYLIST": 30,
      "SOUND_PAGE": 12,
      "SUBSCRIBER": 7,
      "NO_LINK_OTHER": 1,
@@ -1264,7 +1389,7 @@
      ],
      [
       0.66,
-      2.605,
+      2.604,
       0.952
      ],
      [
@@ -1304,21 +1429,21 @@
     "title": "Pause at Exactly 11.2 km/s 🚀 Can You Escape Earth? #Shorts",
     "published": "2026-12-14T12:02:18+00:00",
     "duration": "PT4S",
-    "views": 28614,
-    "engagedViews": 6715,
-    "estimatedMinutesWatched": 1651,
+    "views": 28618,
+    "engagedViews": 6717,
+    "estimatedMinutesWatched": 1652,
     "averageViewDuration": 12,
-    "averageViewPercentage": 314.12,
-    "likes": 284,
+    "averageViewPercentage": 314.07,
+    "likes": 285,
     "comments": 79,
     "shares": 4,
     "subscribersGained": 10,
     "subscribersLost": 2,
     "traffic_sources": {
      "SHORTS": 26991,
-     "YT_SEARCH": 808,
+     "YT_SEARCH": 809,
      "YT_OTHER_PAGE": 434,
-     "YT_CHANNEL": 329,
+     "YT_CHANNEL": 332,
      "NOTIFICATION": 27,
      "PLAYLIST": 15,
      "EXT_URL": 4,
@@ -1334,22 +1459,22 @@
      ],
      [
       0.06,
-      4.179,
+      4.178,
       0.878
      ],
      [
       0.11,
-      4.16,
+      4.159,
       0.913
      ],
      [
       0.16,
-      4.144,
+      4.143,
       0.936
      ],
      [
       0.21,
-      4.126,
+      4.125,
       0.946
      ],
      [
@@ -1359,7 +1484,7 @@
      ],
      [
       0.31,
-      3.635,
+      3.634,
       0.952
      ],
      [
@@ -1369,7 +1494,7 @@
      ],
      [
       0.41,
-      3.567,
+      3.566,
       0.952
      ],
      [
@@ -1379,7 +1504,7 @@
      ],
      [
       0.51,
-      3.688,
+      3.687,
       0.952
      ],
      [
@@ -1394,12 +1519,12 @@
      ],
      [
       0.66,
-      3.422,
+      3.421,
       0.952
      ],
      [
       0.71,
-      3.38,
+      3.379,
       0.952
      ],
      [
@@ -1414,7 +1539,7 @@
      ],
      [
       0.86,
-      3.257,
+      3.256,
       0.952
      ],
      [
@@ -1424,7 +1549,7 @@
      ],
      [
       0.96,
-      3.178,
+      3.177,
       0.952
      ]
     ]
@@ -1554,145 +1679,9 @@
       0.507
      ]
     ]
-   },
-   {
-    "id": "nOzzvSalhP0",
-    "title": "Pause Before It Hits Earth! ☄️ Can You Stop at 0 ms? #shorts",
-    "published": "2026-12-12T12:02:00+00:00",
-    "duration": "PT6S",
-    "views": 29992,
-    "engagedViews": 7599,
-    "estimatedMinutesWatched": 2270,
-    "averageViewDuration": 14,
-    "averageViewPercentage": 238.52,
-    "likes": 357,
-    "comments": 126,
-    "shares": 4,
-    "subscribersGained": 18,
-    "subscribersLost": 2,
-    "traffic_sources": {
-     "SHORTS": 28108,
-     "YT_SEARCH": 1351,
-     "YT_CHANNEL": 252,
-     "YT_OTHER_PAGE": 213,
-     "PLAYLIST": 25,
-     "SUBSCRIBER": 18,
-     "NOTIFICATION": 12,
-     "EXT_URL": 9,
-     "NO_LINK_OTHER": 3,
-     "SOUND_PAGE": 1
-    },
-    "retention": [
-     [
-      0.01,
-      2.746,
-      0.834
-     ],
-     [
-      0.06,
-      3.218,
-      0.877
-     ],
-     [
-      0.11,
-      3.182,
-      0.912
-     ],
-     [
-      0.16,
-      3.191,
-      0.934
-     ],
-     [
-      0.21,
-      2.997,
-      0.945
-     ],
-     [
-      0.26,
-      2.941,
-      0.949
-     ],
-     [
-      0.31,
-      2.899,
-      0.951
-     ],
-     [
-      0.36,
-      2.863,
-      0.951
-     ],
-     [
-      0.41,
-      2.811,
-      0.951
-     ],
-     [
-      0.46,
-      2.779,
-      0.951
-     ],
-     [
-      0.51,
-      2.76,
-      0.951
-     ],
-     [
-      0.56,
-      2.679,
-      0.951
-     ],
-     [
-      0.61,
-      2.434,
-      0.951
-     ],
-     [
-      0.66,
-      2.421,
-      0.951
-     ],
-     [
-      0.71,
-      2.526,
-      0.951
-     ],
-     [
-      0.76,
-      2.452,
-      0.951
-     ],
-     [
-      0.81,
-      2.403,
-      0.951
-     ],
-     [
-      0.86,
-      2.337,
-      0.951
-     ],
-     [
-      0.91,
-      2.318,
-      0.951
-     ],
-     [
-      0.96,
-      2.286,
-      0.951
-     ]
-    ]
    }
   ],
   "daily": [
-   {
-    "day": "2026-11-25",
-    "views": 453,
-    "estimatedMinutesWatched": 53,
-    "subscribersGained": 0
-   },
    {
     "day": "2026-11-26",
     "views": 1148,
@@ -1857,14 +1846,20 @@
    },
    {
     "day": "2026-12-23",
-    "views": 18279,
-    "estimatedMinutesWatched": 1026,
+    "views": 18084,
+    "estimatedMinutesWatched": 1018,
     "subscribersGained": 17
    },
    {
     "day": "2026-12-24",
     "views": 12353,
     "estimatedMinutesWatched": 668,
+    "subscribersGained": 7
+   },
+   {
+    "day": "2026-12-25",
+    "views": 7520,
+    "estimatedMinutesWatched": 412,
     "subscribersGained": 7
    }
   ]
@@ -1873,7 +1868,7 @@
   "account": {
    "id": "17841471851486149",
    "followers_count": 1,
-   "media_count": 33,
+   "media_count": 34,
    "username": "thespacecut"
   },
   "token": {
@@ -1890,6 +1885,21 @@
    ]
   },
   "media": [
+   {
+    "id": "18032923709920661",
+    "timestamp": "2026-12-27T21:01:52+0000",
+    "like_count": 0,
+    "comments_count": 1,
+    "media_product_type": "REELS",
+    "permalink": "https://www.instagram.com/reel/Dhd2GiWvPH4/",
+    "caption": "Which round was the most satisfying? 👀🔪",
+    "views": 0,
+    "reach": 0,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 0
+   },
    {
     "id": "18235028434331538",
     "timestamp": "2026-12-26T21:00:29+0000",
@@ -2249,21 +2259,6 @@
     "shares": 0,
     "total_interactions": 4,
     "ig_reels_avg_watch_time": 9829
-   },
-   {
-    "id": "18062487518589921",
-    "timestamp": "2026-12-03T11:01:08+0000",
-    "like_count": 2,
-    "comments_count": 1,
-    "media_product_type": "REELS",
-    "permalink": "https://www.instagram.com/reel/Dge-R30RoaJ/",
-    "caption": "How long to DRIVE to the Moon? 🚗🌕",
-    "views": 167,
-    "reach": 118,
-    "saved": 1,
-    "shares": 0,
-    "total_interactions": 4,
-    "ig_reels_avg_watch_time": 8721
    }
   ]
  }
