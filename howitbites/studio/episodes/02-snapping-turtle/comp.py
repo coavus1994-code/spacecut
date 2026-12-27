@@ -1,17 +1,19 @@
 import numpy as np,cv2,subprocess,sys
 from PIL import Image,ImageDraw,ImageFont
-W,H,NF=360,640,512; m=np.memmap('v.rgb',np.uint8,'r').reshape(NF,H,W,3); g=np.memmap('v.gl',np.uint8,'r').reshape(NF,H,W); FN='Silkscreen-Regular.ttf'
+W,H,NF=360,640,704; m=np.memmap('v.rgb',np.uint8,'r').reshape(NF,H,W,3); g=np.memmap('v.gl',np.uint8,'r').reshape(NF,H,W); FN='Silkscreen-Regular.ttf'
 def word(s,sz,col):
     f=ImageFont.truetype(FN,sz); w=int(f.getlength(s))+12; q=Image.new('L',(w,sz+14),0); ImageDraw.Draw(q).text((6,4),s,font=f,fill=255); a=(np.array(q)>110).astype(np.uint8); ys=np.where(a.max(1))[0]; a=np.pad(a[ys[0]:ys[-1]+1],4); o=cv2.dilate(a,np.ones((3,3) if sz<24 else (5,5),np.uint8)); o=np.maximum(o,np.roll(o,2 if sz>=24 else 1,0)); r=np.zeros(a.shape+(4,),np.uint8); r[o>0]=(12,6,20,255); r[a>0]=(*col,255); return r
 Y=(255,224,102); WH=(255,255,255); CY=(123,228,255); RD=(255,92,72)
-T=[(66,112,'IT HIT THE BONE',24,WH,34),(150,196,"HE WON'T LET GO",24,Y,40)]+[(208+8*k,216+8*k if k<5 else 272,f'HOUR {k+1}',32,WH if k<3 else Y,52) for k in range(6)]+[(286,331,'STEEL PIN',32,CY,48),(334,384,'6 STITCHES',32,CY,48),(388,432,'3 MONTHS LATER',24,WH,52),(446,512,'SHARE THIS WITH A FRIEND',16,WH,46),(446,512,"WHO'D TOUCH IT AGAIN",24,Y,68)]
+HR=[328,356,378,396,411,424,472]
+T=[(61,118,"HE WON'T LET GO",32,Y,40),(138,168,'IT HIT THE BONE',32,WH,34)]+[(HR[k],HR[k+1],f'HOUR {k+1}',40,WH if k<3 else Y,48) for k in range(6)]+[(478,520,'STEEL PIN',32,CY,48),(521,560,'6 STITCHES',32,CY,48),(564,630,'3 MONTHS LATER',32,WH,48),(636,704,'SHARE THIS WITH',24,WH,34),(636,704,"A FRIEND WHO'D",24,WH,62),(636,704,'TOUCH IT AGAIN',32,Y,92)]
 C=[(a,b,word(s,z,c),y) for a,b,s,z,c,y in T]
 YY,XX=np.mgrid[0:H,0:W].astype(np.float32); VIG=np.clip(1.06-.30*(((XX-W/2)/(W*.62))**2+((YY-H*.47)/(H*.62))**2),.62,1.06)[...,None]
 def fr(i,final=False):
-    a=m[i].astype(np.float32); G=g[i].astype(np.float32)/255.; ext=i<48 or 144<=i<208 or i>=432
+    a=m[i].astype(np.float32); G=g[i].astype(np.float32)/255.; ext=i<120 or 168<=i<200 or 296<=i<328 or i>=584
     L=a.max(2); src=a*(np.clip(G,0,1)[...,None]*1.0+np.clip((L-232)/23.,0,1)[...,None]*(.22 if ext else .12)); s=cv2.resize(src,(W//2,H//2),interpolation=cv2.INTER_AREA); b=cv2.GaussianBlur(s,(0,0),2.2)*.75+cv2.GaussianBlur(s,(0,0),7)*.85+cv2.GaussianBlur(s,(0,0),20)*.55
     a=a*VIG
-    if 284<=i<390: a*=1-.72*min(1,(i-283)/5,(390-i)/5)*np.clip(1-np.abs(np.arange(H)-62)/62.,0,1)[:,None,None]**.7
+    if i>=632: a*=1-.60*min(1,(i-631)/5,(704-i)/5)*np.clip(1.25-np.abs(np.arange(H)-76)/80.,0,1)[:,None,None]
+    if 474<=i<584: a*=1-.72*min(1,(i-473)/5,(584-i)/5)*np.clip(1-np.abs(np.arange(H)-62)/62.,0,1)[:,None,None]**.7
     if final:
         a=cv2.resize(np.clip(a,0,255).astype(np.uint8),(W*3,H*3),interpolation=cv2.INTER_NEAREST).astype(np.float32); b=cv2.resize(b,(W*3,H*3),interpolation=cv2.INTER_LINEAR); k=3
     else: b=cv2.resize(b,(W,H),interpolation=cv2.INTER_LINEAR); k=1
