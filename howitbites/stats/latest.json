@@ -1,22 +1,30 @@
 {
- "taken_at": "2026-12-26T20:24+09:00",
- "youtube": [],
+ "taken_at": "2026-12-27T09:49+09:00",
+ "youtube": [
+  {
+   "id": "GE7hST_uotM",
+   "title": "How a Rattlesnake Bite Works 🐍 #Shorts",
+   "published": "2026-12-26T21:01:20+00:00",
+   "views": 904,
+   "likes": 8
+  }
+ ],
  "posts": {
   "01-rattlesnake": {
    "yt": {
     "id": "6b2f81a73b7750b7eae9a399",
-    "status": "scheduled",
+    "status": "sent",
     "dueAt": "2026-12-26T21:00:00.000Z",
-    "sentAt": null,
-    "externalLink": null,
+    "sentAt": "2026-12-26T21:00:58.423Z",
+    "externalLink": "https://www.youtube.com/shorts/GE7hST_uotM",
     "error": null
    },
    "ig": {
     "id": "6b2f81a79150bd720a9b17b2",
-    "status": "scheduled",
+    "status": "sent",
     "dueAt": "2026-12-26T21:00:00.000Z",
-    "sentAt": null,
-    "externalLink": null,
+    "sentAt": "2026-12-26T21:02:37.629Z",
+    "externalLink": "https://www.instagram.com/reel/DhbRVO4NFO-/",
     "error": null
    }
   },
