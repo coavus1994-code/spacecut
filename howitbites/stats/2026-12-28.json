@@ -1,0 +1,60 @@
+{
+ "taken_at": "2026-12-28T14:39+09:00",
+ "youtube_error": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCadEPrBVpo3P-ocgG_m-cyQ",
+ "posts": {
+  "01-rattlesnake": {
+   "yt": {
+    "id": "6b2f81a73b7750b7eae9a399",
+    "status": "sent",
+    "dueAt": "2026-12-26T21:00:00.000Z",
+    "sentAt": "2026-12-26T21:00:58.423Z",
+    "externalLink": "https://www.youtube.com/shorts/GE7hST_uotM",
+    "error": null
+   },
+   "ig": {
+    "id": "6b2f81a79150bd720a9b17b2",
+    "status": "sent",
+    "dueAt": "2026-12-26T21:00:00.000Z",
+    "sentAt": "2026-12-26T21:02:37.629Z",
+    "externalLink": "https://www.instagram.com/reel/DhbRVO4NFO-/",
+    "error": null
+   }
+  },
+  "02-snapping-turtle": {
+   "yt": {
+    "id": "6b2fa1ae20526577bbc0d5a4",
+    "status": "scheduled",
+    "dueAt": "2026-12-28T21:00:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null
+   },
+   "ig": {
+    "id": "6b2fa1ae20526577bbc0d5a5",
+    "status": "scheduled",
+    "dueAt": "2026-12-28T21:00:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null
+   }
+  },
+  "03-mantis-shrimp": {
+   "yt": {
+    "id": "6b308bda7c55a0d32573d59f",
+    "status": "scheduled",
+    "dueAt": "2026-12-30T21:00:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null
+   },
+   "ig": {
+    "id": "6b308bdb37f76de5f0c083ec",
+    "status": "scheduled",
+    "dueAt": "2026-12-30T21:00:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null
+   }
+  }
+ }
+}
