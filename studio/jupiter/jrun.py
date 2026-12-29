@@ -10,7 +10,7 @@ def jup_job(frames,W=1080,H=1920,spp=8,out='t',q=95,redo=False,sheet_=None,cols=
     for n in UN: inf.push_constant('VEC4',n)
     inf.push_constant('VEC4','uTile')
     for i,n in enumerate(S): inf.sampler(i,'FLOAT_3D' if i<2 else 'FLOAT_2D',n)
-    inf.image(0,'RGBA32F','FLOAT_2D','acc',qualifiers={'READ','WRITE'}); inf.local_group_size(8,8); inf.typedef_source(''); body=open(os.path.join(JB,'jup.glsl'),encoding='utf-8').read()
+    inf.image(0,'RGBA32F','FLOAT_2D','acc',qualifiers={'READ','WRITE'}); inf.local_group_size(8,8); inf.typedef_source(''); body=open(os.path.join(JB,'jup.glsl'),encoding='utf-8').read().replace('//DEEP',open(os.path.join(JB,'deep.glsl'),encoding='utf-8').read())
     inf.compute_source(body+'\nvoid main(){ ivec2 p=ivec2(gl_GlobalInvocationID.xy)+ivec2(uTile.xy); if(p.x>=int(uRes.x)||p.y>=int(uRes.y)) return; vec4 o=uTile.z>0.5?imageLoad(acc,p):vec4(0.); vec3 c=min(max(shade(vec2(p),uTile.z),vec3(0.)),vec3(14.)); if(any(isnan(c))) c=vec3(0.); imageStore(acc,p,o+vec4(c,1.)); }')
     sh=gpu.shader.create_from_info(inf); beat('shader',round(time.time()-T0,1)); acc=gpu.types.GPUTexture((W,H),format='RGBA32F'); D=os.path.join(CAT_BASE,'fr','jup',out); os.makedirs(D,exist_ok=True); tg=dict(__name__='tone'); exec(open(os.path.join(JB,'tone.py')).read(),tg); im=bpy.data.images.new('o',W,H,alpha=False); im.colorspace_settings.name='Non-Color'; L=[]
     fr=[f for a in frames for f in (range(*a) if isinstance(a,(list,tuple)) else [a])]; TW,TH=216,192

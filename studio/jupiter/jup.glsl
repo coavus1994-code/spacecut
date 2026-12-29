@@ -33,7 +33,7 @@ float shape(vec3 p,float h,int lod,out float tone){
     float hole=smoothstep(.60,.74,B(vec3(p.xy/540.,.83)).z)*(1.-smoothstep(4.,16.,h)); d*=1.-hole*.0; }
   if(h>8.){ float x_=abs(p.x-uCam.x+7.*sin(p.y*.03)+(b.w-.5)*40.); d*=mix(1.,smoothstep(8.,24.,x_),smoothstep(8.,20.,h)); }
   if(h<6.){                                    // columns that join the decks, and the lower water clouds
-    float col=smoothstep(.30,.75,weather(p.xy+vec2(260.,90.)+(z3.yz-.5)*90.).x); float bt=-58.+26.*smoothstep(.35,.65,w.y)+10.*w.x; float pr=max(col*smoothstep(-90.,-60.,h)*(1.-smoothstep(-6.,4.,h)),(1.-smoothstep(bt-10.,bt+6.,h))); float cov=pr*.90; d=max(d,rmp(bs,1.-cov,1.-cov+.30,0.,1.)*sat(pr*1.4)); }
+    float col=smoothstep(.30,.75,weather(p.xy+vec2(260.,90.)+(z3.yz-.5)*90.).x); col=max(col,smoothstep(.56,.70,B(vec3((p.xy+(z3.xz-.5)*80.)/330.,.27)).w*.7+z3.w*.3)); float bt=-58.+26.*smoothstep(.35,.65,w.y)+10.*w.x; float pr=max(col*smoothstep(-90.,-60.,h)*(1.-smoothstep(-6.,4.,h)),(1.-smoothstep(bt-10.,bt+6.,h))); float cov=pr*.90; d=max(d,rmp(bs,1.-cov,1.-cov+.30,0.,1.)*sat(pr*1.4)); }
   if(h<-4.){ float x_=abs(p.x-uCam.x+9.*sin(p.y*.021+p.z*.05)+(b.w-.5)*58.+(Dt(p/31.).x-.5)*22.); d*=mix(1.,smoothstep(26.,50.,x_),smoothstep(-4.,-14.,h)*(1.-smoothstep(-44.,-60.,h)*0.)*smoothstep(-66.,-50.,h)); }
   if(d<=0.) return 0.;
   if(lod<2){ vec4 e=Dt(vec3(q.xy/23.,q.z/19.)+ (b.yzw-.5)*.30); float er=lod==0? e.x*.50+Dt(q/8.1+b.yzw*.22).x*.32+Dt(q/2.9).y*.18 : e.x; float nr=1.-smoothstep(20.,110.,length(p-uCam.xyz)); if(lod==0&&nr>0.) er+=(Dt(q/1.13).x-.5)*.30*nr; d=rmp(d,er*.70,1.,0.,1.); }
@@ -75,5 +75,6 @@ vec3 trace(vec3 ro,vec3 rd,vec3 sun,float jit){
     vec3 v=col+T*bg; if(T<.012) v=col; col=mix(bg,v,near_); }
   else col=bg;
   return col; }
+//DEEP
 vec3 shade(vec2 px,float seed){ // px in full-frame pixels
-  float j1=hash(vec3(px,seed)),j2=hash(vec3(px.yx,seed+7.)),j3=hash(vec3(px,seed+13.)); vec2 u=(px+vec2(j1,j2)-.5*uRes.xy)/uRes.y*2.*uRes.z; float sh=j3-.5; vec3 ro=uCam.xyz+uVel.xyz*sh*uVel.w; ro.z=max(ro.z,uCam.z<0.?-90.:-90.); vec3 rd=normalize(uF.xyz+u.x*uX.xyz-u.y*uY.xyz); return trace(vec3(ro),rd,normalize(uSun.xyz),fract(j2*7.13+j1)); }
+  float j1=hash(vec3(px,seed)),j2=hash(vec3(px.yx,seed+7.)),j3=hash(vec3(px,seed+13.)); vec2 u=(px+vec2(j1,j2)-.5*uRes.xy)/uRes.y*2.*uRes.z; float sh=j3-.5; vec3 ro=uCam.xyz+uVel.xyz*sh*uVel.w; ro.z=max(ro.z,uCam.z<0.?-90.:-90.); vec3 rd=normalize(uF.xyz+u.x*uX.xyz-u.y*uY.xyz); float dk=dot(uD,vec4(1.)); vec3 c=vec3(0.); if(dk<.999) c+=(1.-dk)*trace(vec3(ro),rd,normalize(uSun.xyz),fract(j2*7.13+j1)); if(dk>.001) c+=deepAll(normalize(vec3(u.x,-u.y,1.)),uCam.w+sh*uVel.w,uFl.y,j1); return c; }

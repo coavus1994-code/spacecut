@@ -1,1 +1,3 @@
-L=[(.15,0),(2.15,1),(4.25,2),(5.75,3),(6.95,4)]
+T=[(.25,"What happens if you fall into Jupiter?"),(3.25,"Its gravity drags you in, at sixty kilometers every second."),(8.35,"First, the clouds. Frozen ammonia, colder than anywhere on Earth."),(15.85,"Under them, lightning."),(18.35,"And no ground to land on."),(21.55,"In nineteen ninety five, NASA dropped a probe in here."),(25.45,"It lasted fifty eight minutes."),(28.95,"Deeper, the gas is crushed into liquid. No surface. It just gets thicker."),(35.0,"Then, hydrogen turns into liquid metal."),(38.0,"Hotter than the surface of the Sun."),(41.95,"And the core? It may not even be solid."),(45.05,"You never land. You become Jupiter.")]
+SHOW={"nineteen ninety five,":"1995","sixty":"60","fifty eight":"58"}
+L=[(t,i) for i,(t,_) in enumerate(T)]

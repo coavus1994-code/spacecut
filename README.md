@@ -22,3 +22,5 @@ Without them it records `{"skipped": ...}` and the rest of the snapshot is uncha
 - `studio/jupiter/`: 구름·대기를 GLSL로 직접 계산(레이마칭)해 사용자 PC(RX 6600)의 백그라운드 블렌더 `gpu` 모듈로 돌린다. 풀 HD 16샘플이 프레임당 1~2초(8초 영상 약 4분).
 - 순서: noise.py·swirl.py(무늬 데이터) → path.py(카메라) → mkuni.py → PC 작업 `jup_job` → jcomp.py(글자) + vo.py·jsnd.py(소리).
 - 사용자가 원하는 기준 영상: 캐릭터 없이, 끊기지 않는 카메라 한 번, 실사 같은 우주, 적은 글자.
+- 전체판(48.6초): `deep.glsl` 이 빛 아래 구간(탐사선 압괴 → 액체 수소 → 금속 수소 → 핵). 1,458프레임 렌더링 약 17분. 내레이션은 asr.py 로 받아쓰기 검사.
+- 사용자 평가: 8초 시범판에 "오 지린다", 길이는 30초를 넘어도 된다고 함(2026-12-30).
