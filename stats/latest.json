@@ -1,6 +1,13 @@
 {
- "taken_at": "2026-12-30T05:37+09:00",
+ "taken_at": "2026-12-30T06:08+09:00",
  "youtube": [
+  {
+   "id": "Tb8f0mzNdns",
+   "title": "Pause at Exactly Midnight 🎆 Did You Make It to 2027? #Shorts",
+   "published": "2026-12-29T21:00:26+00:00",
+   "views": 3,
+   "likes": 0
+  },
   {
    "id": "mutU5sZYu44",
    "title": "Pause to BONK the Tuna Thief 🔨 Can You Hit IMPOSSIBLE? #Shorts",
@@ -47,7 +54,7 @@
    "id": "WnSP06ZKPY8",
    "title": "Can You Outpause Light? 🎄 Cosmo Lights Up the Moon #Shorts",
    "published": "2026-12-23T13:53:18+00:00",
-   "views": 13895,
+   "views": 13896,
    "likes": 173
   },
   {
@@ -98,13 +105,6 @@
    "published": "2026-12-16T12:03:24+00:00",
    "views": 21718,
    "likes": 287
-  },
-  {
-   "id": "NRIOQ2IkS_s",
-   "title": "Pause at Exactly 11.2 km/s 🚀 Can You Escape Earth? #Shorts",
-   "published": "2026-12-14T12:02:18+00:00",
-   "views": 28636,
-   "likes": 285
   }
  ],
  "youtube_analytics": {
@@ -114,9 +114,17 @@
    "title": "The Space Cut",
    "viewCount": 286032,
    "subscriberCount": 140,
-   "videoCount": 35
+   "videoCount": 36
   },
   "videos": [
+   {
+    "id": "Tb8f0mzNdns",
+    "title": "Pause at Exactly Midnight 🎆 Did You Make It to 2027? #Shorts",
+    "published": "2026-12-29T21:00:26+00:00",
+    "duration": "PT6S",
+    "traffic_sources": {},
+    "retention": []
+   },
    {
     "id": "mutU5sZYu44",
     "title": "Pause to BONK the Tuna Thief 🔨 Can You Hit IMPOSSIBLE? #Shorts",
@@ -1780,136 +1788,6 @@
      [
       0.96,
       2.179,
-      0.952
-     ]
-    ]
-   },
-   {
-    "id": "NRIOQ2IkS_s",
-    "title": "Pause at Exactly 11.2 km/s 🚀 Can You Escape Earth? #Shorts",
-    "published": "2026-12-14T12:02:18+00:00",
-    "duration": "PT4S",
-    "views": 28634,
-    "engagedViews": 6719,
-    "estimatedMinutesWatched": 1652,
-    "averageViewDuration": 12,
-    "averageViewPercentage": 314.04,
-    "likes": 285,
-    "comments": 79,
-    "shares": 4,
-    "subscribersGained": 10,
-    "subscribersLost": 2,
-    "traffic_sources": {
-     "SHORTS": 26983,
-     "YT_SEARCH": 810,
-     "YT_OTHER_PAGE": 434,
-     "YT_CHANNEL": 355,
-     "NOTIFICATION": 27,
-     "PLAYLIST": 15,
-     "EXT_URL": 4,
-     "SUBSCRIBER": 3,
-     "NO_LINK_OTHER": 2,
-     "SOUND_PAGE": 1
-    },
-    "retention": [
-     [
-      0.01,
-      3.085,
-      0.834
-     ],
-     [
-      0.06,
-      4.178,
-      0.878
-     ],
-     [
-      0.11,
-      4.159,
-      0.913
-     ],
-     [
-      0.16,
-      4.143,
-      0.936
-     ],
-     [
-      0.21,
-      4.125,
-      0.946
-     ],
-     [
-      0.26,
-      4.005,
-      0.951
-     ],
-     [
-      0.31,
-      3.634,
-      0.952
-     ],
-     [
-      0.36,
-      3.571,
-      0.952
-     ],
-     [
-      0.41,
-      3.566,
-      0.952
-     ],
-     [
-      0.46,
-      3.584,
-      0.952
-     ],
-     [
-      0.51,
-      3.686,
-      0.952
-     ],
-     [
-      0.56,
-      3.647,
-      0.952
-     ],
-     [
-      0.61,
-      3.462,
-      0.952
-     ],
-     [
-      0.66,
-      3.421,
-      0.952
-     ],
-     [
-      0.71,
-      3.379,
-      0.952
-     ],
-     [
-      0.76,
-      3.334,
-      0.952
-     ],
-     [
-      0.81,
-      3.298,
-      0.952
-     ],
-     [
-      0.86,
-      3.256,
-      0.952
-     ],
-     [
-      0.91,
-      3.206,
-      0.952
-     ],
-     [
-      0.96,
-      3.177,
       0.952
      ]
     ]
