@@ -1,5 +1,5 @@
 {
- "taken_at": "2026-12-29T14:39+09:00",
+ "taken_at": "2026-12-29T16:12+09:00",
  "youtube_error": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCadEPrBVpo3P-ocgG_m-cyQ",
  "posts": {
   "01-rattlesnake": {
@@ -49,6 +49,16 @@
     "id": "6b308bdb37f76de5f0c083ec",
     "status": "scheduled",
     "dueAt": "2026-12-30T21:00:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null
+   }
+  },
+  "04-cookiecutter-shark": {
+   "ig": {
+    "id": "6b3349d67ea0379e221b4be3",
+    "status": "scheduled",
+    "dueAt": "2027-01-01T21:00:00.000Z",
     "sentAt": null,
     "externalLink": null,
     "error": null
