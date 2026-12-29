@@ -142,17 +142,17 @@ def compose(text, video_title, cid):
         if re.search(r'\b(lag|laggy|phone)\b|🐢', q):
             return pick(["The lag is still in 2026 😂 Run it back!", "Your phone celebrated late 📱🎆 One more try"], cid)
         if n == 0 or n is None and re.search(r'\b(midnight|nailed|got it|did it|perfect|first try|made it)\b|🏆', q) and not re.search(r"\b(not|can'?t|cannot|never|miss(ed)?|almost|didn'?t|late|early)\b", q):
-            return pick(["MIDNIGHT! 🎆 You're the first one in 2027", "0 ms?! Cosmo owes you the first tuna of 2027 🐱🏆"], cid)
+            return pick(["MIDNIGHT! 🎆 You're the first one in 2027", "0 ms?! That's the first perfect score of 2027 🏆"], cid)
         if n is not None:
             if re.search(r'\blate\b', q):
-                return pick(["{n} ms late. Welcome back to 2026 😹", "{n} ms late! The Moon is parked on the sign now 🌕💥"], cid).format(n=n)
+                return pick(["{n} ms late. Welcome back to 2026 😹", "{n} ms late! That glass never stood a chance 🌕💥"], cid).format(n=n)
             if re.search(r'\bearly\b', q) or n <= 100:
-                return pick(["{n} ms off! So close to 2027 👀", "Only {n} ms away 🎆 Try again before the year ends!"] if n <= 100 else ["{n} ms early! 2027 isn't ready for you yet 😼", "{n} ms early. Patience, Cosmo is still hanging up there 🐱"], cid).format(n=n)
+                return pick(["{n} ms off! So close to 2027 👀", "Only {n} ms away 🎆 Try again before the year ends!"] if n <= 100 else ["{n} ms early! 2027 isn't ready for you yet 😼", "{n} ms early. The Moon needs a little more time 🌕"], cid).format(n=n)
             return pick(["{n} ms! Can you get under 100? 👀", "{n} ms off 🌕 Run it back!"], cid).format(n=n)
         if re.search(r'happy new year|happy 2027|new year', q):
             return pick(["Happy New Year from Cosmo! 🎆🐱", "Happy 2027! 🎉 Mind the Moon 🌕"], cid)
         if '?' not in t and re.search(r"\b(late|miss(ed)?|2026|can'?t|never|too (fast|hard)|stuck|early)\b|😭", q):
-            return pick(["Stuck in 2026 with Cosmo 😹 Rewind!", "The 6 always comes back 😭 One more try"], cid)
+            return pick(["Stuck in 2026 😹 Rewind!", "The Moon wins again 😭 One more try"], cid)
     if '100% cat' in vt and re.search(r"\bmy\b.{0,20}\b(cat|kitty|kitten|pet)\b.*\b(dead|died|passed|gone|sick)\b|\b(rip|miss) my\b", t):
         return "So sorry to hear that 🤍 Thank you for sharing."
     if '100% cat' in vt and len(t) < 90:                      # scores: "6% off, 100 ms early" / "39% too much cat"

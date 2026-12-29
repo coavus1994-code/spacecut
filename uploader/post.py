@@ -9,6 +9,7 @@ meta.json:
   "thumb_offset_ms": 900,
   "yt_title": "... #shorts",
   "yt_description": "...",
+  "ig_trial": "MANUAL",   # optional: publish as an Instagram trial reel (non-followers only). MANUAL | SS_PERFORMANCE
   "ig_time": "06:00",     # KST, optional. Both platforms go out together on the queue day
   "yt_time": "06:00"      # KST, optional (06:00 KST = 4 pm US-East the day before)
 }
@@ -51,12 +52,16 @@ def post_instagram(video, meta, dry=False):
     uid = IG_USER_ID
     me = ig('GET', uid, params={'fields': 'username'})
     log('IG account:', me.get('username'), uid)
+    trial = {'trial_params': json.dumps({'graduation_strategy': meta['ig_trial']})} if meta.get('ig_trial') else {}
     if dry:
+        if trial:                     # an unpublished container shows whether this account may post trial reels
+            c = ig('POST', f'{uid}/media', data={'media_type': 'REELS', 'upload_type': 'resumable', 'caption': 'check', **trial})
+            log('trial reel check OK, container', c.get('id'), '(not published)')
         return None
     size = os.path.getsize(video)
     c = ig('POST', f'{uid}/media', data={
-        'media_type': 'REELS', 'upload_type': 'resumable', 'share_to_feed': 'true',
-        'caption': meta['ig_caption'], 'thumb_offset': str(meta.get('thumb_offset_ms', 900)),
+        'media_type': 'REELS', 'upload_type': 'resumable', **({} if trial else {'share_to_feed': 'true'}),
+        'caption': meta['ig_caption'], 'thumb_offset': str(meta.get('thumb_offset_ms', 900)), **trial,
     })
     cid = c['id']
     log('container', cid)

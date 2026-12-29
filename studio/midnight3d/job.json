@@ -1,1 +1,0 @@
-{"code": ["gpu.py", "kit.py", "cosmo2.py", "t_head.py", "props.py", "acting.py", "ny.py"], "call": "ny_job", "args": {"frames": [20, 60, 80, 150, [0, 151]], "pct": 100, "spp": 56, "out": "hf", "mb": 1}}
