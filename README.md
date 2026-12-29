@@ -11,3 +11,9 @@ Secrets: `IG_TOKEN`, `BUFFER_KEY`. Manual run: Actions → daily-post → Run wo
 into `stats/*.json` → `youtube_analytics` when these repo secrets exist:
 `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` (scopes: `yt-analytics.readonly`, `youtube.readonly`).
 Without them it records `{"skipped": ...}` and the rest of the snapshot is unchanged. Analytics data lags ~1–3 days.
+
+## 12/30 자정 정지 챌린지에서 배운 것
+- 2026-12-30 인스타는 사용자가 직접 올린다(자동 게시 제외). 인스타 파일럿 릴스는 API가 "팔로워 부족"으로 거절(@thespacecut 팔로워 1명, 기준 200명). 기준을 넘으면 meta.json 에 `"ig_trial": "MANUAL"` 을 넣으면 된다.
+- 사용자가 싫어한 것: 장난감 같은 3D 코스모(우주복), 전구 간판, 점수판 상자, 보라·분홍 색감. 좋아한 것: 진짜 같은 달과 유리, 털 고양이(산타 모자), 트리·눈·꽃가루 같은 연말 분위기, 딱 한 프레임만 바뀌는 정답(2026→2027→박살).
+- 화면 문구는 구간마다 하나씩: 찾았나요 → 다시 도전 → 공유 / 성공 프레임은 댓글.
+- 소스: `studio/midnight3d/` (gx.py 장면, gl_geo.py 유리 파편, gcomp.py 글자, gsnd.py 소리).
