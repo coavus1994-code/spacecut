@@ -145,7 +145,7 @@ def compose(text, video_title, cid):
             return pick(["MIDNIGHT! 🎆 You're the first one in 2027", "0 ms?! That's the first perfect score of 2027 🏆"], cid)
         if n is not None:
             if re.search(r'\blate\b', q):
-                return pick(["{n} ms late. Welcome back to 2026 😹", "{n} ms late! That glass never stood a chance 🌕💥"], cid).format(n=n)
+                return pick(["{n} ms late. Welcome back to 2026 😹", "{n} ms late! 2027 never stood a chance 🌕💥"], cid).format(n=n)
             if re.search(r'\bearly\b', q) or n <= 100:
                 return pick(["{n} ms off! So close to 2027 👀", "Only {n} ms away 🎆 Try again before the year ends!"] if n <= 100 else ["{n} ms early! 2027 isn't ready for you yet 😼", "{n} ms early. The Moon needs a little more time 🌕"], cid).format(n=n)
             return pick(["{n} ms! Can you get under 100? 👀", "{n} ms off 🌕 Run it back!"], cid).format(n=n)

@@ -44,6 +44,7 @@ for i,g in enumerate(D):
             for a_,b_ in zip(cuts[:-1],cuts[1:]):
                 if b_-a_>.02: S.append((i,np.array(p.exterior.coords)[:-1],a_,b_))
 print('shards',len(S))
+g6=glyph('6'); g6=A.scale(g6,k,k,origin=(0,0)); b=g6.bounds; g6=A.translate(g6,-b[0],-b[1]); g6=A.scale(g6,1,H/g6.bounds[3],origin=(0,0)); g6=A.translate(g6,D[3].bounds[0],0).simplify(.0015); out['six']=[rings(p) for p in (g6.geoms if isinstance(g6,MultiPolygon) else [g6])]; print('six',g6.bounds)
 V=[];F=[];fs=[];dig=[];vi=[];n0=0
 for i,(d,P,a,b) in enumerate(S):
     m=len(P); P=P[::-1] if Polygon(P).exterior.is_ccw is False else P

@@ -1,0 +1,1 @@
+{"code": ["gpu.py", "kit.py", "cosmo2.py", "t_head.py", "props.py", "acting.py", "liquid.py", "gx.py"], "call": "gl_job", "args": {"frames": [60, 59, 61, [0, 145]], "pct": 100, "spp": 44, "out": "xf", "mb": [98, 126], "mn": 3}}

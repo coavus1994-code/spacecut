@@ -5,7 +5,7 @@ import numpy as np, cv2, skia
 from flatkit import *
 OKF, ENDF, RW = 60, 144, 22
 N = ENDF + 1 + RW                      # 167 frames
-LAND = 119                             # the Moon reaches the table
+LAND = 120                             # the Moon reaches the table
 def src(i):
     """output frame -> rendered frame (rewind skips the winning frame)"""
     i %= N
@@ -13,10 +13,10 @@ def src(i):
     q = (i - ENDF) / (RW + 1); g = int(round(ENDF * (1 - (q * q * (3 - 2 * q)))))
     return OKF - 3 if OKF - 3 < g <= OKF + 3 else g
 def T_(f):
-    if f <= OKF: return 0.
-    n = f - OKF; a = 40; k = .34; w = 16
-    if n <= a: return n / 30 * k
-    m = min(n - a, w); return a / 30 * k + (k * m + (1 - k) * m * m / (2. * w) + max(0, n - a - w)) / 30
+    if f<=OKF: return 0.
+    n=f-OKF; a=42; k=.28; w=15; J=.105*min(1.,n)
+    if n<=a: return J+n/30*k
+    m=min(n-a,w); return J+a/30*k+(k*m+(1-k)*m*m/(2.*w)+max(0,n-a-w))/30
 def load(d, f, blur=True):
     fs = sorted(glob.glob(f'{d}/{f:04d}_*of*.jpg')) or [f'{d}/{f:04d}.jpg']
     ims = [cv2.imread(x) for x in fs]
@@ -25,14 +25,14 @@ def load(d, f, blur=True):
         im = (np.mean([(x.astype(np.float32) / 255) ** 2.2 for x in ims], 0) ** (1 / 2.2) * 255).astype(np.uint8)
     if im.shape[1] != 1080: im = cv2.resize(im, (1080, 1920), interpolation=cv2.INTER_LANCZOS4 if im.shape[1] < 1080 else cv2.INTER_AREA)
     return im
-yy, xx = np.mgrid[0:1920:4, 0:1080:4].astype(np.float32); VG = np.clip(1.06 - .42 * (((xx - 540) / 900) ** 2 + ((yy - 900) / 1250) ** 2), .55, 1); TOP = 1 - .62 * np.clip(1 - (yy - 60) / 470, 0, 1) ** 1.1; VG = VG * TOP; BOT = 1 - .50 * np.clip((yy - 1235) / 90, 0, 1) * np.clip(1 - (yy - 1560) / 300, 0, 1); BOT = cv2.resize(BOT, (1080, 1920))[..., None]; VG = cv2.resize(VG, (1080, 1920))[..., None]
+yy, xx = np.mgrid[0:1920:4, 0:1080:4].astype(np.float32); VG = np.clip(1.06 - .42 * (((xx - 540) / 900) ** 2 + ((yy - 900) / 1250) ** 2), .55, 1); TOP = 1 - .62 * np.clip(1 - (yy - 60) / 470, 0, 1) ** 1.1; VG = VG * TOP; BOT = 1 - .62 * np.clip((yy - 1225) / 80, 0, 1) * np.clip(1 - (yy - 1560) / 300, 0, 1); BOT = cv2.resize(BOT, (1080, 1920))[..., None]; VG = cv2.resize(VG, (1080, 1920))[..., None]
 def grade(im, i, hit):
     q = cv2.resize(im, (270, 480), interpolation=cv2.INTER_AREA).astype(np.float32); lum = q.max(2, keepdims=True); hi = q * np.clip((lum - (214 if hit else 212)) / 60, 0, 1)
     b = cv2.GaussianBlur(hi, (0, 0), 5) * .42 + cv2.GaussianBlur(hi, (0, 0), 17) * .38 + cv2.GaussianBlur(hi, (0, 0), 46) * (.40 if hit else .25)
     b = cv2.resize(b, (1080, 1920), interpolation=cv2.INTER_LINEAR) * (np.array([.62, .92, 1.12], np.float32) if hit else 1.)
     o = 255 - (255 - im.astype(np.float32)) * (1 - np.clip(b, 0, 255) / 255)
     o = o * VG if not hit else o * (VG * .7 + .3)
-    return np.clip(o * (BOT if hit else BOT * .45 + .55), 0, 255).astype(np.uint8)
+    return np.clip(o * (BOT if hit else BOT), 0, 255).astype(np.uint8)
 FLASH = {}
 def tf(p, w=None):
     t = skia.Typeface.MakeFromFile('/usr/share/fonts/opentype/inter/Inter-%s.otf' % p); assert t; return t
@@ -56,13 +56,11 @@ def ui(i):
     txt(c, "Pause at exactly", 236, MD, 58, W_, .96, -.5); txt(c, "MIDNIGHT", 332, BD, 104, GO if ok else W_, 1, 2)
     if len(cs) > 8: txt(c, cs, 1378, BD, 150, W_ if ok else col, 1, -3, fixed=adv)
     else: txt(c, cs, 1384, BD, 172, W_, 1, -3, fixed=adv * 172 / 150)
-    if ok: l = "0 ms off. Happy 2027!"
-    elif rw: l = "One more try?"
-    else: l = f"{abs(ms):,} ms {'late' if late else 'early'}"
+    l = "0 ms off. Happy 2027!" if ok else "Rewinding…" if rw else f"{abs(ms):,} ms {'late' if late else 'early'}"
     txt(c, l, 1448, SB, 54, W_ if ok else col, .96, 0, fixed=(max(F_(SB, 54).measureText(d) for d in '0123456789')) if not ok else 0)
-    if not rw and f >= LAND + 2 or ok:
-        a = 1. if ok else ss(cl((f - LAND - 1) / 5)); txt(c, "Share this with a friend who'd miss it", 1508 + (1 - a) * 14, SB, 44, W_, a)
-    else: txt(c, "@thespacecut", 1504, MD, 34, W_, .62)
+    end = f >= LAND + 2 and not rw
+    a = ss(cl((f - LAND - 1) / 5)) if end else 1.; q = "You found 2027! Leave a comment" if ok else "Missed it? Try again" if rw or late and not end else "Share it so a friend can find 2027" if end else "Can you find the new 2027?"
+    txt(c, q, 1512, SB, 48, GO if not ok else W_, a)
     return S.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
 _g = {}
 def frame(d, i):
