@@ -17,3 +17,8 @@ Without them it records `{"skipped": ...}` and the rest of the snapshot is uncha
 - 사용자가 싫어한 것: 장난감 같은 3D 코스모(우주복), 전구 간판, 점수판 상자, 보라·분홍 색감. 좋아한 것: 진짜 같은 달과 유리, 털 고양이(산타 모자), 트리·눈·꽃가루 같은 연말 분위기, 딱 한 프레임만 바뀌는 정답(2026→2027→박살).
 - 화면 문구는 구간마다 하나씩: 찾았나요 → 다시 도전 → 공유 / 성공 프레임은 댓글.
 - 소스: `studio/midnight3d/` (gx.py 장면, gl_geo.py 유리 파편, gcomp.py 글자, gsnd.py 소리).
+
+## 우주 실사형(목성 낙하) 제작법
+- `studio/jupiter/`: 구름·대기를 GLSL로 직접 계산(레이마칭)해 사용자 PC(RX 6600)의 백그라운드 블렌더 `gpu` 모듈로 돌린다. 풀 HD 16샘플이 프레임당 1~2초(8초 영상 약 4분).
+- 순서: noise.py·swirl.py(무늬 데이터) → path.py(카메라) → mkuni.py → PC 작업 `jup_job` → jcomp.py(글자) + vo.py·jsnd.py(소리).
+- 사용자가 원하는 기준 영상: 캐릭터 없이, 끊기지 않는 카메라 한 번, 실사 같은 우주, 적은 글자.
