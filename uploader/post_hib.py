@@ -34,6 +34,7 @@ def main():
     for k, ch, text, meta in (('yt', YT, m['yt_description'], {'youtube': {'title': m['yt_title'][:100], 'categoryId': '28', 'privacy': 'public'}}),
                               ('ig', IG, m['ig_caption'], {'instagram': {'type': 'reel', 'shouldShareToFeed': True}})):
         if (k in done) != a.move or (a.only and a.only != k): continue
+        if str(done.get(k, '')).startswith('youtube:'): log(k, 'scheduled in YouTube Studio, not in Buffer, left alone'); continue
         due = dt.datetime.fromisoformat(m[k + '_at']).astimezone(dt.timezone.utc)
         if due < dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5): sys.exit(f'{k}: time has passed, nothing scheduled')
         if a.move:
