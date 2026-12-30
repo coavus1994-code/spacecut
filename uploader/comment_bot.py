@@ -137,6 +137,16 @@ def compose(text, video_title, cid):
             if re.search(r'\bbonk|got (him|it)|did it|🎉|🏆|🔨', t):
                 return pick(["BONK! 🔨 Which level was it?", "Tuna saved 🥫🏆 Can you get him on IMPOSSIBLE?"], cid)
             return pick(["Cosmo is still guarding that tuna 🥫😼 Which level can you hit?", "Bonk him for Cosmo 🔨 EASY, HARD or IMPOSSIBLE?"], cid)
+    if 'uranus smell' in vt and len(t) < 90:                  # one-frame secret: the answer is "rotten eggs"
+        if re.search(r'\b(lag|laggy|phone)\b|🐢', t):
+            return pick(["The lag is holding its nose 📱👃 One more sniff!", "Your phone doesn't want to smell it 😂 Try again"], cid)
+        if re.search(r'\beggs?\b|\bfarts?\b|\bfarted\b|🥚|💨|\bsulfur|\bsulphur|\bh2s\b|\brotten\b', t):
+            return pick(["You caught the smell 🏆👃 Cosmo is still recovering", "CORRECT 😹 Cosmo's helmet needs a wash", "1 frame, 1 smell, all yours 🏆 Who are you sharing it with?"], cid)
+        if re.search(r"\b(can'?t|cannot|couldn'?t|didn'?t|never|miss(ed)?|too (late|fast|hard)|late|early|how)\b|😭", t):
+            return pick(["Watch the yellow line and pause just before it touches 👀", "Three tries every loop 👃 The first one is the slowest"], cid)
+        if re.search(r'\b(got it|did it|first try|easy|nailed)\b|🏆', t):
+            return pick(["So... what did you smell? 👃😼", "Cosmo wants proof. What was the smell? 👀"], cid)
+        return pick(["Cosmo sniffed it so you don't have to 👃🐱", "The answer is hiding in 1 frame 👀 Did you catch it?"], cid)
     if 'exactly midnight' in vt and len(t) < 90:              # scores in ms, one winning frame at 12:00:00
         q = t.replace(',', ''); num = re.search(r'(\d{1,4})\s*ms\b', q) or re.fullmatch(r'\W*(\d{1,4})\W*', q); n = int(num.group(1)) if num else None
         if re.search(r'\b(lag|laggy|phone)\b|🐢', q):
