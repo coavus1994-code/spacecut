@@ -1,5 +1,5 @@
 {
- "taken_at": "2026-12-29T16:12+09:00",
+ "taken_at": "2026-12-30T14:39+09:00",
  "youtube_error": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCadEPrBVpo3P-ocgG_m-cyQ",
  "posts": {
   "01-rattlesnake": {
@@ -23,10 +23,10 @@
   "02-snapping-turtle": {
    "yt": {
     "id": "6-a0L82-mnQ",
-    "status": "scheduled",
+    "status": "sent",
     "dueAt": "2026-12-30T06:00:00+09:00",
     "via": "YouTube Studio",
-    "http": 403
+    "http": 200
    },
    "ig": {
     "id": "6b2fa1ae20526577bbc0d5a5",
@@ -62,6 +62,13 @@
     "sentAt": null,
     "externalLink": null,
     "error": null
+   },
+   "yt": {
+    "id": "Nc7zsVgh6Fc",
+    "status": "scheduled",
+    "dueAt": "2027-01-02T06:00:00+09:00",
+    "via": "YouTube Studio",
+    "http": 403
    }
   }
  }
