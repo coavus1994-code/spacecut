@@ -56,7 +56,7 @@
 | 1 | 01-rattlesnake | 2026-12-27 06:00 | 8 |
 | 2 | 02-snapping-turtle | 2026-12-29 06:00 | 9.5 |
 | 3 | 03-mantis-shrimp | 2026-12-31 06:00 | 9 |
-| 4 | 04-cookiecutter-shark | 2027-01-02 06:00 | 9.5 |
+| 4 | 04-cookiecutter-shark | 2027-01-02 06:00 | 9 |
 | 5 | 05-moray-eel | 2027-01-04 06:00 | 9.5 |
 
 ## 제작 도구 (howitbites/studio)
