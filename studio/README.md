@@ -69,3 +69,7 @@ python studio/make.py moonfall                      # 최종: 오디오 + 영상
 - 첫 프레임부터 움직임이 있어야 하고, 마지막 0.8초는 첫 장면 구도로 돌아와 루프되게 만듭니다.
 - 모든 상태는 시간 t의 함수로 계산합니다. 병렬 렌더(2프로세스)를 쓰기 때문에, 이전 프레임의 상태에 의존하면 안 됩니다.
 - 숫자는 계산하거나 검증한 값만 쓰고, 단순화한 가정은 캡션에 밝힙니다.
+
+## 인스타 영상 용량 한도 (2027-01-01)
+- 인스타 API 는 영상 비트레이트 25Mbps 까지만 받는다. 넘으면 `rupload 400 ProcessingFailedError` 로 실패하고, 같은 파일로는 몇 번을 다시 해도 실패한다(1/1 Wait for It, 28.4Mbps).
+- 큐에 넣기 전에 `ffprobe -v error -select_streams v -show_entries stream=bit_rate -of csv=p=0 파일` 로 재고, 20,000,000 을 넘으면 이렇게 다시 만든다: `ffmpeg -i in.mp4 -c:v libx264 -preset medium -b:v 17M -maxrate 20M -bufsize 20M -profile:v high -pix_fmt yuv420p -c:a aac -b:a 128k -ar 48000 -movflags +faststart out.mp4`
