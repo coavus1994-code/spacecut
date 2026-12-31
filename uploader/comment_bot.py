@@ -137,6 +137,21 @@ def compose(text, video_title, cid):
             if re.search(r'\bbonk|got (him|it)|did it|🎉|🏆|🔨', t):
                 return pick(["BONK! 🔨 Which level was it?", "Tuna saved 🥫🏆 Can you get him on IMPOSSIBLE?"], cid)
             return pick(["Cosmo is still guarding that tuna 🥫😼 Which level can you hit?", "Bonk him for Cosmo 🔨 EASY, HARD or IMPOSSIBLE?"], cid)
+    if 'color is the sun' in vt and len(t) < 90:              # one-frame secret: the Sun is white. Scores "3 off · 99 ms early/late"
+        q = t.replace(',', ''); fo = re.search(r'(\d{1,3})\s*(?:frames?\s*)?off\b', q); mo = re.search(r'(\d{1,4})\s*ms\b', q)
+        n = int(fo.group(1)) if fo else (round(int(mo.group(1)) / 33) if mo else None)
+        late, early = re.search(r'\blate\b', q), re.search(r'\bearly\b', q)
+        if re.search(r'\b(lag|laggy|phone)\b|🐢', q):
+            return pick(["The lag got sunburned 😎📱 One more try!", "Your phone blinked first 😂 Try again"], cid)
+        if n == 0 or n is None and re.search(r'\bwhite\b|\bperfect\b|🏆', q) and not (late or early):
+            return pick(["PERFECT! You caught the real color ☀️🏆", "0 OFF! The Sun is white and you're a legend 😎", "1 frame, all yours 🏆 Who are you sharing it with?"], cid)
+        if n is not None and n <= 3:
+            return pick(["SO CLOSE! {n} off, a blink too late 👀 Run it back", "{n} OFF LATE! The glare got Cosmo again 😹"] if late else ["SO CLOSE! {n} off, a blink too early 👀 Run it back", "{n} OFF EARLY! Wait one more blink ☀️"], cid).format(n=n)
+        if n is not None:
+            return pick(["{n} off! The lens got away 🔭 Try again", "{n} OFF {w}. Cosmo still can't see 😭☀️"], cid).format(n=n, w='LATE' if late else 'EARLY' if early else '')
+        if re.search(r'\byellow\b', q):
+            return pick(["That's what Earth's air does to it 😉 Pause to see the real one ☀️", "Yellow from here, white from space 🚀 Catch the frame!"], cid)
+        return pick(["The real color is hiding in 1 frame 👀 Did you catch it?", "Pause when the lens lines up ☀️ What's your score?"], cid)
     if 'uranus smell' in vt and len(t) < 90:                  # one-frame secret: the answer is "rotten eggs"
         if re.search(r'\b(lag|laggy|phone)\b|🐢', t):
             return pick(["The lag is holding its nose 📱👃 One more sniff!", "Your phone doesn't want to smell it 😂 Try again"], cid)
