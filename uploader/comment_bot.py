@@ -569,6 +569,29 @@ def compose(text, video_title, cid):
             return pick(["SEALED! 🕳️🏆 Cosmo is proud of you 🐱", "Perfect crush! Now send this to a friend and make them try 😏🏆"], cid)
         if '?' not in t:
             return pick(["How many mm off were you? 👀 Drop it below!", "Hint: 9 mm is just ONE frame 😼 Good luck!"], cid)
+    if 'stop earth at' in vt and '15°c' in vt:                # pause_15s: 1 frame = 3 °C = 33 ms, one chance every second
+        md = re.search(r'(\d{1,3})\s*(?:°|º)?\s*(?:degrees?\s*|deg\s*|c\s*)?off\b', t)
+        mm = re.search(r'(\d{1,4})\s*ms\b', t)
+        mc = re.search(r'([\-−]?)\s*(\d{1,3})\s*(?:°|º|degrees?\b|deg\b|c\b|celsius)(?!\s*f)', t)
+        d = None
+        if md and not (mm and mm.start() == md.start()):
+            d = int(md.group(1))
+        elif mm:
+            d = 3 * int(round(int(mm.group(1)) * 30 / 1000))
+        elif mc:
+            d = abs((-1 if mc.group(1) else 1) * int(mc.group(2)) - 15)
+        if d is not None and d <= 45:
+            if d == 0:
+                return pick(["PERFECT 15°C! 🌍🏆 Cosmo is proud of you 🐱", "0° off! 🌍 Now share this with a friend and make them try 😏"], cid)
+            if d <= 3:
+                return pick(["{d}° off... SO close. One frame away 😱", "Just {d}° off! The next chance is 1 second away 👀"], cid).format(d=d)
+            return pick(["{d}° off 👀 The next chance is 1 second away!", "{d}° off? Run it back 👇"], cid).format(d=d)
+        if re.search(r'\b(lag|laggy|phone)\b|🐢', t):
+            return pick(["Blame the phone, not the reflexes 😼📱 One more try!", "No worries, a new chance every second 😼"], cid)
+        if re.search(r'did it|got it|saved|perfect|first try|1st try|🏆|🎉', t):
+            return pick(["YOU SAVED EARTH! 🌍🏆 Cosmo is proud of you 🐱", "Perfect! 🌍 Now share this with a friend and make them try 😏"], cid)
+        if '?' not in t:
+            return pick(["How many degrees off were you? 👀 Drop it below!", "Hint: listen for the ding 😼 Good luck!"], cid)
     if '15°c' in vt:
         mm = re.search(r'(\d{1,4})\s*ms\b', t)
         if mm and not re.search(r'°\s*off|\bdeg', t):
