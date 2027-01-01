@@ -1,47 +1,7 @@
 {
- "taken_at": "2027-01-01T06:21+09:00",
- "youtube": [
-  {
-   "id": "J1bbVO-tF9M",
-   "title": "Never Poke This Shrimp 🦐",
-   "published": "2026-12-30T21:00:26+00:00",
-   "views": 1136,
-   "likes": 2
-  },
-  {
-   "id": "6-a0L82-mnQ",
-   "title": "Never Touch This Worm 🐢",
-   "published": "2026-12-29T21:00:04+00:00",
-   "views": 6754,
-   "likes": 10
-  },
-  {
-   "id": "GE7hST_uotM",
-   "title": "How a Rattlesnake Bite Works 🐍 #Shorts",
-   "published": "2026-12-26T21:01:20+00:00",
-   "views": 6359,
-   "likes": 14
-  }
- ],
+ "taken_at": "2027-01-01T15:58+09:00",
+ "youtube_error": "503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCadEPrBVpo3P-ocgG_m-cyQ",
  "posts": {
-  "01-rattlesnake": {
-   "yt": {
-    "id": "6b2f81a73b7750b7eae9a399",
-    "status": "sent",
-    "dueAt": "2026-12-26T21:00:00.000Z",
-    "sentAt": "2026-12-26T21:00:58.423Z",
-    "externalLink": "https://www.youtube.com/shorts/GE7hST_uotM",
-    "error": null
-   },
-   "ig": {
-    "id": "6b2f81a79150bd720a9b17b2",
-    "status": "sent",
-    "dueAt": "2026-12-26T21:00:00.000Z",
-    "sentAt": "2026-12-26T21:02:37.629Z",
-    "externalLink": "https://www.instagram.com/reel/DhbRVO4NFO-/",
-    "error": null
-   }
-  },
   "02-snapping-turtle": {
    "yt": {
     "id": "6-a0L82-mnQ",
@@ -123,6 +83,23 @@
     "id": "gHwZr58wVIc",
     "status": "scheduled",
     "dueAt": "2027-01-06T06:00:00+09:00",
+    "via": "YouTube Studio",
+    "http": 403
+   }
+  },
+  "07-brown-recluse": {
+   "ig": {
+    "id": "6b37306c1ce30ac4b7d7d381",
+    "status": "scheduled",
+    "dueAt": "2027-01-07T21:00:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null
+   },
+   "yt": {
+    "id": "WPqi40tPmw8",
+    "status": "scheduled",
+    "dueAt": "2027-01-08T06:00:00+09:00",
     "via": "YouTube Studio",
     "http": 403
    }
