@@ -3,7 +3,7 @@
 tgz contents: <NN-slug>/{scene.c,comp.py,sound.py,meta.json}
 meta.json: {"title","text","muse":<0-10>,"frames":N,"rgb_sha":"<sha256 of v.rgb>","sources":["https://..",..],"lessons":["..."]}
 Usage: python uploader/hib_intake.py <file.tgz> [--check]     --check: test only, writes nothing in the repo
-Renders the film here, checks it, gives it the next free 06:00 KST slot (2 days after the last one) and writes
+Renders the film here, checks it, gives it the next free 06:00 KST slot (1 day after the last one, at least 2 days from now so the PC task can schedule YouTube) and writes
 howitbites/<NN-slug>/{<slug>.mp4,meta.json} and howitbites/studio/episodes/<NN-slug>/. Posting itself is post_hib.py.
 """
 import datetime as dt, glob, hashlib, json, os, re, shutil, subprocess, sys, tarfile, tempfile
@@ -16,7 +16,7 @@ def die(m): sys.exit('REFUSED: ' + m)
 
 def slot(now):
     at = [dt.datetime.fromisoformat(json.load(open(p, encoding='utf-8'))['yt_at']) for p in glob.glob(os.path.join(HB, '[0-9]*', 'meta.json'))]
-    d = max([(now + dt.timedelta(hours=3)).date() + dt.timedelta(days=1)] + [a.astimezone(KST).date() + dt.timedelta(days=2) for a in at])
+    d = max([(now + dt.timedelta(hours=3)).date() + dt.timedelta(days=2)] + [a.astimezone(KST).date() + dt.timedelta(days=1) for a in at])
     return dt.datetime(d.year, d.month, d.day, 6, tzinfo=KST)
 
 
